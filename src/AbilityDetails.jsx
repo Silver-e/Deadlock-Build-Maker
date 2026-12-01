@@ -94,12 +94,82 @@ function Scaling({ prop, compact = false }) {
   });
 }
 
+// Stat blocks take the colour of what they scale with, as in game.
+const weaponScales = new Set([
+  "weapon_damage_increase",
+  "weapon_power",
+  "weapon_damage",
+  "melee",
+  "heavy_melee",
+]);
+function tone(prop) {
+  const types = [prop.Scale]
+    .flat()
+    .filter(Boolean)
+    .map((s) => s.Type);
+  if (types.includes("spirit")) return "spirit";
+  if (types.some((t) => weaponScales.has(t))) return "weapon";
+  if (types.includes("healing")) return "vitality";
+  return "neutral";
+}
+// "On Hit · Slow Duration" → condition "On Hit", label "Slow Duration".
+function splitLabel(label) {
+  const i = label.lastIndexOf(" · ");
+  return i < 0 ? ["", label] : [label.slice(0, i), label.slice(i + 3)];
+}
+
+function ApIcon() {
+  return (
+    <svg
+      className="ability-ap-icon"
+      viewBox="0 0 16 16"
+      width="14"
+      height="14"
+      aria-hidden="true"
+    >
+      <rect
+        x="3"
+        y="3"
+        width="10"
+        height="10"
+        rx="2"
+        transform="rotate(45 8 8)"
+        fill="currentColor"
+      />
+      <path d="M9 3.6 5.6 8.6h2.2L7 12.4l3.4-5H8.2Z" fill="#3a2b55" />
+    </svg>
+  );
+}
+
+function CastChip({ prop }) {
+  return (
+    <div
+      className="ability-cast-chip"
+      data-ability-property={prop.Key}
+      title={prop.label}
+    >
+      <dt>
+        <StatIcon stat={prop.Name} property={prop} size={16} />
+        <span className="visually-hidden">{prop.label}</span>
+      </dt>
+      <dd>
+        {statNumber(prop.total, prop.unit, false)}
+        <Scaling prop={prop} compact />
+      </dd>
+    </div>
+  );
+}
+
 function AbilityCard({ ability, onRank }) {
   const shown = ability.properties.filter(visible);
-  const cast = shown.filter(castProperty);
+  const cooldown = shown.filter((p) => p.Key === "AbilityCooldown");
+  const cast = shown.filter(
+    (p) => castProperty(p) && p.Key !== "AbilityCooldown",
+  );
   const effects = shown.filter((p) => !castProperty(p));
   const primary = effects.slice(0, 3);
   const secondary = effects.slice(3);
+  const hasCondition = primary.some((p) => splitLabel(p.label)[0]);
   const kind = ability.passive
     ? "Passive"
     : ability.slot === "4"
@@ -115,6 +185,22 @@ function AbilityCard({ ability, onRank }) {
             {ability.slot === "4" ? kind : `Ability ${ability.slot} · ${kind}`}
           </p>
         </div>
+        {cooldown.length > 0 && (
+          <dl className="ability-cooldown">
+            {cooldown.map((prop) => (
+              <CastChip prop={prop} key={prop.Key} />
+            ))}
+          </dl>
+        )}
+      </header>
+      <div className="ability-tooltip-toolbar">
+        {cast.length > 0 && (
+          <dl className="ability-cast-bar">
+            {cast.map((prop) => (
+              <CastChip prop={prop} key={prop.Key} />
+            ))}
+          </dl>
+        )}
         <label>
           <span>Preview rank</span>
           <select
@@ -128,51 +214,20 @@ function AbilityCard({ ability, onRank }) {
             <option value={3}>Tier 3</option>
           </select>
         </label>
-      </header>
-      {cast.length > 0 && (
-        <dl className="ability-cast-bar">
-          {cast.map((prop) => (
-            <div key={prop.Key} data-ability-property={prop.Key}>
-              <dt>
-                <StatIcon stat={prop.Name} property={prop} size={16} />
-                {prop.label}
-              </dt>
-              <dd>
-                {statNumber(prop.total, prop.unit, false)}
-                <Scaling prop={prop} compact />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      )}
+      </div>
       <div className="ability-tooltip-description">
         {ability.descriptions.map((text, i) => (
           <p key={i}>{text}</p>
         ))}
       </div>
-      {primary.length > 0 && (
-        <dl
-          className="ability-effect-stats"
-          data-count={Math.min(primary.length, 3)}
-        >
-          {primary.map((prop) => (
-            <div key={prop.Key} data-ability-property={prop.Key}>
-              <dd>
-                <strong>
-                  <StatIcon stat={prop.Name} property={prop} size={20} />
-                  {statNumber(prop.total, prop.unit, false)}
-                </strong>
-                <Scaling prop={prop} compact />
-              </dd>
-              <dt>{prop.label}</dt>
-            </div>
-          ))}
-        </dl>
-      )}
       {secondary.length > 0 && (
         <dl className="ability-secondary-stats">
           {secondary.map((prop) => (
-            <div key={prop.Key} data-ability-property={prop.Key}>
+            <div
+              key={prop.Key}
+              data-ability-property={prop.Key}
+              data-tone={tone(prop)}
+            >
               <dt>
                 <StatIcon stat={prop.Name} property={prop} size={16} />
                 {prop.label}
@@ -183,6 +238,46 @@ function AbilityCard({ ability, onRank }) {
               </dd>
             </div>
           ))}
+        </dl>
+      )}
+      {primary.length > 0 && (
+        <dl
+          className="ability-effect-stats"
+          data-count={Math.min(primary.length, 3)}
+        >
+          {primary.map((prop) => {
+            const [condition, label] = splitLabel(prop.label);
+            return (
+              <div key={prop.Key} className="ability-effect-column">
+                {hasCondition && (
+                  <span className="ability-effect-condition" aria-hidden="true">
+                    {condition ? `${condition}:` : ""}
+                  </span>
+                )}
+                <div
+                  className="ability-effect-block"
+                  data-ability-property={prop.Key}
+                  data-tone={tone(prop)}
+                >
+                  <div className="ability-effect-scaling">
+                    <Scaling prop={prop} compact />
+                  </div>
+                  <dd>
+                    <strong>
+                      <StatIcon stat={prop.Name} property={prop} size={18} />
+                      {statNumber(prop.total, prop.unit, false)}
+                    </strong>
+                  </dd>
+                  <dt>
+                    {condition && (
+                      <span className="visually-hidden">{condition}: </span>
+                    )}
+                    {label}
+                  </dt>
+                </div>
+              </div>
+            );
+          })}
         </dl>
       )}
       <div className="ability-detail-upgrades">
@@ -191,15 +286,13 @@ function AbilityCard({ ability, onRank }) {
           {[1, 2, 3].map((tier, i) => (
             <li key={tier} data-active={ability.rank >= tier}>
               <div className="ability-upgrade-cost">
-                <span className="ability-upgrade-pips" aria-hidden="true">
-                  {Array.from({ length: [1, 2, 5][i] }, (_, n) => (
-                    <i key={n} />
-                  ))}
+                <ApIcon />
+                <strong>{[1, 2, 5][i]}</strong>
+                <span className="visually-hidden">
+                  {" "}
+                  AP, tier {tier}
+                  {ability.rank >= tier ? ", applied" : ""}
                 </span>
-                <strong>
-                  T{tier} · {[1, 2, 5][i]} AP
-                  {ability.rank >= tier ? " · Applied" : ""}
-                </strong>
               </div>
               <p>
                 {ability.upgradeDescriptions[i] ||
