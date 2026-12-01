@@ -46,8 +46,13 @@ try {
     });
     for (const prop of ability.properties) {
       const row = article.locator(`[data-ability-property="${prop.Key}"]`);
+      // Like the game, zero-valued stats (often unlocked by upgrades) are hidden.
+      assert.equal(await row.count(), prop.total === 0 ? 0 : 1, prop.Key);
+      if (prop.total === 0) continue;
       assert.deepEqual(
-        await row.locator(".ability-stat-scaling").allTextContents(),
+        await row
+          .locator(".ability-stat-scaling")
+          .evaluateAll((els) => els.map((el) => el.title)),
         abilityScaling(prop).map((scale) => scale.text),
       );
       assert.equal(
@@ -74,13 +79,16 @@ try {
     name: "Afterburn",
     exact: true,
   });
-  const baseValues = await afterburn.locator("dl").innerText();
+  const baseValues = await afterburn.locator("dl").allInnerTexts();
   await page.getByLabel("Character boon level").selectOption("35");
-  assert.equal(await afterburn.locator("dl").innerText(), baseValues);
+  assert.deepEqual(await afterburn.locator("dl").allInnerTexts(), baseValues);
   await afterburn
     .getByLabel("Afterburn upgrade", { exact: true })
     .selectOption("3");
-  assert.notEqual(await afterburn.locator("dl").innerText(), baseValues);
+  assert.notDeepEqual(
+    await afterburn.locator("dl").allInnerTexts(),
+    baseValues,
+  );
   assert.equal(await afterburn.locator('li[data-active="true"]').count(), 3);
   await page.screenshot({
     path: "test-results/abilities-details-desktop.png",
@@ -207,7 +215,10 @@ try {
   await panel.screenshot({ path: "test-results/ability-plan-mobile.png" });
   await selectCharacter(page, "hero_werewolf_transformed");
   await page
-    .getByRole("table", { name: "Silver ability order", exact: true })
+    .getByRole("table", {
+      name: `${heroes.find((h) => h.id === "hero_werewolf").name} ability order`,
+      exact: true,
+    })
     .waitFor();
   assert.deepEqual(errors, []);
   assert.deepEqual(external, []);

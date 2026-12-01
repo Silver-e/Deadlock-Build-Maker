@@ -17,6 +17,8 @@ const modifiers = {
   weapon_damage: "Weapon Damage",
 };
 
+const round = (n) => Number(n.toFixed(2));
+
 export function abilityScaling(property) {
   return [property.Scale]
     .flat()
@@ -33,17 +35,23 @@ export function abilityScaling(property) {
                 ? "Boon scaling"
                 : source,
           text: `Scales with ${source} × ${coefficient}`,
+          short:
+            s.Type === "spirit"
+              ? `×${round(coefficient)}`
+              : `×${round(coefficient)} ${source}`,
         };
       }
       if (s.Type === "weapon_power")
         return {
           icon: "Weapon Damage",
           text: `Scales with Base Weapon Damage × ${1 + coefficient / 100}`,
+          short: `×${round(1 + coefficient / 100)} weapon damage`,
         };
       const source = modifiers[s.Type] || s.Type.replaceAll("_", " ");
       return {
         icon: source,
         text: `Affected by ${source}${coefficient === 1 ? "" : ` × ${coefficient}`}`,
+        short: `${source}${coefficient === 1 ? "" : ` ×${round(coefficient)}`}`,
       };
     });
 }

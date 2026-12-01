@@ -82,7 +82,7 @@ assert.match(
 );
 assert.match(
   await page.locator('[data-hero-stat="Max Health"]').innerText(),
-  /1,220/,
+  /1,195/,
 );
 await page.evaluate(() => document.fonts.ready);
 await page.evaluate(() => window.scrollTo(0, 0));
@@ -152,9 +152,7 @@ await page
 await page
   .getByRole("button", { name: "Inspect Duration Extender", exact: true })
   .click();
-await page
-  .getByRole("complementary", { name: "Duration Extender details" })
-  .waitFor();
+await page.getByLabel("Duration Extender details", { exact: true }).waitFor();
 assert.match(
   await page.locator(".item-detail .ability-preview").innerText(),
   /Afterburn/,

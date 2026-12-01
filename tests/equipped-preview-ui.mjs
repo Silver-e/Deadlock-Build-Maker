@@ -48,8 +48,8 @@ try {
         exact: true,
       })
       .click();
-    const detail = page.getByRole("complementary", {
-      name: "Transcendent Cooldown details",
+    // Desktop shows a side panel; mobile shows a full-page dialog.
+    const detail = page.getByLabel("Transcendent Cooldown details", {
       exact: true,
     });
     const equipment = detail.getByRole("region", {

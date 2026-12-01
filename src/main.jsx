@@ -20,7 +20,7 @@ import { itemMatchesStat, itemStatLabels } from "./itemSearch.js";
 import "./style.css";
 import "./characters.css";
 import EquippedStats from "./EquippedStats";
-import ItemHover from "./ItemHover";
+import ItemHover, { ItemCard } from "./ItemHover";
 import StatIcon from "./StatIcon";
 import CharacterPanel from "./CharacterPanel";
 import CharacterStats from "./CharacterStats";
@@ -33,6 +33,20 @@ import Recommendations from "./Recommendations.jsx";
 import { addRecommendations } from "./recommendations.js";
 import AbilityOrder from "./AbilityOrder";
 import AbilityDetails from "./AbilityDetails";
+
+function useMediaQuery(query) {
+  const [matches, setMatches] = useState(
+    () => typeof window !== "undefined" && window.matchMedia(query).matches,
+  );
+  useEffect(() => {
+    const list = window.matchMedia(query);
+    const change = () => setMatches(list.matches);
+    change();
+    list.addEventListener("change", change);
+    return () => list.removeEventListener("change", change);
+  }, [query]);
+  return matches;
+}
 const KEY = "deadlock-local-drafts-v1";
 const money = (n) => n.toLocaleString("en-US");
 function Icon({ name, size = 18 }) {
@@ -123,6 +137,7 @@ function App() {
     [library, setLibrary] = useState(false),
     [deleteId, setDeleteId] = useState(null),
     [history, setHistory] = useState([]);
+  const mobile = useMediaQuery("(max-width: 800px)");
   const dirty = useRef(!!boot.migrated),
     closeRef = useRef(null),
     detailTrigger = useRef(null);
@@ -1163,7 +1178,74 @@ function App() {
           </button>
         </div>
       )}
-      {item && (
+      {item && mobile && (
+        <aside
+          className={`item-detail item-sheet item-tooltip ${item.type.toLowerCase()}`}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${item.name} details`}
+        >
+          <div className="item-sheet-bar">
+            <button
+              ref={closeRef}
+              className="item-sheet-close"
+              aria-label="Close item details"
+              onClick={() => setDetail(null)}
+            >
+              <Icon name="close" />
+              Close
+            </button>
+          </div>
+          <div className="item-sheet-scroll">
+            <ItemCard
+              item={item}
+              draft={draft}
+              heading="h2"
+              onSelect={setDetail}
+            />
+            <a
+              className="wiki-link"
+              href={item.source}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View item on Deadlock Wiki
+            </a>
+          </div>
+          <div className="item-sheet-footer">
+            <div className="detail-actions">
+              <button onClick={() => add(item.id)}>{addLabel(item.id)}</button>
+              <button
+                className="cream-button"
+                onClick={() => toggleEquip(item.id)}
+              >
+                {draft.equipped.includes(item.id)
+                  ? "Unequip item"
+                  : "Equip item"}
+              </button>
+            </div>
+            {draft.categories.some((c) => c.items.includes(item.id)) && (
+              <label className="item-move-destination">
+                Move to category
+                <select
+                  aria-label={`Category for ${item.name}`}
+                  value={
+                    draft.categories.find((c) => c.items.includes(item.id)).id
+                  }
+                  onChange={(event) => moveItem(item.id, event.target.value)}
+                >
+                  {draft.categories.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name || "Unnamed category"}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </div>
+        </aside>
+      )}
+      {item && !mobile && (
         <aside
           className={`item-detail ${item.type.toLowerCase()}`}
           aria-label={`${item.name} details`}

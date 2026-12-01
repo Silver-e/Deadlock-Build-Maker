@@ -33,6 +33,115 @@ function Metric({ stat }) {
   );
 }
 
+function RecipeEntry({ item, onSelect }) {
+  const content = (
+    <>
+      <img src={assetUrl(item.icon)} alt="" />
+      <span>{item.name}</span>
+      <small>{item.cost.toLocaleString("en-US")}</small>
+    </>
+  );
+  return onSelect ? (
+    <button type="button" onClick={() => onSelect(item.id)}>
+      {content}
+    </button>
+  ) : (
+    <div>{content}</div>
+  );
+}
+
+// The in-game item card, shared by the desktop hover tooltip and the mobile
+// full-page item view. onSelect makes recipe entries open that item.
+export function ItemCard({ item, draft, hint, onSelect, heading = "h3" }) {
+  const Heading = heading;
+  return (
+    <div className="tooltip-surface">
+      <div className="tooltip-heading">
+        <img src={assetUrl(item.icon)} alt="" />
+        <div>
+          <Heading>{item.name}</Heading>
+          <div className="tooltip-price">
+            <img src={assetUrl("/souls.png")} alt="" />
+            {item.cost.toLocaleString("en-US")}
+            <span>souls</span>
+            <small>
+              Tier {item.tier} · {item.type}
+            </small>
+          </div>
+        </div>
+      </div>
+      <div className="tooltip-content">
+        {item.stats.length > 0 && (
+          <ul className="tooltip-stats">
+            {item.stats.map((stat, i) => (
+              <li key={i}>
+                <StatIcon stat={stat} />
+                <strong>{stat.match(/^[^ ]+/)?.[0]}</strong>{" "}
+                {stat.replace(/^[^ ]+\s*/, "")}
+              </li>
+            ))}
+          </ul>
+        )}
+        {item.effectGroups?.map((effect, i) => (
+          <section className="tooltip-effect" key={i}>
+            <div className="tooltip-effect-heading">
+              <strong>{effect.kind}</strong>
+              {effect.kind === "Active" && item.cooldown > 0 && (
+                <span className="tooltip-cooldown">
+                  <StatIcon stat="Cooldown" size={18} />
+                  {item.cooldown}s cooldown
+                </span>
+              )}
+            </div>
+            {effect.description && <p>{effect.description}</p>}
+            {effect.stats.length > 0 && (
+              <>
+                <ul className="tooltip-metrics">
+                  {effect.stats.slice(0, 3).map((stat, j) => (
+                    <Metric stat={stat} key={j} />
+                  ))}
+                </ul>
+                {effect.stats.length > 3 && (
+                  <ul className="tooltip-secondary-stats">
+                    {effect.stats.slice(3).map((stat, j) => (
+                      <li key={j}>
+                        <StatIcon stat={stat} size={16} />
+                        {stat}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            )}
+          </section>
+        ))}
+        {item.components.some((id) => byId[id]) && (
+          <section className="tooltip-recipe">
+            <h4>Components</h4>
+            {item.components
+              .filter((id) => byId[id])
+              .map((id) => (
+                <RecipeEntry key={id} item={byId[id]} onSelect={onSelect} />
+              ))}
+          </section>
+        )}
+        {items.some((i) => i.components.includes(item.id)) && (
+          <section className="tooltip-recipe">
+            <h4>Upgrades to</h4>
+            {items
+              .filter((i) => i.components.includes(item.id))
+              .map((i) => (
+                <RecipeEntry key={i.id} item={i} onSelect={onSelect} />
+              ))}
+          </section>
+        )}
+        <AbilityPreview draft={draft} item={item} />
+        {hint && <p className="tooltip-hint">{hint}</p>}
+      </div>
+    </div>
+  );
+}
+
 export default function ItemHover({
   item,
   draft,
@@ -146,98 +255,7 @@ export default function ItemHover({
             onPointerEnter={cancel}
             onPointerLeave={leave}
           >
-            <div className="tooltip-surface">
-              <div className="tooltip-heading">
-                <img src={assetUrl(item.icon)} alt="" />
-                <div>
-                  <h3>{item.name}</h3>
-                  <div className="tooltip-price">
-                    <img src={assetUrl("/souls.png")} alt="" />
-                    {item.cost.toLocaleString("en-US")}
-                    <span>souls</span>
-                    <small>
-                      Tier {item.tier} · {item.type}
-                    </small>
-                  </div>
-                </div>
-              </div>
-              <div className="tooltip-content">
-                {item.stats.length > 0 && (
-                  <ul className="tooltip-stats">
-                    {item.stats.map((stat, i) => (
-                      <li key={i}>
-                        <StatIcon stat={stat} />
-                        <strong>{stat.match(/^[^ ]+/)?.[0]}</strong>{" "}
-                        {stat.replace(/^[^ ]+\s*/, "")}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {item.effectGroups?.map((effect, i) => (
-                  <section className="tooltip-effect" key={i}>
-                    <div className="tooltip-effect-heading">
-                      <strong>{effect.kind}</strong>
-                      {effect.kind === "Active" && item.cooldown > 0 && (
-                        <span className="tooltip-cooldown">
-                          <StatIcon stat="Cooldown" size={18} />
-                          {item.cooldown}s cooldown
-                        </span>
-                      )}
-                    </div>
-                    {effect.description && <p>{effect.description}</p>}
-                    {effect.stats.length > 0 && (
-                      <>
-                        <ul className="tooltip-metrics">
-                          {effect.stats.slice(0, 3).map((stat, j) => (
-                            <Metric stat={stat} key={j} />
-                          ))}
-                        </ul>
-                        {effect.stats.length > 3 && (
-                          <ul className="tooltip-secondary-stats">
-                            {effect.stats.slice(3).map((stat, j) => (
-                              <li key={j}>
-                                <StatIcon stat={stat} size={16} />
-                                {stat}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </>
-                    )}
-                  </section>
-                ))}
-                {item.components.some((id) => byId[id]) && (
-                  <section className="tooltip-recipe">
-                    <h4>Components</h4>
-                    {item.components
-                      .filter((id) => byId[id])
-                      .map((id) => (
-                        <div key={id}>
-                          <img src={assetUrl(byId[id].icon)} alt="" />
-                          <span>{byId[id].name}</span>
-                          <small>{byId[id].cost.toLocaleString("en-US")}</small>
-                        </div>
-                      ))}
-                  </section>
-                )}
-                {items.some((i) => i.components.includes(item.id)) && (
-                  <section className="tooltip-recipe">
-                    <h4>Upgrades to</h4>
-                    {items
-                      .filter((i) => i.components.includes(item.id))
-                      .map((i) => (
-                        <div key={i.id}>
-                          <img src={assetUrl(i.icon)} alt="" />
-                          <span>{i.name}</span>
-                          <small>{i.cost.toLocaleString("en-US")}</small>
-                        </div>
-                      ))}
-                  </section>
-                )}
-                <AbilityPreview draft={draft} item={item} />
-                <p className="tooltip-hint">{hint}</p>
-              </div>
-            </div>
+            <ItemCard item={item} draft={draft} hint={hint} />
           </div>,
           document.body,
         )}
