@@ -1,6 +1,6 @@
 {
   "source": "https://deadlock.wiki/Heroes",
-  "fetched": "2026-11-03T12:02:32.128Z",
+  "fetched": "2026-12-01T09:18:07.997Z",
   "heroes": [
     {
       "id": "hero_atlas",
@@ -28,7 +28,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 6,
         "LightMeleeDamage": 50,
-        "MaxHealth": 800,
+        "MaxHealth": 760,
         "MaxMoveSpeed": 6.4,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -43,14 +43,14 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.1,
-        "MaxHealth": 49,
+        "BulletDamage": 0.105,
+        "MaxHealth": 51,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.738,
         "HeavyMeleeDamage": 4.0322,
-        "DPS": 1.4286,
-        "SustainedDPS": 0.84839
+        "DPS": 1.5,
+        "SustainedDPS": 0.89081
       },
       "spirit": {},
       "weapon": {
@@ -644,7 +644,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 77,
         "LightMeleeDamage": 63,
-        "MaxHealth": 770,
+        "MaxHealth": 730,
         "MaxMoveSpeed": 7.2,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -659,20 +659,20 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.825,
-        "BulletDamageAltFire": 0.5,
-        "MaxHealth": 45,
+        "BulletDamage": 0.866,
+        "BulletDamageAltFire": 0.525,
+        "MaxHealth": 47,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 2.9092,
-        "DPS": 2.1711,
-        "SustainedDPS": 1.5092
+        "DPS": 2.279,
+        "SustainedDPS": 1.5842
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 127,
-        "BulletDamage": 18.5,
+        "BulletDamage": 19.24,
         "RoundsPerSecond": 2.6316,
         "ClipSize": 15,
         "ReloadTime": 2.5,
@@ -693,8 +693,8 @@
         "HitOnceAcrossAllBullets": true,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 48.685,
-        "SustainedDPS": 33.842,
+        "DPS": 50.632,
+        "SustainedDPS": 35.195,
         "NameKey": "citadel_weapon_fencer_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_MediumRange",
@@ -780,7 +780,7 @@
             },
             {
               "Name": "Cooldown",
-              "Value": 12,
+              "Value": 11,
               "Scale": {
                 "Value": 1,
                 "Type": "cooldown"
@@ -843,7 +843,7 @@
           "icon": "/abilities/hero_fencer-2.png",
           "iconSource": "https://cdn.deadlock.wiki/Riposte.png",
           "descriptions": [
-            "Prepare to deflect the next incoming attack. On a successful deflection, briefly become invulnerable and target an enemy hero to dash towards them, immobilizing them, preventing them from parrying, and reducing their Melee Resist. Press Ability 2 to select a target. Does not trigger against trooper or neutral damage."
+            "Prepare to deflect all incoming ability and melee damage. On a successful deflection, briefly become invulnerable and gain the ability to dash to an enemy hero whose attack you deflected. Hitting them deals spirit damage, knocks them back, applies slow and prevents stamina usage. While deflecting, bullets are reflected back at the attacker. Press Ability 2 to counter attack. Reflected bullets do not trigger the counter attack."
           ],
           "passive": false,
           "properties": [
@@ -855,35 +855,35 @@
             },
             {
               "Title": "On Pommel Hit:",
-              "Key": "StunDuration",
-              "NameKey": "ImmobilizeDuration",
-              "Name": "Immobilize Duration",
-              "Value": 1.5,
+              "Key": "Damage",
+              "Name": "Damage",
+              "Value": 100,
               "Scale": {
-                "Value": 1,
-                "Type": "duration"
+                "Value": 1.5,
+                "Type": "spirit"
               },
-              "Type": "duration",
-              "unit": "s",
-              "statIcon": "/stat-icons/AttributeIconTechDuration.png",
-              "statIconSource": "https://cdn.deadlock.wiki/AttributeIconTechDuration.png",
+              "Type": "tech_damage",
+              "unit": "",
+              "statIcon": "/stat-icons/Spirit_damage.png",
+              "statIconSource": "https://cdn.deadlock.wiki/Spirit_damage.png",
+              "statFilter": "none"
+            },
+            {
+              "Title": "On Pommel Hit:",
+              "Key": "SlowPercent",
+              "Name": "Move Speed",
+              "Value": 50,
+              "Type": "slow",
+              "unit": "%",
+              "statIcon": "/stat-icons/MoveSlow.png",
+              "statIconSource": "https://cdn.deadlock.wiki/MoveSlow.png",
               "statFilter": "brightness(0)saturate(100%)invert(78%)sepia(43%)saturate(4738%)hue-rotate(215deg)brightness(100%)contrast(102%)"
             },
             {
               "Title": "On Pommel Hit:",
-              "Key": "MeleeResistReduction",
-              "Name": "Melee Resist",
-              "Value": -25,
-              "Type": "bullet_armor_down",
-              "unit": "%",
-              "statIcon": "/stat-icons/Bullet_Armor.png",
-              "statIconSource": "https://cdn.deadlock.wiki/Bullet_Armor.png",
-              "statFilter": "none"
-            },
-            {
-              "Key": "MeleeResistReductionDuration",
-              "Name": "Melee Resist Reduction Duration",
-              "Value": 3,
+              "Key": "SlowDuration",
+              "Name": "Slow Duration",
+              "Value": 2,
               "Scale": {
                 "Value": 1,
                 "Type": "duration"
@@ -893,6 +893,20 @@
               "statIcon": "/stat-icons/AttributeIconTechDuration.png",
               "statIconSource": "https://cdn.deadlock.wiki/AttributeIconTechDuration.png",
               "statFilter": "brightness(0)saturate(100%)invert(78%)sepia(43%)saturate(4738%)hue-rotate(215deg)brightness(100%)contrast(102%)"
+            },
+            {
+              "Name": "Cast Range",
+              "Value": 35,
+              "Scale": {
+                "Value": 1,
+                "Type": "range"
+              },
+              "Type": "range",
+              "Key": "AbilityCastRange",
+              "unit": "m",
+              "statIcon": "/stat-icons/CastRange.png",
+              "statIconSource": "https://cdn.deadlock.wiki/CastRange.png",
+              "statFilter": "brightness(0) saturate(100%) invert(69%) sepia(4%) saturate(19%) hue-rotate(356deg) brightness(87%) contrast(95%)"
             },
             {
               "Name": "Channel Duration",
@@ -910,7 +924,7 @@
             },
             {
               "Name": "Cooldown",
-              "Value": 22,
+              "Value": 20,
               "Scale": {
                 "Value": 1,
                 "Type": "cooldown"
@@ -927,17 +941,6 @@
               "Value": -1,
               "Type": "charge_cooldown",
               "Key": "AbilityCooldownBetweenCharge",
-              "unit": "s"
-            },
-            {
-              "Name": "Time Window",
-              "Value": 35,
-              "Scale": {
-                "Value": 1,
-                "Type": "range"
-              },
-              "Type": "distance",
-              "Key": "DashRange",
               "unit": "s"
             },
             {
@@ -992,31 +995,15 @@
               "Value": 6,
               "Key": "SlashRadius",
               "unit": "m"
-            },
-            {
-              "Name": "Slow Duration",
-              "Value": 4,
-              "Scale": {
-                "Value": 1,
-                "Type": "duration"
-              },
-              "Key": "SlowDuration",
-              "unit": "s"
-            },
-            {
-              "Name": "Move Speed",
-              "Value": 40,
-              "Key": "SlowPercent",
-              "unit": "%"
             }
           ],
           "upgrades": [
             {
-              "AbilityCooldown": -8
+              "AbilityCooldown": -9
             },
             {
-              "MeleeResistReduction": -25,
-              "StunDuration": 0.6,
+              "Damage": 100,
+              "SlowDuration": 1.25,
               "DescKey": "ability_fencer_riposte_t2_desc"
             },
             {
@@ -1026,14 +1013,15 @@
             }
           ],
           "upgradeDescriptions": [
-            "-8s Cooldown",
-            "-25% Melee Resist and +0.6s Immobilize Duration",
+            "-9s Cooldown",
+            "+100 Damage +1.25s Debuff Duration",
             "Gain 75% Bullet, Spirit & Melee Lifesteal against the Riposte target for 13s"
           ],
           "behavior": [
             "BehaviorChannelled",
             "BehaviorNoTarget",
-            "BehaviorDisplaysDamageImpact"
+            "BehaviorDisplaysDamageImpact",
+            "BehaviorCastableWhileBusy"
           ]
         },
         {
@@ -1127,7 +1115,7 @@
             },
             {
               "Name": "Cooldown",
-              "Value": 26,
+              "Value": 30,
               "Scale": {
                 "Value": 1,
                 "Type": "cooldown"
@@ -1449,14 +1437,14 @@
               "AbilityCooldown": -35
             },
             {
-              "BonusDamagePercent": 50,
+              "BonusDamagePercent": 60,
               "DescKey": "ability_fencer_ultimate_t3_desc"
             }
           ],
           "upgradeDescriptions": [
             "+8m Dash Range",
             "-35s Cooldown",
-            "+50% Bonus Damage"
+            "+60% Bonus Damage"
           ],
           "behavior": [
             "BehaviorChannelled",
@@ -1488,7 +1476,7 @@
         "AirDashSpeed": 17,
         "BaseHealthRegen": 2.5,
         "BaseWeaponDamageIncrease": 0,
-        "BulletResist": -7,
+        "BulletResist": -4,
         "CritDamageBonusPercent": -20,
         "CritDamageReceivedPercent": 0,
         "CrouchSpeed": 4.75,
@@ -1500,8 +1488,8 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 88,
         "LightMeleeDamage": 50,
-        "MaxHealth": 780,
-        "MaxMoveSpeed": 6.5,
+        "MaxHealth": 740,
+        "MaxMoveSpeed": 6.4,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
         "ProcBuildUpRateScale": 1,
@@ -1516,21 +1504,21 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.41,
-        "MaxHealth": 45,
+        "BulletDamage": 0.431,
+        "MaxHealth": 47,
         "PowerIncreases": 1,
         "TechPower": 1.1,
-        "LightMeleeDamage": 0.7,
-        "HeavyMeleeDamage": 1.624,
-        "DPS": 1.3226,
-        "SustainedDPS": 0.86014
+        "LightMeleeDamage": 0.63,
+        "HeavyMeleeDamage": 1.4616,
+        "DPS": 1.3903,
+        "SustainedDPS": 0.90419
       },
       "spirit": {
-        "TechResist": 0.07
+        "TechResist": 0.02
       },
       "weapon": {
         "BulletSpeed": 177.8,
-        "BulletDamage": 8.8,
+        "BulletDamage": 9.15,
         "RoundsPerSecond": 3.2258,
         "ClipSize": 15,
         "ReloadTime": 2.5,
@@ -1543,7 +1531,7 @@
         "FalloffEndScale": 0.1,
         "FalloffBias": 0.5,
         "BulletGravityScale": 0,
-        "BulletRadius": 0.1778,
+        "BulletRadius": 0.2159,
         "BulletsPerShot": 3,
         "BulletsPerBurst": 1,
         "BurstInterShotInterval": 0,
@@ -1551,8 +1539,8 @@
         "HitOnceAcrossAllBullets": true,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 28.387,
-        "SustainedDPS": 18.462,
+        "DPS": 29.516,
+        "SustainedDPS": 19.196,
         "NameKey": "citadel_weapon_baba_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_RapidFire",
@@ -1595,9 +1583,9 @@
             {
               "Key": "MagicDamagePerBullet",
               "Name": "Spirit Damage Per Bullet",
-              "Value": 8,
+              "Value": 18,
               "Scale": {
-                "Value": 0.26,
+                "Value": 0.3,
                 "Type": "spirit"
               },
               "Type": "tech_damage",
@@ -1609,7 +1597,7 @@
             {
               "Key": "DebuffDuration",
               "Name": "Debuff Duration",
-              "Value": 16,
+              "Value": 10,
               "Scale": {
                 "Value": 1,
                 "Type": "duration"
@@ -1674,7 +1662,7 @@
             },
             {
               "Name": "Cooldown",
-              "Value": 28,
+              "Value": 26,
               "Scale": {
                 "Value": 1,
                 "Type": "cooldown"
@@ -1737,7 +1725,7 @@
             },
             {
               "AbilityCooldown": -12,
-              "DebuffDuration": 8,
+              "DebuffDuration": 6,
               "DescKey": "ability_baba_bubbling_brew_t2_desc"
             },
             {
@@ -1748,7 +1736,7 @@
           ],
           "upgradeDescriptions": [
             "+8 Spirit Damage Per Bullet",
-            "-12s Cooldown+8s Debuff Duration",
+            "-12s Cooldown+6s Debuff Duration",
             "+1 ChargeOn Hit: Pull enemies 7m"
           ],
           "behavior": [
@@ -1763,7 +1751,7 @@
           "icon": "/abilities/hero_baba-2.png",
           "iconSource": "https://cdn.deadlock.wiki/Granny_Long_Legs.png",
           "descriptions": [
-            "Your bench's legs extend, granting bonus move speed, higher jumps, Debuff Resistance and Melee Resistance. Light Melee: Perform a kick that knocks enemies back. Heavy Melee: Perform a ground pound that applies knockup, slow, and deals spirit damage. Hold Crouch / slide to charge a high jump, release to jump."
+            "Your bench's legs extend, granting bonus move speed, higher jumps, Debuff Resistance and Melee Resistance. Light Melee: Perform a kick that knocks enemies back and deals spirit damage. Heavy Melee: Perform a ground pound that applies knockup, slow, and deals spirit damage. Hold Crouch / slide to charge a high jump, release to jump."
           ],
           "passive": false,
           "properties": [
@@ -1780,7 +1768,7 @@
             {
               "Key": "StatusResistancePercent",
               "Name": "Debuff Resist",
-              "Value": 30,
+              "Value": 25,
               "Type": "duration",
               "unit": "%",
               "statIcon": "/stat-icons/AttributeIconTechDuration.png",
@@ -1790,16 +1778,16 @@
             {
               "Key": "MeleeResist",
               "Name": "Melee Resist",
-              "Value": 30,
+              "Value": 25,
               "Type": "melee_resist",
               "unit": "%"
             },
             {
               "Key": "MeleeSpiritDamage",
               "Name": "Light Melee Spirit Damage",
-              "Value": 0,
+              "Value": 26,
               "Scale": {
-                "Value": 0,
+                "Value": 0.32,
                 "Type": "spirit"
               },
               "Type": "tech_damage",
@@ -1827,7 +1815,7 @@
               "Name": "Heavy Melee Damage",
               "Value": 75,
               "Scale": {
-                "Value": 0.6,
+                "Value": 0.9,
                 "Type": "spirit"
               },
               "Type": "tech_damage",
@@ -1862,7 +1850,7 @@
             },
             {
               "Name": "Cooldown",
-              "Value": 32,
+              "Value": 30,
               "Scale": {
                 "Value": 1,
                 "Type": "cooldown"
@@ -2033,7 +2021,7 @@
               "Name": "Burn DPS",
               "Value": 12,
               "Scale": {
-                "Value": 0.152,
+                "Value": 0.13,
                 "Type": "spirit"
               },
               "Type": "tech_damage",
@@ -2068,7 +2056,7 @@
             },
             {
               "Name": "Cooldown",
-              "Value": 27,
+              "Value": 28,
               "Scale": {
                 "Value": 1,
                 "Type": "cooldown"
@@ -2160,7 +2148,8 @@
             "BehaviorProjectileFiredAsBullet",
             "BehaviorCooldownOnChannelEnd",
             "BehaviorDontInterruptSlideOnCast",
-            "BehaviorHoldsAtMaxChannel"
+            "BehaviorHoldsAtMaxChannel",
+            "BehaviorCanCastOnZipline"
           ]
         },
         {
@@ -2178,7 +2167,7 @@
               "Key": "BarrageMaxDamage",
               "NameKey": "MaxDamage",
               "Name": "Max Damage",
-              "Value": 450,
+              "Value": 650,
               "Scale": {
                 "Value": 1.6,
                 "Type": "spirit"
@@ -2208,7 +2197,7 @@
               "Key": "TimeToMaxStacks",
               "NameKey": "BabaUlt2TimeToMaxStacks",
               "Name": "Time To Max Stacks",
-              "Value": 3.5,
+              "Value": 4,
               "Type": "duration",
               "unit": "s",
               "statIcon": "/stat-icons/AttributeIconTechDuration.png",
@@ -2235,7 +2224,7 @@
             },
             {
               "Name": "Cast Range",
-              "Value": 18,
+              "Value": 20,
               "Scale": {
                 "Value": 1,
                 "Type": "range"
@@ -2313,7 +2302,7 @@
           "upgrades": [
             {
               "MaxSlow": 32,
-              "AbilityCastRange": 4,
+              "AbilityCastRange": 5,
               "DescKey": "ability_baba_ultimate_2_t1_desc"
             },
             {
@@ -2332,7 +2321,7 @@
             }
           ],
           "upgradeDescriptions": [
-            "+4m Cast Range+32% Max Slow",
+            "+5m Cast Range+32% Max Slow",
             "-55s Cooldown",
             "+125 Max Damage +1.5 Spirit Scaling+0.5s Max Duration"
           ],
@@ -2374,7 +2363,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 15,
         "LightMeleeDamage": 63,
-        "MaxHealth": 880,
+        "MaxHealth": 830,
         "MaxMoveSpeed": 6.45,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -2389,21 +2378,21 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.115,
-        "MaxHealth": 52,
+        "BulletDamage": 0.121,
+        "MaxHealth": 55,
         "BonusAttackRange": 1.5,
         "PowerIncreases": 1,
         "BulletResist": 0.3,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 2.9092,
-        "DPS": 1.3691,
-        "SustainedDPS": 0.9615
+        "DPS": 1.4405,
+        "SustainedDPS": 1.0117
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 508,
-        "BulletDamage": 4.98,
+        "BulletDamage": 5.18,
         "RoundsPerSecond": 11.905,
         "ClipSize": 66,
         "ReloadTime": 2.35,
@@ -2424,8 +2413,8 @@
         "HitOnceAcrossAllBullets": false,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 59.287,
-        "SustainedDPS": 41.637,
+        "DPS": 61.668,
+        "SustainedDPS": 43.309,
         "NameKey": "citadel_weapon_bebop_set",
         "DescKey": "citadel_weapon_bebop_set_desc",
         "WeaponTypes": [
@@ -3028,7 +3017,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 72,
         "LightMeleeDamage": 50,
-        "MaxHealth": 820,
+        "MaxHealth": 775,
         "MaxMoveSpeed": 7,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -3043,19 +3032,19 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.127,
-        "MaxHealth": 53,
+        "BulletDamage": 0.133,
+        "MaxHealth": 55,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 1.4942,
-        "SustainedDPS": 0.69909
+        "DPS": 1.5647,
+        "SustainedDPS": 0.73212
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 513.1,
-        "BulletDamage": 6.3,
+        "BulletDamage": 6.55,
         "RoundsPerSecond": 11.765,
         "ClipSize": 30,
         "ReloadTime": 2.9,
@@ -3076,8 +3065,8 @@
         "HitOnceAcrossAllBullets": false,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 74.12,
-        "SustainedDPS": 34.679,
+        "DPS": 77.061,
+        "SustainedDPS": 36.055,
         "NameKey": "citadel_weapon_punkgoat_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_CloseRange"
@@ -3804,7 +3793,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 16,
         "LightMeleeDamage": 63,
-        "MaxHealth": 730,
+        "MaxHealth": 695,
         "MaxMoveSpeed": 6.8,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -3819,19 +3808,19 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.043,
-        "MaxHealth": 37,
+        "BulletDamage": 0.045,
+        "MaxHealth": 39,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 2.9092,
-        "DPS": 1.8429,
-        "SustainedDPS": 0.90703
+        "DPS": 1.9286,
+        "SustainedDPS": 0.94922
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 317.5,
-        "BulletDamage": 1.84,
+        "BulletDamage": 1.91,
         "RoundsPerSecond": 4.7619,
         "ClipSize": 12,
         "ReloadTime": 2.6,
@@ -3852,8 +3841,8 @@
         "HitOnceAcrossAllBullets": false,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 78.857,
-        "SustainedDPS": 38.812,
+        "DPS": 81.857,
+        "SustainedDPS": 40.289,
         "NameKey": "citadel_weapon_nano_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_Spreadshot",
@@ -4127,15 +4116,15 @@
               "DescKey": "ability_nano_dash_t2_desc"
             },
             {
-              "CooldownRefundPercent": 50,
-              "ImpactDamage": 90,
+              "CooldownRefundPercent": 60,
+              "ImpactDamage": 100,
               "DescKey": "ability_nano_dash_t3_desc"
             }
           ],
           "upgradeDescriptions": [
             "+25 Heal Amount",
             "Heroes killed within 3s grant +200 souls",
-            "+90 Damage & On Hero Hit: 50% Cooldown Refund"
+            "+100 Damage & On Hero Hit: 60% Cooldown Refund"
           ],
           "behavior": [
             "BehaviorNoTarget",
@@ -4444,7 +4433,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 81,
         "LightMeleeDamage": 50,
-        "MaxHealth": 690,
+        "MaxHealth": 655,
         "MaxMoveSpeed": 6.2,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -4459,19 +4448,19 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.82,
-        "MaxHealth": 33,
+        "BulletDamage": 0.861,
+        "MaxHealth": 35,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 1.4138,
-        "SustainedDPS": 0.98794
+        "DPS": 1.4845,
+        "SustainedDPS": 1.0373
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 50,
-        "BulletDamage": 18,
+        "BulletDamage": 18.72,
         "RoundsPerSecond": 1.7241,
         "ClipSize": 8,
         "ReloadTime": 2,
@@ -4493,8 +4482,8 @@
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
         "ExplosionRadius": 0,
-        "DPS": 31.034,
-        "SustainedDPS": 21.686,
+        "DPS": 32.275,
+        "SustainedDPS": 22.554,
         "NameKey": "citadel_weapon_unicorn_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_MediumRange",
@@ -4806,7 +4795,7 @@
               "DescKey": "ability_unicorn_prismaticguard_t2_desc"
             },
             {
-              "DebuffDuration": 1.25,
+              "DebuffDuration": 0.75,
               "AbilityCooldown": -20,
               "DescKey": "ability_unicorn_prismaticguard_t3_desc"
             }
@@ -4814,7 +4803,7 @@
           "upgradeDescriptions": [
             "+3.5m Move Speed",
             "+70 Barrier and Increased Barrier Spirit Scaling",
-            "+1.25 Silence Duration and -20s Cooldown. Allows Shining Wonder Bounce."
+            "+0.75 Silence Duration and -20s Cooldown. Allows Shining Wonder Bounce."
           ],
           "behavior": [
             "BehaviorNoTarget",
@@ -4850,7 +4839,7 @@
             {
               "Key": "MagicIncreasePerStack",
               "Name": "Spirit Amp per Stack",
-              "Value": 7,
+              "Value": 6,
               "Type": "tech_armor_down",
               "unit": "%",
               "statIcon": "/stat-icons/Spirit_Armor.png",
@@ -4924,7 +4913,7 @@
             },
             {
               "Name": "Cast Range",
-              "Value": 30,
+              "Value": 25,
               "Scale": {
                 "Value": 1,
                 "Type": "range"
@@ -4999,17 +4988,18 @@
             {
               "ImpactDamage": 70,
               "AbilityCooldown": -22,
+              "AbilityCastRange": 5,
               "DescKey": "ability_unicorn_luminousstrike_t2_desc"
             },
             {
-              "MagicIncreasePerStack": 4,
+              "MagicIncreasePerStack": 5,
               "FireRatePerStack": 9
             }
           ],
           "upgradeDescriptions": [
             "+2 Charges",
-            "-22s Cooldown and +70 Impact Damage",
-            "+9% Fire Rate per Stack+4% Spirit Amp per Stack"
+            "-22s Cooldown, +70 Impact Damage and +5m Cast Range",
+            "+9% Fire Rate per Stack+5% Spirit Amp per Stack"
           ],
           "behavior": [
             "BehaviorAlwaysPreviewRadius",
@@ -5046,7 +5036,7 @@
             {
               "Key": "SlowPercent",
               "Name": "Move Speed",
-              "Value": 32,
+              "Value": 28,
               "Type": "slow",
               "unit": "%",
               "statIcon": "/stat-icons/MoveSlow.png",
@@ -5086,7 +5076,7 @@
             {
               "Key": "BounceRadius",
               "Name": "Bounce Range",
-              "Value": 15.5,
+              "Value": 15,
               "Scale": {
                 "Value": 1,
                 "Type": "range"
@@ -5112,7 +5102,7 @@
             },
             {
               "Name": "Cooldown",
-              "Value": 160,
+              "Value": 170,
               "Scale": {
                 "Value": 1,
                 "Type": "cooldown"
@@ -5142,7 +5132,7 @@
           "upgrades": [
             {
               "GroundDashReductionPercent": -14,
-              "SlowPercent": 16,
+              "SlowPercent": 14,
               "DescKey": "ability_unicorn_dazzlingorb_t1_desc"
             },
             {
@@ -5162,7 +5152,7 @@
             }
           ],
           "upgradeDescriptions": [
-            "-16% Move Speed and -14% Dash Distance",
+            "-14% Move Speed and -14% Dash Distance",
             "+90 Damage and Increased Spirit Scaling",
             "+6 Max Bounces and -30s Cooldown"
           ],
@@ -5206,7 +5196,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 78,
         "LightMeleeDamage": 50,
-        "MaxHealth": 730,
+        "MaxHealth": 695,
         "MaxMoveSpeed": 6.4,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -5221,20 +5211,20 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.42,
-        "BulletDamageAltFire": 1.6,
-        "MaxHealth": 39,
+        "BulletDamage": 0.441,
+        "BulletDamageAltFire": 1.68,
+        "MaxHealth": 41,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 1.68,
-        "SustainedDPS": 0.87761
+        "DPS": 1.764,
+        "SustainedDPS": 0.92149
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 177.8,
-        "BulletDamage": 15,
+        "BulletDamage": 15.6,
         "RoundsPerSecond": 4,
         "ClipSize": 14,
         "ReloadTime": 3.2,
@@ -5257,8 +5247,8 @@
         "AmmoConsumedPerShot": 1,
         "ExplosionRadius": 0,
         "ExplosionDamageScaleAtMaxRadius": 0.7,
-        "DPS": 60,
-        "SustainedDPS": 31.343,
+        "DPS": 62.4,
+        "SustainedDPS": 32.597,
         "NameKey": "citadel_weapon_deadpack_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_BurstFire",
@@ -5282,7 +5272,7 @@
               "Name": "Damage",
               "Value": 27,
               "Scale": {
-                "Value": 0.74,
+                "Value": 0.62,
                 "Type": "spirit"
               },
               "Type": "tech_damage",
@@ -5296,7 +5286,7 @@
               "Name": "Marked Damage",
               "Value": 45,
               "Scale": {
-                "Value": 1.1,
+                "Value": 1.012,
                 "Type": "spirit"
               },
               "Type": "tech_damage",
@@ -5383,7 +5373,7 @@
             },
             {
               "Name": "Cooldown",
-              "Value": 25,
+              "Value": 26,
               "Scale": {
                 "Value": 1,
                 "Type": "cooldown"
@@ -5452,14 +5442,14 @@
               "CoatedDamage": {
                 "Value": 0,
                 "Scale": {
-                  "Value": 0.35,
+                  "Value": 0.322,
                   "Type": "spirit"
                 }
               },
               "Damage": {
                 "Value": 0,
                 "Scale": {
-                  "Value": 0.35,
+                  "Value": 0.322,
                   "Type": "spirit"
                 }
               },
@@ -5477,7 +5467,8 @@
             "BehaviorProjectilePassThroughWorld",
             "BehaviorShowCastRangeAsSatSphereWhileCasting",
             "BehaviorDontInterruptSlideOnCast",
-            "BehaviorRefundHalfCooldownOnChannelInterrupt"
+            "BehaviorRefundHalfCooldownOnChannelInterrupt",
+            "BehaviorCountsAsAbilityUse"
           ]
         },
         {
@@ -5581,7 +5572,7 @@
             },
             {
               "Name": "Radius",
-              "Value": 8,
+              "Value": 6.5,
               "Scale": {
                 "Value": 1,
                 "Type": "radius"
@@ -5620,9 +5611,9 @@
             },
             {
               "HealOnHit": {
-                "Value": 150,
+                "Value": 125,
                 "Scale": {
-                  "Value": 2,
+                  "Value": 1.7,
                   "Type": "spirit"
                 }
               },
@@ -5645,7 +5636,8 @@
             "BehaviorCannotCancelDuringChannel",
             "BehaviorDisplaysDamageImpact",
             "BehaviorMovement",
-            "BehaviorCanSetQuickCast"
+            "BehaviorCanSetQuickCast",
+            "BehaviorFlying"
           ]
         },
         {
@@ -5818,8 +5810,8 @@
             "BehaviorDisplaysDamageImpact",
             "BehaviorDontAimFacingEnemy",
             "BehaviorRequireAbilityButtonToCancel",
-            "BehaviorDoNotAllowSpamProc",
-            "BehaviorDoNotCancelOnParry"
+            "BehaviorDoNotCancelOnParry",
+            "BehaviorCountsAsAbilityUse"
           ]
         },
         {
@@ -5883,7 +5875,7 @@
               "Key": "BonusDamagePercent",
               "NameKey": "DeadpackUltBonusTotalDamage",
               "Name": "Bonus Damage",
-              "Value": 75,
+              "Value": 55,
               "unit": "%"
             },
             {
@@ -5995,7 +5987,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 64,
         "LightMeleeDamage": 51.5,
-        "MaxHealth": 755,
+        "MaxHealth": 715,
         "MaxMoveSpeed": 6.9,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -6010,19 +6002,19 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.49,
-        "MaxHealth": 41,
+        "BulletDamage": 0.515,
+        "MaxHealth": 43,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6816,
-        "DPS": 1.1111,
-        "SustainedDPS": 0.76009
+        "DPS": 1.1678,
+        "SustainedDPS": 0.79887
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 508,
-        "BulletDamage": 20.1,
+        "BulletDamage": 20.9,
         "RoundsPerSecond": 2.2676,
         "ClipSize": 12,
         "ReloadTime": 2.444,
@@ -6043,8 +6035,8 @@
         "HitOnceAcrossAllBullets": true,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 45.579,
-        "SustainedDPS": 31.179,
+        "DPS": 47.393,
+        "SustainedDPS": 32.42,
         "NameKey": "citadel_weapon_drifter_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_Spreadshot",
@@ -6744,7 +6736,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 11,
         "LightMeleeDamage": 50,
-        "MaxHealth": 880,
+        "MaxHealth": 830,
         "MaxMoveSpeed": 6.7,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -6759,20 +6751,20 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.5,
-        "MaxHealth": 61,
+        "BulletDamage": 0.525,
+        "MaxHealth": 64,
         "PowerIncreases": 1,
         "BulletResist": 0.625,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 1.9047,
-        "SustainedDPS": 1.3158
+        "DPS": 2,
+        "SustainedDPS": 1.3816
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 320,
-        "BulletDamage": 12.6,
+        "BulletDamage": 13.1,
         "RoundsPerSecond": 3.8095,
         "ClipSize": 20,
         "ReloadTime": 2.35,
@@ -6793,8 +6785,8 @@
         "HitOnceAcrossAllBullets": false,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 48,
-        "SustainedDPS": 33.158,
+        "DPS": 49.904,
+        "SustainedDPS": 34.474,
         "NameKey": "citadel_weapon_dynamo_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_MediumRange",
@@ -7349,8 +7341,8 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 76,
         "LightMeleeDamage": 50,
-        "MaxHealth": 730,
-        "MaxMoveSpeed": 6.7,
+        "MaxHealth": 695,
+        "MaxMoveSpeed": 6.5,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
         "ProcBuildUpRateScale": 1,
@@ -7364,20 +7356,20 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.052,
-        "MaxHealth": 35,
+        "BulletDamage": 0.055,
+        "MaxHealth": 37,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 0.5098,
-        "SustainedDPS": 0.30233
+        "DPS": 0.51163,
+        "SustainedDPS": 0.30986
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 635,
-        "BulletDamage": 3.6,
-        "RoundsPerSecond": 9.8039,
+        "BulletDamage": 3.74,
+        "RoundsPerSecond": 9.3023,
         "ClipSize": 40,
         "ReloadTime": 2.8,
         "ReloadMovespeed": 1,
@@ -7397,8 +7389,8 @@
         "HitOnceAcrossAllBullets": false,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 35.294,
-        "SustainedDPS": 20.93,
+        "DPS": 34.791,
+        "SustainedDPS": 21.07,
         "NameKey": "citadel_weapon_necro_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_BeamWeapon",
@@ -8246,7 +8238,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 17,
         "LightMeleeDamage": 50,
-        "MaxHealth": 780,
+        "MaxHealth": 740,
         "MaxMoveSpeed": 6.3,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -8261,14 +8253,14 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.85,
-        "MaxHealth": 38,
+        "BulletDamage": 0.893,
+        "MaxHealth": 40,
         "PowerIncreases": 1,
         "TechPower": 1.6,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 1.4167,
-        "SustainedDPS": 1.1514
+        "DPS": 1.4884,
+        "SustainedDPS": 1.2097
       },
       "spirit": {
         "MaxMoveSpeed": 0.0084,
@@ -8278,7 +8270,7 @@
       },
       "weapon": {
         "BulletSpeed": 495.3,
-        "BulletDamage": 23.51,
+        "BulletDamage": 24.45,
         "RoundsPerSecond": 1.6667,
         "ClipSize": 17,
         "ReloadTime": 2.35,
@@ -8299,8 +8291,8 @@
         "HitOnceAcrossAllBullets": true,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 39.184,
-        "SustainedDPS": 31.847,
+        "DPS": 40.751,
+        "SustainedDPS": 33.12,
         "NameKey": "citadel_weapon_orion_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_MediumRange",
@@ -8578,7 +8570,8 @@
             "BehaviorNoTarget",
             "BehaviorAllowAltCast",
             "BehaviorMovement",
-            "BehaviorDeactivateCrouchToggleOnCast"
+            "BehaviorDeactivateCrouchToggleOnCast",
+            "BehaviorFlying"
           ]
         },
         {
@@ -8917,7 +8910,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 13,
         "LightMeleeDamage": 50,
-        "MaxHealth": 730,
+        "MaxHealth": 695,
         "MaxMoveSpeed": 8.2,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -8933,7 +8926,7 @@
       },
       "level": {
         "BulletDamage": 0.143,
-        "MaxHealth": 33,
+        "MaxHealth": 35,
         "PowerIncreases": 1,
         "TechPower": 0.5,
         "LightMeleeDamage": 1.58,
@@ -9552,7 +9545,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 14,
         "LightMeleeDamage": 50,
-        "MaxHealth": 780,
+        "MaxHealth": 740,
         "MaxMoveSpeed": 8.2,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -9567,21 +9560,21 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 1.144,
-        "MaxHealth": 43,
+        "BulletDamage": 1.05,
+        "MaxHealth": 45,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 2.4212,
-        "SustainedDPS": 1.5304
+        "DPS": 2.2222,
+        "SustainedDPS": 1.2864
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 1156,
         "BulletDamage": 19.7,
         "RoundsPerSecond": 2.1164,
-        "ClipSize": 10,
+        "ClipSize": 8,
         "ReloadTime": 2.75,
         "ReloadMovespeed": 1,
         "ReloadDelay": 0,
@@ -9601,7 +9594,7 @@
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
         "DPS": 41.693,
-        "SustainedDPS": 26.354,
+        "SustainedDPS": 24.135,
         "NameKey": "citadel_weapon_astro_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_MediumRange",
@@ -9986,7 +9979,7 @@
               "Name": "Damage",
               "Value": 55,
               "Scale": {
-                "Value": 1.116,
+                "Value": 0.9,
                 "Type": "spirit"
               },
               "Type": "bullet_damage",
@@ -10250,7 +10243,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 1,
         "LightMeleeDamage": 50,
-        "MaxHealth": 830,
+        "MaxHealth": 785,
         "MaxMoveSpeed": 6.7,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -10265,19 +10258,19 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.088,
-        "MaxHealth": 39,
+        "BulletDamage": 0.092,
+        "MaxHealth": 41,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 0.83809,
-        "SustainedDPS": 0.46726
+        "DPS": 0.87619,
+        "SustainedDPS": 0.4885
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 660.4,
-        "BulletDamage": 5.5,
+        "BulletDamage": 5.72,
         "RoundsPerSecond": 9.5238,
         "ClipSize": 27,
         "ReloadTime": 2.25,
@@ -10298,8 +10291,8 @@
         "HitOnceAcrossAllBullets": false,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 52.381,
-        "SustainedDPS": 29.204,
+        "DPS": 54.476,
+        "SustainedDPS": 30.372,
         "NameKey": "citadel_weapon_inferno_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_RapidFire",
@@ -10985,7 +10978,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 20,
         "LightMeleeDamage": 50,
-        "MaxHealth": 755,
+        "MaxHealth": 715,
         "MaxMoveSpeed": 7.2,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -11000,19 +10993,19 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.08,
-        "MaxHealth": 45,
+        "BulletDamage": 0.084,
+        "MaxHealth": 44,
         "PowerIncreases": 1,
         "TechPower": 1.2,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 1.0884,
-        "SustainedDPS": 0.54214
+        "DPS": 1.1428,
+        "SustainedDPS": 0.56925
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 571.5,
-        "BulletDamage": 4.45,
+        "BulletDamage": 4.63,
         "RoundsPerSecond": 13.605,
         "ClipSize": 33,
         "ReloadTime": 2.444,
@@ -11033,8 +11026,8 @@
         "HitOnceAcrossAllBullets": false,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 60.542,
-        "SustainedDPS": 30.157,
+        "DPS": 62.991,
+        "SustainedDPS": 31.376,
         "NameKey": "citadel_weapon_tengu_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_RapidFire",
@@ -11473,14 +11466,14 @@
               "MaxHealthRegen": 6
             },
             {
-              "AbilityCooldown": -25
+              "StunDuration": 0.75
             },
             {
-              "StunDuration": 0.75,
+              "AbilityCooldown": -25,
               "Damage": {
                 "Value": 0,
                 "Scale": {
-                  "Value": 1.5,
+                  "Value": 1.2,
                   "Type": "spirit"
                 }
               },
@@ -11489,8 +11482,8 @@
           ],
           "upgradeDescriptions": [
             "+6% Max Health Heal",
-            "-25s Cooldown",
-            "+0.75s Stun Duration and increased Damage spirit scaling"
+            "+0.75s Stun Duration",
+            "-25s Cooldown and increased Damage spirit scaling"
           ],
           "behavior": [
             "BehaviorCastableWhileBusy",
@@ -11703,6 +11696,11 @@
           ],
           "upgrades": [
             {
+              "SlowPercent": 32,
+              "DebuffDuration": 3,
+              "DescKey": "citadel_ability_tengu_airlift_t1_desc"
+            },
+            {
               "AirDropBulletShield": {
                 "Value": 300,
                 "Scale": {
@@ -11710,11 +11708,6 @@
                   "Type": "spirit"
                 }
               },
-              "DescKey": "citadel_ability_tengu_airlift_t1_desc"
-            },
-            {
-              "SlowPercent": 32,
-              "DebuffDuration": 3,
               "DescKey": "citadel_ability_tengu_airlift_t2_desc"
             },
             {
@@ -11737,8 +11730,8 @@
             }
           ],
           "upgradeDescriptions": [
-            "On Fly End : 300 Barrier to Ivy and ally that scales with Spirit",
             "+32% Slow for 3s on enemies hit",
+            "On Fly End : 300 Barrier to Ivy and ally that scales with Spirit",
             "Silence for 3s on enemies hit.Increases damage and barrier scaling."
           ],
           "behavior": [
@@ -11748,7 +11741,8 @@
             "BehaviorMovement",
             "BehaviorRequireAbilityButtonToCancel",
             "BehaviorCanSetQuickCast",
-            "BehaviorDeactivateCrouchToggleOnCast"
+            "BehaviorDeactivateCrouchToggleOnCast",
+            "BehaviorFlying"
           ]
         }
       ]
@@ -11779,8 +11773,8 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 12,
         "LightMeleeDamage": 50,
-        "MaxHealth": 880,
-        "MaxMoveSpeed": 6.7,
+        "MaxHealth": 830,
+        "MaxMoveSpeed": 6.5,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
         "ProcBuildUpRateScale": 1,
@@ -11794,15 +11788,15 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.418,
-        "MaxHealth": 60,
+        "BulletDamage": 0.439,
+        "MaxHealth": 63,
         "PowerIncreases": 1,
         "TechResist": 0.625,
         "TechPower": 1.3,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 1.5924,
-        "SustainedDPS": 0.93482
+        "DPS": 1.6724,
+        "SustainedDPS": 0.98179
       },
       "spirit": {},
       "weapon": {
@@ -12159,7 +12153,7 @@
               "AbilityCooldown": -25
             },
             {
-              "BonusSpiritPct": 35,
+              "BonusSpiritPct": 30,
               "BonusSpirit": 20,
               "DescKey": "ability_icepath_t3_desc"
             }
@@ -12167,7 +12161,7 @@
           "upgradeDescriptions": [
             "+2m Move Speed and +35% Bullet Resist for Kelvin while on Ice Path",
             "-25s Cooldown",
-            "+35% Spirit and +20 Spirit for Kelvin while on Ice Path"
+            "+30% Spirit and +20 Spirit for Kelvin while on Ice Path"
           ],
           "behavior": [
             "BehaviorDontInterruptSprint",
@@ -12187,7 +12181,7 @@
           "icon": "/abilities/hero_kelvin-3.png",
           "iconSource": "https://cdn.deadlock.wiki/Arctic_Beam.png",
           "descriptions": [
-            "Shoot freezing cold energy out in front of you, damaging targets and progressively reducing their movement and fire rate the longer you sustain the beam on them. You have reduced move speed while using Arctic Beam. The beam may also claim Souls."
+            "Shoot freezing cold energy out in front of you, damaging targets and progressively increasing your damage and reducing their movement and fire rate the longer you sustain the beam on them. You have reduced move speed while using Arctic Beam. The beam may also claim Souls."
           ],
           "passive": false,
           "properties": [
@@ -12196,7 +12190,7 @@
               "Name": "Damage Per Second",
               "Value": 45,
               "Scale": {
-                "Value": 0.38,
+                "Value": 0.32,
                 "Type": "spirit"
               },
               "Type": "tech_damage",
@@ -12228,7 +12222,7 @@
             {
               "Key": "MaxSlowTime",
               "Name": "Time To Max Debuff",
-              "Value": 2,
+              "Value": 2.5,
               "Type": "duration",
               "unit": "s",
               "statIcon": "/stat-icons/AttributeIconTechDuration.png",
@@ -12285,7 +12279,7 @@
             },
             {
               "Name": "Cooldown",
-              "Value": 28,
+              "Value": 29,
               "Scale": {
                 "Value": 1,
                 "Type": "cooldown"
@@ -12347,7 +12341,7 @@
               "DPS": {
                 "Value": 20,
                 "Scale": {
-                  "Value": 0.6,
+                  "Value": 0.5,
                   "Type": "spirit"
                 }
               },
@@ -12575,7 +12569,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 4,
         "LightMeleeDamage": 50,
-        "MaxHealth": 880,
+        "MaxHealth": 830,
         "MaxMoveSpeed": 6.3,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -12590,14 +12584,14 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 1,
-        "MaxHealth": 51,
+        "BulletDamage": 1.05,
+        "MaxHealth": 54,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 2.1164,
-        "SustainedDPS": 1.3163
+        "DPS": 2.2222,
+        "SustainedDPS": 1.3821
       },
       "spirit": {},
       "weapon": {
@@ -12647,9 +12641,9 @@
             {
               "Key": "Damage",
               "Name": "Damage",
-              "Value": 90,
+              "Value": 85,
               "Scale": {
-                "Value": 1.35,
+                "Value": 1.3,
                 "Type": "spirit"
               },
               "Type": "tech_damage",
@@ -12661,13 +12655,13 @@
             {
               "Key": "SelfDamagePct",
               "Name": "Health Cost",
-              "Value": 30,
+              "Value": 50,
               "unit": "%"
             },
             {
               "Key": "ArmingDuration",
               "Name": "Arming Duration",
-              "Value": 0.65,
+              "Value": 0.8,
               "Type": "duration",
               "unit": "s",
               "statIcon": "/stat-icons/AttributeIconTechDuration.png",
@@ -12732,7 +12726,7 @@
               "AbilityCooldown": -5
             },
             {
-              "Damage": 50,
+              "Damage": 45,
               "Radius": 2,
               "DescKey": "ability_blood_bomb_t2_desc"
             },
@@ -12744,7 +12738,7 @@
           ],
           "upgradeDescriptions": [
             "-5s Cooldown",
-            "+2m Radius and +50 Damage.",
+            "+2m Radius and +45 Damage.",
             "Bombs leave a toxic mess on the ground, dealing 30% of the original damage per second, for 6s."
           ],
           "behavior": [
@@ -13244,7 +13238,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 31,
         "LightMeleeDamage": 50,
-        "MaxHealth": 780,
+        "MaxHealth": 740,
         "MaxMoveSpeed": 7.2,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -13260,19 +13254,19 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.31,
-        "MaxHealth": 50,
+        "BulletDamage": 0.326,
+        "MaxHealth": 52,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 1.8076,
-        "SustainedDPS": 1.2276
+        "DPS": 1.9009,
+        "SustainedDPS": 1.2909
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 635,
-        "BulletDamage": 8.46,
+        "BulletDamage": 8.8,
         "RoundsPerSecond": 5.8309,
         "ClipSize": 29,
         "ReloadTime": 2.35,
@@ -13293,8 +13287,8 @@
         "HitOnceAcrossAllBullets": false,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 49.329,
-        "SustainedDPS": 33.5,
+        "DPS": 51.312,
+        "SustainedDPS": 34.847,
         "NameKey": "citadel_weapon_lash_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_BurstFire",
@@ -13995,7 +13989,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 8,
         "LightMeleeDamage": 50,
-        "MaxHealth": 780,
+        "MaxHealth": 740,
         "MaxMoveSpeed": 6.7,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -14010,20 +14004,20 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.171,
-        "MaxHealth": 52,
+        "BulletDamage": 0.18,
+        "MaxHealth": 54,
         "PowerIncreases": 1,
         "TechResist": 0.35,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 2.0357,
-        "SustainedDPS": 1.2776
+        "DPS": 2.1429,
+        "SustainedDPS": 1.3448
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 650,
-        "BulletDamage": 6.08,
+        "BulletDamage": 6.32,
         "RoundsPerSecond": 4.7619,
         "ClipSize": 66,
         "ReloadTime": 3.29,
@@ -14047,8 +14041,8 @@
         "RoundsPerSecondAtMaxSpin": 11.904761904761903,
         "SpinAcceleration": 0.5,
         "SpinDeceleration": 0.25,
-        "DPS": 72.381,
-        "SustainedDPS": 45.424,
+        "DPS": 75.238,
+        "SustainedDPS": 47.218,
         "NameKey": "citadel_weapon_forge_set",
         "DescKey": "citadel_weapon_forge_set_desc",
         "WeaponTypes": [
@@ -14757,7 +14751,7 @@
         "AirDashDistanceInMeters": 8,
         "AirDashDuration": 0.43,
         "AirDashSpeed": 18.6,
-        "BaseHealthRegen": 2,
+        "BaseHealthRegen": 1.5,
         "BaseWeaponDamageIncrease": 0,
         "CritDamageBonusPercent": 0,
         "CritDamageReceivedPercent": 0,
@@ -14771,7 +14765,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 63,
         "LightMeleeDamage": 50,
-        "MaxHealth": 660,
+        "MaxHealth": 630,
         "MaxMoveSpeed": 6.5,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -14786,19 +14780,19 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.275,
-        "MaxHealth": 27,
+        "BulletDamage": 0.289,
+        "MaxHealth": 29,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 1.0913,
-        "SustainedDPS": 0.69857
+        "DPS": 1.1468,
+        "SustainedDPS": 0.73413
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 762,
-        "BulletDamage": 7.31,
+        "BulletDamage": 7.6,
         "RoundsPerSecond": 3.9683,
         "ClipSize": 12,
         "ReloadTime": 1.7,
@@ -14819,8 +14813,8 @@
         "HitOnceAcrossAllBullets": false,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 29.008,
-        "SustainedDPS": 18.569,
+        "DPS": 30.159,
+        "SustainedDPS": 19.306,
         "NameKey": "citadel_weapon_vampirebat_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_BurstFire",
@@ -15089,14 +15083,14 @@
             },
             {
               "MaxRecasts": 1,
-              "AbilityCastRange": 4,
+              "AbilityCastRange": 3,
               "DescKey": "ability_vampirebat_batblink_t3_desc"
             }
           ],
           "upgradeDescriptions": [
             "On Cast: Gain +25% Fire Rate for 8s and add 8 bullets",
             "-10s Cooldown",
-            "+1 Recast+4m Range"
+            "+1 Recast+3m Range"
           ],
           "behavior": [
             "BehaviorChannelled",
@@ -15140,7 +15134,7 @@
               "Name": "Bonus Damage",
               "Value": 45,
               "Scale": {
-                "Value": 1.85,
+                "Value": 1.5,
                 "Type": "spirit"
               },
               "Type": "tech_damage",
@@ -15213,7 +15207,13 @@
             },
             {
               "MagicDamagePerBullet": 3,
-              "BonusDamage": 45,
+              "BonusDamage": {
+                "Value": 45,
+                "Scale": {
+                  "Value": 0.35,
+                  "Type": "spirit"
+                }
+              },
               "DescKey": "ability_vampirebat_lovebites_t2_desc"
             },
             {
@@ -15225,7 +15225,7 @@
           ],
           "upgradeDescriptions": [
             "On Proc: +24% Slow for 3s",
-            "+3 Spirit Damage per Bullet & +45 Bonus Damage",
+            "+3 Spirit Damage per Bullet & +45 Bonus Damage with increased Spirit scaling",
             "-5 Cooldown On Proc: +25% Fire Rate for 5s"
           ],
           "behavior": []
@@ -15431,7 +15431,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 52,
         "LightMeleeDamage": 50,
-        "MaxHealth": 730,
+        "MaxHealth": 695,
         "MaxMoveSpeed": 7,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -15446,19 +15446,19 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.3,
-        "MaxHealth": 45,
+        "BulletDamage": 0.315,
+        "MaxHealth": 47,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 0.81633,
-        "SustainedDPS": 0.56604
+        "DPS": 0.85715,
+        "SustainedDPS": 0.59434
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 828,
-        "BulletDamage": 14.8,
+        "BulletDamage": 15.39,
         "RoundsPerSecond": 2.7211,
         "ClipSize": 16,
         "ReloadTime": 2.6,
@@ -15479,8 +15479,8 @@
         "HitOnceAcrossAllBullets": false,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 40.272,
-        "SustainedDPS": 27.925,
+        "DPS": 41.878,
+        "SustainedDPS": 29.038,
         "NameKey": "citadel_weapon_mirage_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_MediumRange",
@@ -16008,7 +16008,7 @@
           "icon": "/abilities/hero_mirage-4.png",
           "iconSource": "https://cdn.deadlock.wiki/Traveler.png",
           "descriptions": [
-            "Target a location on the minimap. After a brief wait, teleport to that location. Taking damage or being Stunned, Immobilized, put to Sleep or Movement Silenced during the wait period causes the teleport to be interrupted. After teleporting, gain a Barrier."
+            "Target a location on the minimap. After a brief wait, teleport to that location. Taking damage or being Stunned, Immobilized, put to Sleep or Movement Silenced during the wait period causes the teleport to be interrupted. After teleporting, gain a Barrier. Alternate cast to target your base's healing area."
           ],
           "passive": false,
           "properties": [
@@ -16143,7 +16143,8 @@
             "BehaviorCanCastOnZipline",
             "BehaviorCastableWhileBusy",
             "BehaviorRequireAbilityButtonToCancel",
-            "BehaviorCanCancelDuringCastDelay"
+            "BehaviorCanCancelDuringCastDelay",
+            "BehaviorAllowAltCast"
           ]
         }
       ]
@@ -16174,7 +16175,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 18,
         "LightMeleeDamage": 50,
-        "MaxHealth": 930,
+        "MaxHealth": 880,
         "MaxMoveSpeed": 8,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -16189,21 +16190,21 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.0881,
-        "MaxHealth": 65,
+        "BulletDamage": 0.0925,
+        "MaxHealth": 68,
         "PowerIncreases": 1,
         "TechPower": 0.6,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 1.8645,
-        "SustainedDPS": 1.0679
+        "DPS": 1.9577,
+        "SustainedDPS": 1.226
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 320,
-        "BulletDamage": 2.82,
+        "BulletDamage": 2.93,
         "RoundsPerSecond": 5.291,
-        "ClipSize": 20,
+        "ClipSize": 25,
         "ReloadTime": 2.82,
         "ReloadMovespeed": 1,
         "ReloadDelay": 0,
@@ -16222,8 +16223,8 @@
         "HitOnceAcrossAllBullets": false,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 59.682,
-        "SustainedDPS": 34.182,
+        "DPS": 62.011,
+        "SustainedDPS": 38.834,
         "NameKey": "citadel_weapon_krill_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_RapidFire",
@@ -16259,7 +16260,7 @@
             {
               "Key": "DamageHealMult",
               "Name": "Hero Damage to Heal",
-              "Value": 1.2,
+              "Value": 1.3,
               "Scale": {
                 "Value": 1,
                 "Type": "healing"
@@ -16480,7 +16481,7 @@
             },
             {
               "Name": "Radius",
-              "Value": 5,
+              "Value": 5.5,
               "Scale": {
                 "Value": 1,
                 "Type": "radius"
@@ -16628,8 +16629,8 @@
               "DescKey": "ability_throw_sand_t1_desc"
             },
             {
-              "SlowPercent": 24,
-              "GroundDashReductionPercent": -26,
+              "SlowPercent": 28,
+              "GroundDashReductionPercent": -28,
               "DescKey": "ability_throw_sand_t2_desc"
             },
             {
@@ -16640,7 +16641,7 @@
           ],
           "upgradeDescriptions": [
             "+45 Damage and +5m Range",
-            "Slow targets by -24% and reduces dash distances by -26%",
+            "Slow targets by -28% and reduces dash distances by -28%",
             "+1.5s Duration and -25 Cooldown"
           ],
           "behavior": [
@@ -16688,7 +16689,7 @@
             {
               "Key": "BonusHealthOnKill",
               "Name": "Bonus Max Health Per Kill",
-              "Value": 40,
+              "Value": 50,
               "Scale": {
                 "Value": 2,
                 "Type": "power_increase"
@@ -16812,7 +16813,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 87,
         "LightMeleeDamage": 50,
-        "MaxHealth": 730,
+        "MaxHealth": 695,
         "MaxMoveSpeed": 6.8,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -16827,19 +16828,19 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.37436,
-        "MaxHealth": 32,
+        "BulletDamage": 0.39308,
+        "MaxHealth": 34,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 0.98517,
-        "SustainedDPS": 0.6773
+        "DPS": 1.0344,
+        "SustainedDPS": 0.71117
       },
       "spirit": {},
       "weapon": {
-        "BulletSpeed": 508,
-        "BulletDamage": 13.372,
+        "BulletSpeed": 355.6,
+        "BulletDamage": 15.02,
         "RoundsPerSecond": 2.6316,
         "ClipSize": 11,
         "ReloadTime": 1.9,
@@ -16861,8 +16862,8 @@
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
         "ExplosionDamageScaleAtMaxRadius": 0.3,
-        "DPS": 35.19,
-        "SustainedDPS": 24.193,
+        "DPS": 39.527,
+        "SustainedDPS": 27.174,
         "NameKey": "citadel_weapon_nurse_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_RapidFire",
@@ -17343,7 +17344,8 @@
             "BehaviorNoTarget",
             "BehaviorDisplaysDamageImpact",
             "BehaviorDontInterruptSlideOnCast",
-            "BehaviorDoNotAllowSpamProc"
+            "BehaviorDoNotAllowSpamProc",
+            "BehaviorDoesNotCountAsAbilityUse"
           ]
         },
         {
@@ -17390,7 +17392,7 @@
               "Key": "BuildupTime",
               "NameKey": "FearBuildupTime",
               "Name": "Fear Buildup Time",
-              "Value": 2,
+              "Value": 1.75,
               "Type": "duration",
               "unit": "s",
               "statIcon": "/stat-icons/AttributeIconTechDuration.png",
@@ -17579,7 +17581,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 67,
         "LightMeleeDamage": 42,
-        "MaxHealth": 680,
+        "MaxHealth": 650,
         "MaxMoveSpeed": 6.9,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -17594,21 +17596,21 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.61,
-        "MaxHealth": 31,
+        "BulletDamage": 0.641,
+        "MaxHealth": 33,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.2,
         "HeavyMeleeDamage": 3.4286,
-        "DPS": 1.22,
-        "SustainedDPS": 0.89895
+        "DPS": 1.282,
+        "SustainedDPS": 0.94463
       },
       "spirit": {
         "HeavyMeleeDamage": 0.45
       },
       "weapon": {
         "BulletSpeed": 43.43,
-        "BulletDamage": 32,
+        "BulletDamage": 33.28,
         "RoundsPerSecond": 2,
         "ClipSize": 14,
         "ReloadTime": 2.5,
@@ -17631,8 +17633,8 @@
         "AmmoConsumedPerShot": 1,
         "ExplosionRadius": 0.635,
         "ExplosionDamageScaleAtMaxRadius": 1,
-        "DPS": 64,
-        "SustainedDPS": 47.158,
+        "DPS": 66.56,
+        "SustainedDPS": 49.044,
         "NameKey": "citadel_weapon_bookworm_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_RapidFire",
@@ -18384,7 +18386,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 10,
         "LightMeleeDamage": 50,
-        "MaxHealth": 730,
+        "MaxHealth": 695,
         "MaxMoveSpeed": 6.7,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -18399,19 +18401,19 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.26,
-        "MaxHealth": 46,
+        "BulletDamage": 0.273,
+        "MaxHealth": 48,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 1.9652,
-        "SustainedDPS": 1.3203
+        "DPS": 2.0635,
+        "SustainedDPS": 1.3863
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 525,
-        "BulletDamage": 6.8,
+        "BulletDamage": 7.07,
         "RoundsPerSecond": 7.5586,
         "ClipSize": 40,
         "ReloadTime": 2.585,
@@ -18432,8 +18434,8 @@
         "HitOnceAcrossAllBullets": false,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 51.398,
-        "SustainedDPS": 34.531,
+        "DPS": 53.439,
+        "SustainedDPS": 35.902,
         "NameKey": "citadel_weapon_chrono_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_BurstFire",
@@ -18808,7 +18810,7 @@
               "Name": "Max Damage",
               "Value": 5,
               "Scale": {
-                "Value": 125,
+                "Value": 110,
                 "Type": "weapon_power"
               },
               "Type": "tech_damage",
@@ -18957,7 +18959,7 @@
               "MaxBonusBulletDamage": {
                 "Value": 0,
                 "Scale": {
-                  "Value": 55,
+                  "Value": 40,
                   "Type": "weapon_power"
                 }
               },
@@ -18967,7 +18969,7 @@
           "upgradeDescriptions": [
             "+0.4s Max Time-Stop",
             "-12s CooldownIncreases Speed Scaling",
-            "+2s Charge Hold Duration and +55% Damage Scaling"
+            "+2s Charge Hold Duration and +40% Damage Scaling"
           ],
           "behavior": [
             "BehaviorDontBreakInvisibility",
@@ -19159,7 +19161,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 50,
         "LightMeleeDamage": 60,
-        "MaxHealth": 780,
+        "MaxHealth": 740,
         "MaxMoveSpeed": 7.2,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -19175,19 +19177,19 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.14,
-        "MaxHealth": 36,
+        "BulletDamage": 0.147,
+        "MaxHealth": 38,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.0547,
-        "DPS": 1.8667,
-        "SustainedDPS": 1.2542
+        "DPS": 1.96,
+        "SustainedDPS": 1.3169
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 558.8,
-        "BulletDamage": 4.28,
+        "BulletDamage": 4.45,
         "RoundsPerSecond": 1.9048,
         "ClipSize": 11,
         "ReloadTime": 2.82,
@@ -19208,8 +19210,8 @@
         "HitOnceAcrossAllBullets": false,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 57.068,
-        "SustainedDPS": 38.344,
+        "DPS": 59.335,
+        "SustainedDPS": 39.867,
         "NameKey": "citadel_weapon_synth_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_Spreadshot",
@@ -19815,7 +19817,7 @@
         "HeroSpiritLifestealEffectiveness": 0.75,
         "Id": 84,
         "LightMeleeDamage": 50,
-        "MaxHealth": 800,
+        "MaxHealth": 760,
         "MaxMoveSpeed": 6.8,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -19830,21 +19832,21 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.144,
-        "MaxHealth": 50,
+        "BulletDamage": 0.151,
+        "MaxHealth": 52,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 1.44,
-        "SustainedDPS": 0.90947
+        "DPS": 1.51,
+        "SustainedDPS": 0.9815
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 203.2,
-        "BulletDamage": 5.7,
+        "BulletDamage": 5.8,
         "RoundsPerSecond": 5,
-        "ClipSize": 24,
+        "ClipSize": 26,
         "ReloadTime": 2.8,
         "ReloadMovespeed": 1,
         "ReloadDelay": 0,
@@ -19863,8 +19865,8 @@
         "HitOnceAcrossAllBullets": false,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 57,
-        "SustainedDPS": 36,
+        "DPS": 58,
+        "SustainedDPS": 37.7,
         "NameKey": "citadel_weapon_ratking_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_RapidFire",
@@ -20315,7 +20317,7 @@
               "DescKey": "ability_ratking_ratarmor_t1_desc"
             },
             {
-              "ReturnFireChance": 15,
+              "ReturnFireChance": 20,
               "AbilityCooldown": -8,
               "DescKey": "ability_ratking_ratarmor_t2_desc"
             },
@@ -20327,7 +20329,7 @@
           ],
           "upgradeDescriptions": [
             "+4s Duration",
-            "-8s Cooldown+15% Bullet Return Chance",
+            "-8s Cooldown+20% Bullet Return Chance",
             "Reduce all damage to a max of 250+10% Max Health as Barrier"
           ],
           "behavior": [
@@ -20350,7 +20352,7 @@
               "Title": "Banner Aura",
               "Key": "BonusMoveSpeed",
               "Name": "Move Speed",
-              "Value": 3,
+              "Value": 5,
               "Type": "move_speed",
               "unit": "m",
               "statIcon": "/stat-icons/Move_speed.png",
@@ -20459,6 +20461,7 @@
           "upgrades": [
             {
               "BonusMoveSpeed": 2,
+              "AbilityCooldown": -25,
               "DescKey": "ability_ratking_standard_bearer_t1_desc"
             },
             {
@@ -20473,7 +20476,7 @@
             }
           ],
           "upgradeDescriptions": [
-            "+2m Move Speed",
+            "+2m Move Speed-25s Cooldown",
             "+5s Flag Duration+8m Radius",
             "+150 Damage and +10% Damage Reduction"
           ],
@@ -20511,7 +20514,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 79,
         "LightMeleeDamage": 58,
-        "MaxHealth": 680,
+        "MaxHealth": 650,
         "MaxMoveSpeed": 7.2,
         "MeleeResist": -5,
         "MoveAcceleration": 4,
@@ -20527,19 +20530,19 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.34,
-        "MaxHealth": 28,
+        "BulletDamage": 0.357,
+        "MaxHealth": 30,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.16,
-        "DPS": 1.3077,
-        "SustainedDPS": 0.82157
+        "DPS": 1.3731,
+        "SustainedDPS": 0.86265
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 160,
-        "BulletDamage": 16,
+        "BulletDamage": 16.64,
         "RoundsPerSecond": 3.8462,
         "ClipSize": 13,
         "ReloadTime": 2,
@@ -20560,8 +20563,8 @@
         "HitOnceAcrossAllBullets": false,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 61.539,
-        "SustainedDPS": 38.662,
+        "DPS": 64.001,
+        "SustainedDPS": 40.208,
         "NameKey": "citadel_weapon_familiar_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_BurstFire",
@@ -21340,7 +21343,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 2,
         "LightMeleeDamage": 50,
-        "MaxHealth": 730,
+        "MaxHealth": 695,
         "MaxMoveSpeed": 6.7,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -21355,19 +21358,19 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.24,
-        "MaxHealth": 41,
+        "BulletDamage": 0.252,
+        "MaxHealth": 43,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 1.3994,
-        "SustainedDPS": 0.95036
+        "DPS": 1.4694,
+        "SustainedDPS": 0.99788
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 635,
-        "BulletDamage": 10.8,
+        "BulletDamage": 11.23,
         "RoundsPerSecond": 5.8309,
         "ClipSize": 29,
         "ReloadTime": 2.35,
@@ -21388,8 +21391,8 @@
         "HitOnceAcrossAllBullets": false,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 62.974,
-        "SustainedDPS": 42.766,
+        "DPS": 65.481,
+        "SustainedDPS": 44.469,
         "NameKey": "citadel_weapon_gigawatt_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_BurstFire",
@@ -22023,7 +22026,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 19,
         "LightMeleeDamage": 50,
-        "MaxHealth": 830,
+        "MaxHealth": 785,
         "MaxMoveSpeed": 6.5,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -22038,20 +22041,20 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.165,
-        "BulletDamageAltFire": 0.228,
-        "MaxHealth": 46,
+        "BulletDamage": 0.173,
+        "BulletDamageAltFire": 0.239,
+        "MaxHealth": 48,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 1.796,
-        "SustainedDPS": 1.191
+        "DPS": 1.883,
+        "SustainedDPS": 1.2487
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 609.6,
-        "BulletDamage": 4.8,
+        "BulletDamage": 4.99,
         "RoundsPerSecond": 1.8141,
         "ClipSize": 10,
         "ReloadTime": 2.8,
@@ -22072,12 +22075,12 @@
         "HitOnceAcrossAllBullets": false,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 52.246,
-        "SustainedDPS": 34.647,
+        "DPS": 54.314,
+        "SustainedDPS": 36.019,
         "NameKey": "citadel_weapon_shiv_set",
         "AltFire": {
           "BulletSpeed": 609.6,
-          "BulletDamage": 4.53,
+          "BulletDamage": 4.71,
           "RoundsPerSecond": 0.79365,
           "ClipSize": 8,
           "ReloadTime": 2,
@@ -22098,8 +22101,8 @@
           "HitOnceAcrossAllBullets": false,
           "CanCrit": true,
           "AmmoConsumedPerShot": 4,
-          "DPS": 43.143,
-          "SustainedDPS": 36,
+          "DPS": 44.857,
+          "SustainedDPS": 37.43,
           "NameKey": "citadel_weapon_shiv_alt",
           "DescKey": "citadel_weapon_shiv_alt_desc"
         },
@@ -22436,12 +22439,12 @@
               "AbilityCooldown": -6
             },
             {
-              "TechArmorDamageReduction": -4,
+              "ImpactDamage": 50,
               "DashRange": 2,
               "DescKey": "citadel_ability_shiv_dash_t2_desc"
             },
             {
-              "ImpactDamage": 50,
+              "TechArmorDamageReduction": -4,
               "CooldownReductionOnHit": 2,
               "CooldownReductionOnHitNonHero": 1,
               "MaxCooldownReductionsFromHits": 8,
@@ -22450,8 +22453,8 @@
           ],
           "upgradeDescriptions": [
             "-6s Cooldown",
-            "-4% Spirit Resist+2m Dash Range",
-            "+50 Impact Damage-2s Cooldown per Hero hit."
+            "+50 Impact Damage+2m Dash Range",
+            "-4% Spirit Resist-2s Cooldown per Hero hit."
           ],
           "behavior": [
             "BehaviorDisplaysDamageImpact",
@@ -22702,14 +22705,14 @@
               "DescKey": "citadel_ability_shiv_killing_blow_t2_desc"
             },
             {
-              "EnemyHealthPercent": 10,
+              "EnemyHealthPercent": 8,
               "DescKey": "citadel_ability_shiv_killing_blow_t3_desc"
             }
           ],
           "upgradeDescriptions": [
             "+6 m Range+2 m/s in Full Rage.",
             "+16% Full Rage Bonus Damage-25s Cooldown",
-            "+10% Enemy Health Threshold"
+            "+8% Enemy Health Threshold"
           ],
           "behavior": [
             "BehaviorDisplaysDamageImpact",
@@ -22748,7 +22751,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 80,
         "LightMeleeDamage": 50,
-        "MaxHealth": 830,
+        "MaxHealth": 785,
         "MaxMoveSpeed": 6.7,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -22763,20 +22766,20 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.117,
-        "BulletDamageAltFire": 0.7735,
-        "MaxHealth": 31,
+        "BulletDamage": 0.123,
+        "BulletDamageAltFire": 0.8122,
+        "MaxHealth": 33,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 0.96355,
-        "SustainedDPS": 0.67054
+        "DPS": 1.013,
+        "SustainedDPS": 0.70492
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 812.8,
-        "BulletDamage": 5.1,
+        "BulletDamage": 5.3,
         "RoundsPerSecond": 1.1765,
         "ClipSize": 7,
         "ReloadTime": 0.3,
@@ -22797,8 +22800,8 @@
         "HitOnceAcrossAllBullets": false,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 42.001,
-        "SustainedDPS": 29.229,
+        "DPS": 43.648,
+        "SustainedDPS": 30.375,
         "NameKey": "citadel_weapon_werewolf_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_Spreadshot",
@@ -23525,7 +23528,7 @@
         "HeroBulletLifestealEffectiveness": 1,
         "HeroSpiritLifestealEffectiveness": 1,
         "LightMeleeDamage": 50,
-        "MaxHealth": 830,
+        "MaxHealth": 785,
         "MaxMoveSpeed": 6.7,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -23540,14 +23543,14 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.7735,
-        "MaxHealth": 31,
+        "BulletDamage": 0.8122,
+        "MaxHealth": 33,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 1.547,
-        "SustainedDPS": 1.547
+        "DPS": 1.6244,
+        "SustainedDPS": 1.6244
       },
       "spirit": {},
       "weapon": {
@@ -24254,7 +24257,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 60,
         "LightMeleeDamage": 50,
-        "MaxHealth": 730,
+        "MaxHealth": 695,
         "MaxMoveSpeed": 7.2,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -24269,22 +24272,22 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.55,
-        "BulletDamageAltFire": 0.55,
-        "MaxHealth": 38,
+        "BulletDamage": 0.578,
+        "BulletDamageAltFire": 0.578,
+        "MaxHealth": 40,
         "PowerIncreases": 1,
         "TechPower": 1.3,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 1.4966,
-        "SustainedDPS": 1.0501
+        "DPS": 1.5728,
+        "SustainedDPS": 1.1036
       },
       "spirit": {
         "MaxMoveSpeed": 0.0138
       },
       "weapon": {
         "BulletSpeed": 300,
-        "BulletDamage": 16.5,
+        "BulletDamage": 17.16,
         "RoundsPerSecond": 2.7211,
         "ClipSize": 16,
         "ReloadTime": 2.5,
@@ -24305,8 +24308,8 @@
         "HitOnceAcrossAllBullets": false,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 44.898,
-        "SustainedDPS": 31.504,
+        "DPS": 46.694,
+        "SustainedDPS": 32.764,
         "NameKey": "citadel_weapon_magician_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_BurstFire",
@@ -24926,7 +24929,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 85,
         "LightMeleeDamage": 50,
-        "MaxHealth": 780,
+        "MaxHealth": 740,
         "MaxMoveSpeed": 6.7,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -24941,14 +24944,14 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.4,
-        "MaxHealth": 40,
+        "BulletDamage": 0.42,
+        "MaxHealth": 42,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 0.8,
-        "SustainedDPS": 0.45714
+        "DPS": 0.84,
+        "SustainedDPS": 0.48
       },
       "spirit": {
         "BulletDamage": 0.14,
@@ -24957,7 +24960,7 @@
       },
       "weapon": {
         "BulletSpeed": 355.6,
-        "BulletDamage": 25,
+        "BulletDamage": 26,
         "RoundsPerSecond": 2,
         "ClipSize": 8,
         "ReloadTime": 3,
@@ -24980,8 +24983,8 @@
         "AmmoConsumedPerShot": 1,
         "ExplosionRadius": 1.016,
         "ExplosionDamageScaleAtMaxRadius": 1,
-        "DPS": 50,
-        "SustainedDPS": 28.571,
+        "DPS": 52,
+        "SustainedDPS": 29.714,
         "NameKey": "citadel_weapon_chessmaster_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_RapidFire",
@@ -25880,7 +25883,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 69,
         "LightMeleeDamage": 50,
-        "MaxHealth": 755,
+        "MaxHealth": 715,
         "MaxMoveSpeed": 7.9,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -25895,19 +25898,19 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 1.25,
-        "MaxHealth": 42,
+        "BulletDamage": 1.313,
+        "MaxHealth": 44,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 1.9841,
-        "SustainedDPS": 1.3441
+        "DPS": 2.0841,
+        "SustainedDPS": 1.4118
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 203.2,
-        "BulletDamage": 24,
+        "BulletDamage": 24.96,
         "RoundsPerSecond": 1.5873,
         "ClipSize": 8,
         "ReloadTime": 2.4,
@@ -25928,8 +25931,8 @@
         "HitOnceAcrossAllBullets": false,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 38.095,
-        "SustainedDPS": 25.806,
+        "DPS": 39.619,
+        "SustainedDPS": 26.839,
         "NameKey": "citadel_weapon_doorman_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_HeavyHitter",
@@ -26598,7 +26601,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 65,
         "LightMeleeDamage": 50,
-        "MaxHealth": 820,
+        "MaxHealth": 775,
         "MaxMoveSpeed": 6.4,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -26614,7 +26617,7 @@
       },
       "level": {
         "BulletDamage": 0.27,
-        "MaxHealth": 43,
+        "MaxHealth": 45,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.7,
@@ -26937,7 +26940,7 @@
             },
             {
               "Name": "Cooldown",
-              "Value": 23,
+              "Value": 20,
               "Scale": {
                 "Value": 1,
                 "Type": "cooldown"
@@ -27345,7 +27348,8 @@
             "BehaviorDisplaysDamageImpact",
             "BehaviorCannotCancelDuringChannel",
             "BehaviorDontInterruptSlideOnCast",
-            "BehaviorRefundHalfCooldownOnChannelInterrupt"
+            "BehaviorRefundHalfCooldownOnChannelInterrupt",
+            "BehaviorCountsAsAbilityUse"
           ]
         }
       ]
@@ -27376,7 +27380,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 66,
         "LightMeleeDamage": 50,
-        "MaxHealth": 800,
+        "MaxHealth": 760,
         "MaxMoveSpeed": 6.3,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -27392,21 +27396,21 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.26,
-        "MaxHealth": 34,
+        "BulletDamage": 0.273,
+        "MaxHealth": 36,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 1.5205,
-        "SustainedDPS": 0.95941
+        "DPS": 1.5965,
+        "SustainedDPS": 1.0074
       },
       "spirit": {
         "BaseHealthRegen": 0.08
       },
       "weapon": {
         "BulletSpeed": 203.2,
-        "BulletDamage": 12,
+        "BulletDamage": 12.48,
         "RoundsPerSecond": 5.0505,
         "ClipSize": 24,
         "ReloadTime": 2.4,
@@ -27430,8 +27434,8 @@
         "RoundsPerSecondAtMaxSpin": 5.847953216374268,
         "SpinAcceleration": 0.6,
         "SpinDeceleration": 1,
-        "DPS": 70.175,
-        "SustainedDPS": 44.28,
+        "DPS": 72.982,
+        "SustainedDPS": 46.052,
         "NameKey": "citadel_weapon_frank_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_MediumRange",
@@ -28204,7 +28208,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 3,
         "LightMeleeDamage": 50,
-        "MaxHealth": 755,
+        "MaxHealth": 715,
         "MaxMoveSpeed": 7.9,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -28220,7 +28224,7 @@
       },
       "level": {
         "BulletDamage": 0.495,
-        "MaxHealth": 28,
+        "MaxHealth": 30,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
@@ -28517,7 +28521,8 @@
             "BehaviorNoTarget",
             "BehaviorMovement",
             "BehaviorRequireAbilityButtonToCancel",
-            "BehaviorDeactivateCrouchToggleOnCast"
+            "BehaviorDeactivateCrouchToggleOnCast",
+            "BehaviorFlying"
           ]
         },
         {
@@ -28849,7 +28854,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 86,
         "LightMeleeDamage": 50,
-        "MaxHealth": 710,
+        "MaxHealth": 675,
         "MaxMoveSpeed": 6.9,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -28864,19 +28869,19 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.55,
-        "MaxHealth": 34,
+        "BulletDamage": 0.578,
+        "MaxHealth": 36,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.2,
         "HeavyMeleeDamage": 2.784,
-        "DPS": 0.84618,
-        "SustainedDPS": 0.66266
+        "DPS": 0.88925,
+        "SustainedDPS": 0.6964
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 495.3,
-        "BulletDamage": 30,
+        "BulletDamage": 31.2,
         "RoundsPerSecond": 1.5385,
         "ClipSize": 15,
         "ReloadTime": 2.7,
@@ -28897,8 +28902,8 @@
         "HitOnceAcrossAllBullets": true,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 46.155,
-        "SustainedDPS": 36.145,
+        "DPS": 48.001,
+        "SustainedDPS": 37.591,
         "NameKey": "citadel_weapon_artist_set",
         "WeaponTypes": [
           "Attribute_EWeaponAttribute_RapidFire",
@@ -29097,7 +29102,7 @@
               "DescKey": "ability_artist_homingbrush_t2_desc"
             },
             {
-              "BulletDamageMultiplier": 30,
+              "BulletDamageMultiplier": 45,
               "CooldownReductionPerHit": 1,
               "Damage": {
                 "Value": 0,
@@ -29112,7 +29117,7 @@
           "upgradeDescriptions": [
             "-4s Cooldown+15m Max Drawing Distance",
             "On Empower: Gain +10% Fire Rate for 10s, stacking 5 times",
-            "+1s Cooldown Reduction Per HitImprove scaling"
+            "+45% Bullet Damage+1s Cooldown Reduction Per HitIncreased Spirit Damage Scaling"
           ],
           "behavior": [
             "BehaviorProjectile",
@@ -29712,7 +29717,7 @@
         "BaseHealthRegen": 2,
         "BaseWeaponDamageIncrease": 0,
         "CritDamageBonusPercent": 0,
-        "CritDamageReceivedPercent": 0,
+        "CritDamageReceivedPercent": 10,
         "CrouchSpeed": 4.75,
         "GroundDashDistanceInMeters": 10,
         "GroundDashDuration": 0.68,
@@ -29722,7 +29727,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 35,
         "LightMeleeDamage": 63,
-        "MaxHealth": 780,
+        "MaxHealth": 740,
         "MaxMoveSpeed": 7.2,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -29737,20 +29742,20 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.36,
-        "BulletDamageAltFire": 1.512,
-        "MaxHealth": 45,
+        "BulletDamage": 0.378,
+        "BulletDamageAltFire": 1.588,
+        "MaxHealth": 47,
         "PowerIncreases": 1,
         "TechPower": 1.3,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 2.9092,
-        "DPS": 1.7143,
-        "SustainedDPS": 1.0746
+        "DPS": 1.8,
+        "SustainedDPS": 1.1284
       },
       "spirit": {},
       "weapon": {
         "BulletSpeed": 254,
-        "BulletDamage": 10.34,
+        "BulletDamage": 10.75,
         "RoundsPerSecond": 4.7619,
         "ClipSize": 20,
         "ReloadTime": 2.5,
@@ -29772,12 +29777,12 @@
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
         "ExplosionDamageScaleAtMaxRadius": 0.3,
-        "DPS": 49.238,
-        "SustainedDPS": 30.866,
+        "DPS": 51.19,
+        "SustainedDPS": 32.09,
         "NameKey": "citadel_weapon_viscous_set",
         "AltFire": {
           "BulletSpeed": 38.1,
-          "BulletDamage": 42,
+          "BulletDamage": 43.68,
           "RoundsPerSecond": 0.79365,
           "ClipSize": 10,
           "ReloadTime": 2.1,
@@ -29797,11 +29802,11 @@
           "ShootMoveSpeed": 0.75,
           "HitOnceAcrossAllBullets": false,
           "CanCrit": false,
-          "AmmoConsumedPerShot": 5,
+          "AmmoConsumedPerShot": 4,
           "ExplosionRadius": 3.556,
           "ExplosionDamageScaleAtMaxRadius": 0.5,
-          "DPS": 33.333,
-          "SustainedDPS": 28.571,
+          "DPS": 34.667,
+          "SustainedDPS": 29.714,
           "NameKey": "citadel_weapon_viscous_set_2",
           "DescKey": "citadel_weapon_viscous_set_2_desc"
         },
@@ -30474,7 +30479,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 58,
         "LightMeleeDamage": 50,
-        "MaxHealth": 780,
+        "MaxHealth": 740,
         "MaxMoveSpeed": 6.9,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -30489,14 +30494,14 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.178,
-        "MaxHealth": 35,
+        "BulletDamage": 0.187,
+        "MaxHealth": 37,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6656,
-        "DPS": 2.5429,
-        "SustainedDPS": 1.3025
+        "DPS": 2.6715,
+        "SustainedDPS": 1.3683
       },
       "spirit": {
         "MaxMoveSpeed": 0.0138
@@ -31130,7 +31135,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 25,
         "LightMeleeDamage": 50,
-        "MaxHealth": 805,
+        "MaxHealth": 765,
         "MaxMoveSpeed": 6.3,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -31138,15 +31143,15 @@
         "ReloadSpeed": 0,
         "SprintSpeed": 1.6,
         "Stamina": 3,
-        "StaminaCooldown": 4.5000045000045,
-        "StaminaRegenPerSecond": 0.222222,
+        "StaminaCooldown": 5.25000525000525,
+        "StaminaRegenPerSecond": 0.190476,
         "TechDuration": 0,
         "TechRange": 0,
         "WeaponPowerScale": 1
       },
       "level": {
         "BulletDamage": 0.25,
-        "MaxHealth": 60,
+        "MaxHealth": 67,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
@@ -31440,7 +31445,9 @@
           ],
           "upgrades": [
             {
-              "MoveSpeedBonusPct": 20
+              "MoveSpeedBonusPct": 20,
+              "CombatBarrier": 50,
+              "DescKey": "ability_warden_high_alert_t1_desc"
             },
             {
               "AbilityCooldown": -24,
@@ -31460,7 +31467,7 @@
             }
           ],
           "upgradeDescriptions": [
-            "+20% Move Speed bonus",
+            "+20% Move Speed and +50 Barrier",
             "-24s Cooldown and +2s Duration",
             "+30% Debuff Resistance and improved Barrier scaling"
           ],
@@ -31614,7 +31621,7 @@
             {
               "Key": "PulseDPS",
               "Name": "DPS",
-              "Value": 70,
+              "Value": 65,
               "Scale": {
                 "Value": 1.3,
                 "Type": "spirit"
@@ -31628,7 +31635,7 @@
             {
               "Key": "HealthStealPctHero",
               "Name": "Hero Lifesteal",
-              "Value": 75,
+              "Value": 70,
               "Scale": {
                 "Value": 1,
                 "Type": "healing"
@@ -31662,7 +31669,7 @@
             {
               "Key": "HealthStealPct",
               "Name": "Non-Hero Lifesteal",
-              "Value": 10,
+              "Value": 15,
               "Scale": {
                 "Value": 1,
                 "Type": "healing"
@@ -31737,7 +31744,7 @@
             },
             {
               "Name": "Radius",
-              "Value": 12,
+              "Value": 11,
               "Scale": {
                 "Value": 1,
                 "Type": "radius"
@@ -31761,8 +31768,9 @@
               "Radius": 4
             },
             {
-              "PulseDPS": 50,
+              "PulseDPS": 40,
               "AbilityCooldown": -40,
+              "HealthStealPctHero": 20,
               "DescKey": "ability_warden_riot_protocol_t2_desc"
             },
             {
@@ -31775,7 +31783,7 @@
           ],
           "upgradeDescriptions": [
             "+4m Radius",
-            "+50 DPS-40s Cooldown",
+            "+40 DPS-40s Cooldown+20% Hero Lifesteal",
             "+4s DurationUnstoppable and +30% Resists while channeling"
           ],
           "behavior": [
@@ -31799,7 +31807,7 @@
         "AirDashDistanceInMeters": 8,
         "AirDashDuration": 0.47,
         "AirDashSpeed": 17,
-        "BaseHealthRegen": 2,
+        "BaseHealthRegen": 1,
         "BaseWeaponDamageIncrease": 0,
         "CritDamageBonusPercent": 0,
         "CritDamageReceivedPercent": 0,
@@ -31812,13 +31820,13 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 7,
         "LightMeleeDamage": 50,
-        "MaxHealth": 730,
-        "MaxMoveSpeed": 7.2,
+        "MaxHealth": 695,
+        "MaxMoveSpeed": 6.8,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
         "ProcBuildUpRateScale": 1,
         "ReloadSpeed": 0,
-        "SprintSpeed": 1.6,
+        "SprintSpeed": 1.2,
         "Stamina": 3,
         "StaminaCooldown": 4.5000045000045,
         "StaminaRegenPerSecond": 0.222222,
@@ -31828,7 +31836,7 @@
       },
       "level": {
         "BulletDamage": 0.14,
-        "MaxHealth": 35,
+        "MaxHealth": 37,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
@@ -32003,7 +32011,7 @@
             },
             {
               "Name": "Card Summon Rate",
-              "Value": 85,
+              "Value": 68,
               "Scale": {
                 "Value": -1,
                 "Type": "cooldown"
@@ -32037,6 +32045,7 @@
                   "Type": "spirit"
                 }
               },
+              "CardResourceGenPctScale": 8,
               "ClubSlowPercent": 12,
               "DescKey": "citadel_ability_card_toss_t3_desc"
             }
@@ -32044,7 +32053,7 @@
           "upgradeDescriptions": [
             "+2 Charges",
             "+40 Damage and increased Spirit Scaling",
-            "All suits are improved and higher chance for Jokers"
+            "All suits are improved and higher chance for Jokers+8% Card Summon Rate"
           ],
           "behavior": [
             "BehaviorProjectile",
@@ -32283,7 +32292,7 @@
               "MagicDamagePerBullet": {
                 "Value": 0,
                 "Scale": {
-                  "Value": 0.045,
+                  "Value": 0.03,
                   "Type": "spirit"
                 }
               },
@@ -32477,7 +32486,7 @@
         "HeroSpiritLifestealEffectiveness": 1,
         "Id": 27,
         "LightMeleeDamage": 55,
-        "MaxHealth": 730,
+        "MaxHealth": 695,
         "MaxMoveSpeed": 8.2,
         "MoveAcceleration": 4,
         "OOCHealthRegen": 0,
@@ -32492,23 +32501,23 @@
         "WeaponPowerScale": 1
       },
       "level": {
-        "BulletDamage": 0.154,
-        "BulletDamageAltFire": 0.7,
-        "MaxHealth": 45,
+        "BulletDamage": 0.162,
+        "BulletDamageAltFire": 0.735,
+        "MaxHealth": 47,
         "PowerIncreases": 1,
         "TechPower": 1.1,
         "LightMeleeDamage": 1.58,
         "HeavyMeleeDamage": 3.6771,
-        "DPS": 1.8334,
-        "SustainedDPS": 1.2347
+        "DPS": 1.9286,
+        "SustainedDPS": 1.2988
       },
       "spirit": {
         "ClipSize": 0.15,
-        "SustainedDPS": 0.17233
+        "SustainedDPS": 0.17915
       },
       "weapon": {
         "BulletSpeed": 254,
-        "BulletDamage": 5.31,
+        "BulletDamage": 5.52,
         "RoundsPerSecond": 2.381,
         "ClipSize": 12,
         "ReloadTime": 2.444,
@@ -32529,12 +32538,12 @@
         "HitOnceAcrossAllBullets": false,
         "CanCrit": true,
         "AmmoConsumedPerShot": 1,
-        "DPS": 63.216,
-        "SustainedDPS": 42.571,
+        "DPS": 65.716,
+        "SustainedDPS": 44.255,
         "NameKey": "citadel_weapon_yamato_set",
         "AltFire": {
           "BulletSpeed": 76.2,
-          "BulletDamage": 50,
+          "BulletDamage": 52,
           "RoundsPerSecond": 0.95238,
           "ClipSize": 9,
           "ReloadTime": 2.1,
@@ -32556,8 +32565,8 @@
           "CanCrit": false,
           "AmmoConsumedPerShot": 3,
           "ExplosionRadius": 3.048,
-          "DPS": 47.619,
-          "SustainedDPS": 38.961,
+          "DPS": 49.524,
+          "SustainedDPS": 40.519,
           "NameKey": "citadel_weapon_yamato_alt",
           "DescKey": "citadel_weapon_yamato_alt_desc"
         },

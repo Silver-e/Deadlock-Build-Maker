@@ -1,26 +1,25 @@
 {
-  "researchedAt": "2026-11-08",
+  "researchedAt": "2026-12-01",
   "heroes": [
     {
       "heroId": "hero_artist",
       "wiki": "https://deadlock.wiki/Violet",
       "comparison": {
         "common": [
-          "upgrade_improved_spirit",
           "upgrade_extra_charge",
-          "upgrade_mystic_regeneration",
+          "upgrade_improved_spirit",
           "upgrade_grit",
-          "upgrade_endurance",
+          "upgrade_soaring_spirit",
+          "upgrade_mystic_regeneration",
           "upgrade_rapid_recharge",
           "upgrade_resonant_healing",
-          "upgrade_soaring_spirit",
-          "upgrade_healing_booster",
-          "upgrade_magic_shock",
           "upgrade_cooldown_reduction",
+          "upgrade_magic_shock",
           "upgrade_boundless_spirit",
           "upgrade_transcendent_cooldown",
           "upgrade_spirit_burn",
-          "upgrade_escalating_exposure"
+          "upgrade_escalating_exposure",
+          "upgrade_tech_overflow"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
       },
@@ -43,11 +42,11 @@
             {
               "name": "Early Game",
               "items": [
-                "upgrade_improved_spirit",
                 "upgrade_extra_charge",
-                "upgrade_mystic_regeneration",
+                "upgrade_improved_spirit",
                 "upgrade_grit",
-                "upgrade_endurance",
+                "upgrade_soaring_spirit",
+                "upgrade_mystic_regeneration",
                 "upgrade_medic_bullets"
               ],
               "timing": "0–9 min"
@@ -56,23 +55,23 @@
               "name": "Mid Game",
               "items": [
                 "upgrade_rapid_recharge",
-                "upgrade_resonant_healing",
-                "upgrade_spirit_bubble",
                 "upgrade_soaring_spirit",
-                "upgrade_healing_booster",
-                "upgrade_crackshot"
+                "upgrade_healbane",
+                "upgrade_spirit_bubble",
+                "upgrade_crackshot",
+                "upgrade_resonant_healing"
               ],
               "timing": "9–20 min"
             },
             {
               "name": "Late Game",
               "items": [
-                "upgrade_magic_shock",
                 "upgrade_cooldown_reduction",
+                "upgrade_magic_shock",
                 "upgrade_boundless_spirit",
                 "upgrade_rapid_recharge",
-                "upgrade_soaring_spirit",
-                "upgrade_magic_tempo"
+                "upgrade_magic_tempo",
+                "upgrade_transcendent_cooldown"
               ],
               "timing": "20–30 min"
             },
@@ -84,7 +83,7 @@
                 "upgrade_spirit_burn",
                 "upgrade_escalating_exposure",
                 "upgrade_cooldown_reduction",
-                "upgrade_magic_shock"
+                "upgrade_tech_overflow"
               ],
               "timing": "30 min +"
             }
@@ -171,28 +170,20 @@
         "common": [
           "upgrade_extra_charge",
           "upgrade_headshot_booster",
-          "upgrade_soaring_spirit",
           "upgrade_rapid_recharge",
           "upgrade_rechargingbullets",
-          "upgrade_improved_stamina",
-          "upgrade_headhunter",
           "upgrade_superior_stamina",
           "upgrade_magic_shock",
-          "upgrade_imbued_duration_extender",
-          "upgrade_boundless_spirit",
-          "upgrade_cooldown_reduction",
-          "upgrade_arcane_extension",
-          "upgrade_spirit_burn",
-          "upgrade_transcendent_cooldown",
           "upgrade_banshee_slugs",
-          "upgrade_critshot"
+          "upgrade_critshot",
+          "upgrade_boundless_spirit"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
       },
       "profiles": [
         {
           "id": "observed",
-          "name": "Observed purchases · Hybrid",
+          "name": "Observed purchases · Gunner",
           "description": "Common purchases by game phase, not one player's complete build. Choose a coherent path and adapt defensive items to the match. No ability sequence is inferred from item popularity.",
           "sources": [
             {
@@ -210,10 +201,10 @@
               "items": [
                 "upgrade_extra_charge",
                 "upgrade_headshot_booster",
+                "upgrade_regenerating_bullet_shield",
+                "upgrade_medic_bullets",
                 "upgrade_improved_spirit",
-                "upgrade_soaring_spirit",
-                "upgrade_long_range",
-                "upgrade_health"
+                "upgrade_high_velocity_mag"
               ],
               "timing": "0–9 min"
             },
@@ -222,10 +213,10 @@
               "items": [
                 "upgrade_rapid_recharge",
                 "upgrade_rechargingbullets",
-                "upgrade_improved_stamina",
-                "upgrade_headhunter",
-                "upgrade_superior_stamina",
-                "upgrade_blitz_bullets"
+                "upgrade_blitz_bullets",
+                "upgrade_sharpshooter",
+                "upgrade_bullet_resist_shredder",
+                "upgrade_long_range"
               ],
               "timing": "9–20 min"
             },
@@ -233,23 +224,23 @@
               "name": "Late Game",
               "items": [
                 "upgrade_superior_stamina",
-                "upgrade_magic_shock",
-                "upgrade_imbued_duration_extender",
-                "upgrade_boundless_spirit",
-                "upgrade_cooldown_reduction",
-                "upgrade_arcane_extension"
+                "upgrade_titan_round",
+                "upgrade_sharpshooter",
+                "upgrade_glass_cannon",
+                "upgrade_hollow_point_rounds",
+                "upgrade_magic_shock"
               ],
               "timing": "20–30 min"
             },
             {
               "name": "Luxury",
               "items": [
-                "upgrade_boundless_spirit",
-                "upgrade_spirit_burn",
-                "upgrade_transcendent_cooldown",
-                "upgrade_escalating_exposure",
                 "upgrade_banshee_slugs",
-                "upgrade_critshot"
+                "upgrade_critshot",
+                "upgrade_enchanted_holsters",
+                "upgrade_glass_cannon",
+                "upgrade_surging_power",
+                "upgrade_boundless_spirit"
               ],
               "timing": "30 min +"
             }
@@ -336,17 +327,17 @@
       "comparison": {
         "common": [
           "upgrade_close_range",
-          "upgrade_melee_charge",
           "upgrade_medic_bullets",
+          "upgrade_melee_charge",
           "upgrade_endurance",
           "upgrade_bullet_resist_shredder",
           "upgrade_bullet_armor_reduction_aura",
           "upgrade_crushing_fists",
-          "upgrade_imbued_duration_extender",
           "upgrade_tech_purge",
-          "upgrade_spirit_snatch",
+          "upgrade_imbued_duration_extender",
           "upgrade_phantom_strike",
-          "upgrade_spellbreaker"
+          "upgrade_spellbreaker",
+          "upgrade_juggernaut"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
       },
@@ -371,10 +362,10 @@
               "items": [
                 "upgrade_close_range",
                 "upgrade_lifestrike_gauntlets",
-                "upgrade_melee_charge",
                 "upgrade_medic_bullets",
-                "upgrade_endurance",
-                "upgrade_weapon_backstabber"
+                "upgrade_melee_charge",
+                "upgrade_weapon_backstabber",
+                "upgrade_endurance"
               ],
               "timing": "0–9 min"
             },
@@ -382,10 +373,10 @@
               "name": "Mid Game",
               "items": [
                 "upgrade_bullet_resist_shredder",
-                "upgrade_boxing_glove",
                 "upgrade_bullet_armor_reduction_aura",
                 "upgrade_weapon_backstabber",
                 "upgrade_melee_charge",
+                "upgrade_boxing_glove",
                 "upgrade_warp_stone"
               ],
               "timing": "9–20 min"
@@ -394,10 +385,10 @@
               "name": "Late Game",
               "items": [
                 "upgrade_crushing_fists",
-                "upgrade_imbued_duration_extender",
                 "upgrade_tech_purge",
+                "upgrade_imbued_duration_extender",
+                "upgrade_berserker",
                 "upgrade_boxing_glove",
-                "upgrade_spirit_snatch",
                 "upgrade_bullet_armor_reduction_aura"
               ],
               "timing": "20–30 min"
@@ -408,9 +399,9 @@
                 "upgrade_crushing_fists",
                 "upgrade_phantom_strike",
                 "upgrade_colossus",
-                "upgrade_tech_purge",
                 "upgrade_spellbreaker",
-                "upgrade_deflecting_armor"
+                "upgrade_juggernaut",
+                "upgrade_tech_purge"
               ],
               "timing": "30 min +"
             }
@@ -497,16 +488,15 @@
         "common": [
           "upgrade_extra_charge",
           "upgrade_mystic_regeneration",
-          "upgrade_endurance",
           "upgrade_acolytes_glove",
-          "upgrade_resonant_healing",
-          "upgrade_vex_barrier",
-          "upgrade_healing_booster",
-          "upgrade_cooldown_reduction",
+          "upgrade_endurance",
           "upgrade_spirit_snatch",
+          "upgrade_vex_barrier",
+          "upgrade_cooldown_reduction",
+          "upgrade_magic_vulnerability",
           "upgrade_escalating_exposure",
-          "upgrade_boundless_spirit",
           "upgrade_transcendent_cooldown",
+          "upgrade_boundless_spirit",
           "upgrade_auto_cleanse",
           "upgrade_rapid_recharge"
         ],
@@ -533,10 +523,10 @@
               "items": [
                 "upgrade_extra_charge",
                 "upgrade_mystic_regeneration",
-                "upgrade_endurance",
                 "upgrade_acolytes_glove",
-                "upgrade_resonant_healing",
-                "upgrade_magic_reach"
+                "upgrade_endurance",
+                "upgrade_magic_reach",
+                "upgrade_tech_damage_pulse"
               ],
               "timing": "0–9 min"
             },
@@ -544,11 +534,11 @@
               "name": "Mid Game",
               "items": [
                 "upgrade_tech_damage_pulse",
-                "upgrade_resonant_healing",
+                "upgrade_spirit_snatch",
                 "upgrade_vex_barrier",
-                "upgrade_healing_booster",
-                "upgrade_magic_tempo",
-                "upgrade_healbane"
+                "upgrade_healbane",
+                "upgrade_arcane_extension",
+                "upgrade_magic_reach"
               ],
               "timing": "9–20 min"
             },
@@ -557,10 +547,10 @@
               "items": [
                 "upgrade_cooldown_reduction",
                 "upgrade_imbued_duration_extender",
-                "upgrade_spirit_snatch",
                 "upgrade_tech_range",
+                "upgrade_magic_tempo",
                 "upgrade_arcane_extension",
-                "upgrade_magic_tempo"
+                "upgrade_magic_vulnerability"
               ],
               "timing": "20–30 min"
             },
@@ -568,11 +558,11 @@
               "name": "Luxury",
               "items": [
                 "upgrade_escalating_exposure",
-                "upgrade_boundless_spirit",
                 "upgrade_transcendent_cooldown",
+                "upgrade_boundless_spirit",
                 "upgrade_auto_cleanse",
-                "upgrade_rapid_recharge",
-                "upgrade_imbued_duration_extender"
+                "upgrade_tech_range",
+                "upgrade_rapid_recharge"
               ],
               "timing": "30 min +"
             }
@@ -661,20 +651,22 @@
           "upgrade_magic_burst",
           "upgrade_acolytes_glove",
           "upgrade_sprint_booster",
-          "upgrade_endurance",
           "upgrade_improved_spirit",
+          "upgrade_endurance",
           "upgrade_spirit_snatch",
           "upgrade_cardio_calibrator",
           "upgrade_soaring_spirit",
           "upgrade_magic_shock",
+          "upgrade_magic_tempo",
           "upgrade_boundless_spirit",
           "upgrade_tech_purge",
-          "upgrade_cooldown_reduction",
           "upgrade_ability_power_shard",
-          "upgrade_transcendent_cooldown",
-          "upgrade_mystic_reverb",
+          "upgrade_cooldown_reduction",
           "upgrade_spirit_burn",
-          "upgrade_absorbing_armor"
+          "upgrade_mystic_reverb",
+          "upgrade_transcendent_cooldown",
+          "upgrade_absorbing_armor",
+          "upgrade_juggernaut"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
       },
@@ -701,8 +693,8 @@
                 "upgrade_acolytes_glove",
                 "upgrade_sprint_booster",
                 "upgrade_trophy_collector",
-                "upgrade_endurance",
-                "upgrade_improved_spirit"
+                "upgrade_improved_spirit",
+                "upgrade_endurance"
               ],
               "timing": "0–9 min"
             },
@@ -714,7 +706,7 @@
                 "upgrade_soaring_spirit",
                 "upgrade_magic_shock",
                 "upgrade_veil_walker",
-                "upgrade_chonky"
+                "upgrade_magic_tempo"
               ],
               "timing": "9–20 min"
             },
@@ -725,8 +717,8 @@
                 "upgrade_magic_shock",
                 "upgrade_spirit_snatch",
                 "upgrade_tech_purge",
-                "upgrade_cooldown_reduction",
-                "upgrade_ability_power_shard"
+                "upgrade_ability_power_shard",
+                "upgrade_cooldown_reduction"
               ],
               "timing": "20–30 min"
             },
@@ -734,11 +726,11 @@
               "name": "Luxury",
               "items": [
                 "upgrade_boundless_spirit",
-                "upgrade_transcendent_cooldown",
-                "upgrade_mystic_reverb",
                 "upgrade_spirit_burn",
+                "upgrade_mystic_reverb",
+                "upgrade_transcendent_cooldown",
                 "upgrade_absorbing_armor",
-                "upgrade_cooldown_reduction"
+                "upgrade_juggernaut"
               ],
               "timing": "30 min +"
             }
@@ -832,8 +824,8 @@
           "upgrade_soaring_spirit",
           "upgrade_cooldown_reduction",
           "upgrade_arcane_extension",
-          "upgrade_tech_range",
           "upgrade_rapid_recharge",
+          "upgrade_tech_range",
           "upgrade_imbued_duration_extender",
           "upgrade_divine_barrier",
           "upgrade_boundless_spirit"
@@ -862,8 +854,8 @@
                 "upgrade_high_velocity_mag",
                 "upgrade_extra_charge",
                 "upgrade_grit",
-                "upgrade_guardian_ward",
                 "upgrade_pristine_emblem",
+                "upgrade_guardian_ward",
                 "upgrade_improved_spirit"
               ],
               "timing": "0–9 min"
@@ -876,7 +868,7 @@
                 "upgrade_soaring_spirit",
                 "upgrade_cooldown_reduction",
                 "upgrade_arcane_extension",
-                "upgrade_trophy_collector"
+                "upgrade_rapid_recharge"
               ],
               "timing": "9–20 min"
             },
@@ -885,8 +877,8 @@
               "items": [
                 "upgrade_tech_range",
                 "upgrade_cooldown_reduction",
-                "upgrade_rapid_recharge",
                 "upgrade_imbued_duration_extender",
+                "upgrade_rapid_recharge",
                 "upgrade_transcendent_cooldown",
                 "upgrade_divine_barrier"
               ],
@@ -899,8 +891,8 @@
                 "upgrade_boundless_spirit",
                 "upgrade_spirit_burn",
                 "upgrade_divine_barrier",
-                "upgrade_imbued_duration_extender",
-                "upgrade_tech_range"
+                "upgrade_escalating_exposure",
+                "upgrade_imbued_duration_extender"
               ],
               "timing": "30 min +"
             }
@@ -967,18 +959,18 @@
       "comparison": {
         "common": [
           "upgrade_improved_spirit",
-          "upgrade_high_velocity_mag",
-          "upgrade_pristine_emblem",
           "upgrade_soaring_spirit",
-          "upgrade_magic_tempo",
-          "upgrade_cooldown_reduction",
-          "upgrade_tech_range",
-          "upgrade_superior_stamina",
           "upgrade_improved_stamina",
+          "upgrade_high_velocity_mag",
+          "upgrade_tech_range",
+          "upgrade_cooldown_reduction",
+          "upgrade_magic_tempo",
           "upgrade_magic_shock",
           "upgrade_boundless_spirit",
+          "upgrade_superior_stamina",
+          "upgrade_spirit_burn",
           "upgrade_transcendent_cooldown",
-          "upgrade_spirit_burn"
+          "upgrade_magic_carpet"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
       },
@@ -1003,34 +995,34 @@
               "items": [
                 "upgrade_improved_spirit",
                 "upgrade_magic_reach",
-                "upgrade_high_velocity_mag",
                 "upgrade_magic_burst",
-                "upgrade_pristine_emblem",
-                "upgrade_soaring_spirit"
+                "upgrade_soaring_spirit",
+                "upgrade_improved_stamina",
+                "upgrade_high_velocity_mag"
               ],
               "timing": "0–9 min"
             },
             {
               "name": "Mid Game",
               "items": [
-                "upgrade_magic_tempo",
-                "upgrade_cooldown_reduction",
-                "upgrade_soaring_spirit",
                 "upgrade_tech_range",
-                "upgrade_superior_stamina",
-                "upgrade_improved_stamina"
+                "upgrade_cooldown_reduction",
+                "upgrade_magic_tempo",
+                "upgrade_magic_shock",
+                "upgrade_improved_stamina",
+                "upgrade_soaring_spirit"
               ],
               "timing": "9–20 min"
             },
             {
               "name": "Late Game",
               "items": [
-                "upgrade_magic_shock",
                 "upgrade_boundless_spirit",
+                "upgrade_magic_shock",
                 "upgrade_cooldown_reduction",
                 "upgrade_tech_range",
                 "upgrade_superior_stamina",
-                "upgrade_transcendent_cooldown"
+                "upgrade_spirit_burn"
               ],
               "timing": "20–30 min"
             },
@@ -1039,10 +1031,10 @@
               "items": [
                 "upgrade_spirit_burn",
                 "upgrade_transcendent_cooldown",
-                "upgrade_boundless_spirit",
                 "upgrade_escalating_exposure",
+                "upgrade_boundless_spirit",
                 "upgrade_ultimate_burst",
-                "upgrade_divine_barrier"
+                "upgrade_magic_carpet"
               ],
               "timing": "30 min +"
             }
@@ -1129,10 +1121,9 @@
       "comparison": {
         "common": [
           "upgrade_medic_bullets",
-          "upgrade_headshot_booster",
           "upgrade_pristine_emblem",
+          "upgrade_headshot_booster",
           "upgrade_magic_tempo",
-          "upgrade_improved_stamina",
           "upgrade_hollow_point_rounds",
           "upgrade_cooldown_reduction",
           "upgrade_transcendent_cooldown",
@@ -1162,9 +1153,9 @@
               "items": [
                 "upgrade_high_velocity_mag",
                 "upgrade_medic_bullets",
-                "upgrade_headshot_booster",
                 "upgrade_long_range",
                 "upgrade_pristine_emblem",
+                "upgrade_headshot_booster",
                 "upgrade_magic_burst"
               ],
               "timing": "0–9 min"
@@ -1172,12 +1163,12 @@
             {
               "name": "Mid Game",
               "items": [
-                "upgrade_magic_shock",
                 "upgrade_sharpshooter",
                 "upgrade_express_shot",
+                "upgrade_magic_shock",
+                "upgrade_regenerating_bullet_shield",
                 "upgrade_magic_tempo",
-                "upgrade_improved_stamina",
-                "upgrade_magic_burst"
+                "upgrade_chonky"
               ],
               "timing": "9–20 min"
             },
@@ -1186,10 +1177,10 @@
               "items": [
                 "upgrade_hollow_point_rounds",
                 "upgrade_mystic_reverb",
-                "upgrade_magic_tempo",
-                "upgrade_express_shot",
+                "upgrade_magic_shock",
                 "upgrade_cooldown_reduction",
-                "upgrade_magic_shock"
+                "upgrade_express_shot",
+                "upgrade_magic_tempo"
               ],
               "timing": "20–30 min"
             },
@@ -1284,19 +1275,18 @@
       "comparison": {
         "common": [
           "upgrade_high_velocity_mag",
-          "upgrade_pristine_emblem",
           "upgrade_improved_spirit",
+          "upgrade_pristine_emblem",
           "upgrade_grit",
           "upgrade_soaring_spirit",
           "upgrade_magic_shock",
           "upgrade_vex_barrier",
           "upgrade_magic_reach",
-          "upgrade_express_shot",
           "upgrade_tech_range",
-          "upgrade_boundless_spirit",
           "upgrade_cooldown_reduction",
-          "upgrade_transcendent_cooldown",
+          "upgrade_boundless_spirit",
           "upgrade_spirit_burn",
+          "upgrade_transcendent_cooldown",
           "upgrade_auto_cleanse"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
@@ -1321,10 +1311,10 @@
               "name": "Early Game",
               "items": [
                 "upgrade_high_velocity_mag",
-                "upgrade_pristine_emblem",
                 "upgrade_improved_spirit",
-                "upgrade_grit",
+                "upgrade_pristine_emblem",
                 "upgrade_magic_burst",
+                "upgrade_grit",
                 "upgrade_soaring_spirit"
               ],
               "timing": "0–9 min"
@@ -1332,12 +1322,12 @@
             {
               "name": "Mid Game",
               "items": [
-                "upgrade_soaring_spirit",
                 "upgrade_magic_shock",
+                "upgrade_soaring_spirit",
                 "upgrade_vex_barrier",
                 "upgrade_magic_reach",
-                "upgrade_express_shot",
-                "upgrade_sharpshooter"
+                "upgrade_magic_tempo",
+                "upgrade_tech_range"
               ],
               "timing": "9–20 min"
             },
@@ -1345,10 +1335,10 @@
               "name": "Late Game",
               "items": [
                 "upgrade_tech_range",
-                "upgrade_boundless_spirit",
                 "upgrade_cooldown_reduction",
+                "upgrade_boundless_spirit",
                 "upgrade_magic_shock",
-                "upgrade_toxic_bullets",
+                "upgrade_reduce_debuff_duration",
                 "upgrade_magic_tempo"
               ],
               "timing": "20–30 min"
@@ -1357,11 +1347,11 @@
               "name": "Luxury",
               "items": [
                 "upgrade_boundless_spirit",
-                "upgrade_transcendent_cooldown",
                 "upgrade_spirit_burn",
+                "upgrade_transcendent_cooldown",
                 "upgrade_auto_cleanse",
-                "upgrade_cooldown_reduction",
-                "upgrade_tech_overflow"
+                "upgrade_tech_overflow",
+                "upgrade_cooldown_reduction"
               ],
               "timing": "30 min +"
             }
@@ -1449,10 +1439,12 @@
           "upgrade_magic_burst",
           "upgrade_extra_charge",
           "upgrade_magic_reach",
+          "upgrade_sprint_booster",
           "upgrade_rapid_recharge",
           "upgrade_magic_shock",
           "upgrade_soaring_spirit",
           "upgrade_tech_range",
+          "upgrade_chonky",
           "upgrade_boundless_spirit",
           "upgrade_cooldown_reduction"
         ],
@@ -1482,7 +1474,7 @@
                 "upgrade_magic_reach",
                 "upgrade_high_velocity_mag",
                 "upgrade_improved_spirit",
-                "upgrade_pristine_emblem"
+                "upgrade_sprint_booster"
               ],
               "timing": "0–9 min"
             },
@@ -1493,8 +1485,8 @@
                 "upgrade_magic_shock",
                 "upgrade_soaring_spirit",
                 "upgrade_tech_range",
-                "upgrade_magic_reach",
-                "upgrade_containment"
+                "upgrade_containment",
+                "upgrade_chonky"
               ],
               "timing": "9–20 min"
             },
@@ -1505,8 +1497,8 @@
                 "upgrade_magic_shock",
                 "upgrade_boundless_spirit",
                 "upgrade_cooldown_reduction",
-                "upgrade_rapid_recharge",
-                "upgrade_cheat_death"
+                "upgrade_cheat_death",
+                "upgrade_rapid_recharge"
               ],
               "timing": "20–30 min"
             },
@@ -1514,8 +1506,8 @@
               "name": "Luxury",
               "items": [
                 "upgrade_transcendent_cooldown",
-                "upgrade_spirit_burn",
                 "upgrade_boundless_spirit",
+                "upgrade_spirit_burn",
                 "upgrade_mystic_reverb",
                 "upgrade_cooldown_reduction",
                 "upgrade_cheat_death"
@@ -1588,15 +1580,15 @@
       "wiki": "https://deadlock.wiki/Drifter",
       "comparison": {
         "common": [
-          "upgrade_lifestrike_gauntlets",
           "upgrade_weapon_backstabber",
+          "upgrade_lifestrike_gauntlets",
           "upgrade_close_range",
           "upgrade_sprint_booster",
           "upgrade_chonky",
-          "upgrade_health",
-          "upgrade_boxing_glove",
+          "upgrade_cardio_calibrator",
           "upgrade_close_quarter_combat",
           "upgrade_bullet_armor_reduction_aura",
+          "upgrade_boxing_glove",
           "upgrade_juggernaut"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
@@ -1620,11 +1612,11 @@
             {
               "name": "Early Game",
               "items": [
-                "upgrade_lifestrike_gauntlets",
                 "upgrade_weapon_backstabber",
+                "upgrade_lifestrike_gauntlets",
                 "upgrade_acolytes_glove",
-                "upgrade_magic_burst",
                 "upgrade_close_range",
+                "upgrade_magic_burst",
                 "upgrade_sprint_booster"
               ],
               "timing": "0–9 min"
@@ -1633,10 +1625,10 @@
               "name": "Mid Game",
               "items": [
                 "upgrade_spirit_snatch",
+                "upgrade_melee_charge",
                 "upgrade_chonky",
-                "upgrade_health",
-                "upgrade_trophy_collector",
-                "upgrade_boxing_glove",
+                "upgrade_cardio_calibrator",
+                "upgrade_sprint_booster",
                 "upgrade_close_quarter_combat"
               ],
               "timing": "9–20 min"
@@ -1647,9 +1639,9 @@
                 "upgrade_bullet_armor_reduction_aura",
                 "upgrade_magic_shock",
                 "upgrade_burst_fire",
-                "upgrade_boxing_glove",
                 "upgrade_imbued_duration_extender",
-                "upgrade_cloaking_device_active"
+                "upgrade_close_quarter_combat",
+                "upgrade_boxing_glove"
               ],
               "timing": "20–30 min"
             },
@@ -1657,10 +1649,10 @@
               "name": "Luxury",
               "items": [
                 "upgrade_spirit_burn",
+                "upgrade_juggernaut",
                 "upgrade_proc_silence",
                 "upgrade_crushing_fists",
-                "upgrade_juggernaut",
-                "upgrade_imbued_duration_extender",
+                "upgrade_tech_purge",
                 "upgrade_surging_power"
               ],
               "timing": "30 min +"
@@ -1727,17 +1719,18 @@
       "comparison": {
         "common": [
           "upgrade_extra_charge",
-          "upgrade_sprint_booster",
-          "upgrade_headshot_booster",
-          "upgrade_endurance",
           "upgrade_magic_reach",
+          "upgrade_headshot_booster",
+          "upgrade_sprint_booster",
           "upgrade_trophy_collector",
+          "upgrade_magic_burst",
           "upgrade_rapid_recharge",
           "upgrade_magic_tempo",
           "upgrade_arcane_extension",
           "upgrade_rechargingbullets",
-          "upgrade_cooldown_reduction",
+          "upgrade_warp_stone",
           "upgrade_tech_range",
+          "upgrade_cooldown_reduction",
           "upgrade_imbued_duration_extender",
           "upgrade_ability_refresher",
           "upgrade_transcendent_cooldown",
@@ -1765,11 +1758,11 @@
               "name": "Early Game",
               "items": [
                 "upgrade_extra_charge",
-                "upgrade_sprint_booster",
-                "upgrade_headshot_booster",
-                "upgrade_endurance",
                 "upgrade_magic_reach",
-                "upgrade_trophy_collector"
+                "upgrade_headshot_booster",
+                "upgrade_sprint_booster",
+                "upgrade_trophy_collector",
+                "upgrade_magic_burst"
               ],
               "timing": "0–9 min"
             },
@@ -1781,7 +1774,7 @@
                 "upgrade_magic_reach",
                 "upgrade_arcane_extension",
                 "upgrade_rechargingbullets",
-                "upgrade_cooldown_reduction"
+                "upgrade_warp_stone"
               ],
               "timing": "9–20 min"
             },
@@ -1803,9 +1796,9 @@
                 "upgrade_transcendent_cooldown",
                 "upgrade_ability_refresher",
                 "upgrade_imbued_duration_extender",
-                "upgrade_unstoppable",
+                "upgrade_boundless_spirit",
                 "upgrade_tech_range",
-                "upgrade_boundless_spirit"
+                "upgrade_unstoppable"
               ],
               "timing": "30 min +"
             }
@@ -1896,15 +1889,15 @@
           "upgrade_extra_charge",
           "upgrade_improved_spirit",
           "upgrade_magic_burst",
+          "upgrade_healing_booster",
           "upgrade_soaring_spirit",
           "upgrade_rapid_recharge",
-          "upgrade_healing_booster",
-          "upgrade_magic_tempo",
           "upgrade_guardian_ward",
+          "upgrade_magic_tempo",
           "upgrade_cooldown_reduction",
           "upgrade_boundless_spirit",
-          "upgrade_magic_shock",
           "upgrade_healbuff",
+          "upgrade_magic_shock",
           "upgrade_transcendent_cooldown"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
@@ -1940,11 +1933,11 @@
             {
               "name": "Mid Game",
               "items": [
+                "upgrade_healing_booster",
                 "upgrade_soaring_spirit",
                 "upgrade_rapid_recharge",
-                "upgrade_healing_booster",
-                "upgrade_magic_tempo",
                 "upgrade_guardian_ward",
+                "upgrade_magic_tempo",
                 "upgrade_magic_reach"
               ],
               "timing": "9–20 min"
@@ -1953,10 +1946,10 @@
               "name": "Late Game",
               "items": [
                 "upgrade_cooldown_reduction",
-                "upgrade_rapid_recharge",
                 "upgrade_tech_range",
+                "upgrade_rapid_recharge",
                 "upgrade_boundless_spirit",
-                "upgrade_imbued_duration_extender",
+                "upgrade_healbuff",
                 "upgrade_magic_shock"
               ],
               "timing": "20–30 min"
@@ -1965,11 +1958,11 @@
               "name": "Luxury",
               "items": [
                 "upgrade_boundless_spirit",
-                "upgrade_healbuff",
                 "upgrade_transcendent_cooldown",
-                "upgrade_tech_range",
+                "upgrade_healbuff",
+                "upgrade_spirit_burn",
                 "upgrade_divine_barrier",
-                "upgrade_imbued_duration_extender"
+                "upgrade_tech_range"
               ],
               "timing": "30 min +"
             }
@@ -2054,13 +2047,12 @@
           "upgrade_magic_burst",
           "upgrade_improved_spirit",
           "upgrade_soaring_spirit",
-          "upgrade_magic_shock",
           "upgrade_magic_tempo",
-          "upgrade_healbane",
-          "upgrade_boundless_spirit",
+          "upgrade_magic_shock",
           "upgrade_cooldown_reduction",
-          "upgrade_spirit_burn",
-          "upgrade_transcendent_cooldown"
+          "upgrade_boundless_spirit",
+          "upgrade_transcendent_cooldown",
+          "upgrade_spirit_burn"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
       },
@@ -2086,21 +2078,21 @@
                 "upgrade_magic_burst",
                 "upgrade_magic_reach",
                 "upgrade_improved_spirit",
-                "upgrade_soaring_spirit",
-                "upgrade_endurance",
-                "upgrade_acolytes_glove"
+                "upgrade_lifestrike_gauntlets",
+                "upgrade_acolytes_glove",
+                "upgrade_soaring_spirit"
               ],
               "timing": "0–9 min"
             },
             {
               "name": "Mid Game",
               "items": [
-                "upgrade_magic_shock",
                 "upgrade_spirit_snatch",
                 "upgrade_healing_booster",
-                "upgrade_soaring_spirit",
+                "upgrade_boxing_glove",
+                "upgrade_melee_charge",
                 "upgrade_magic_tempo",
-                "upgrade_healbane"
+                "upgrade_magic_shock"
               ],
               "timing": "9–20 min"
             },
@@ -2108,22 +2100,22 @@
               "name": "Late Game",
               "items": [
                 "upgrade_magic_shock",
-                "upgrade_boundless_spirit",
                 "upgrade_cooldown_reduction",
+                "upgrade_boundless_spirit",
                 "upgrade_tech_range",
                 "upgrade_magic_tempo",
-                "upgrade_spirit_snatch"
+                "upgrade_bullet_armor_reduction_aura"
               ],
               "timing": "20–30 min"
             },
             {
               "name": "Luxury",
               "items": [
+                "upgrade_transcendent_cooldown",
                 "upgrade_spirit_burn",
                 "upgrade_boundless_spirit",
-                "upgrade_transcendent_cooldown",
                 "upgrade_tech_range",
-                "upgrade_escalating_exposure",
+                "upgrade_crushing_fists",
                 "upgrade_cooldown_reduction"
               ],
               "timing": "30 min +"
@@ -2209,19 +2201,19 @@
         "common": [
           "upgrade_extra_charge",
           "upgrade_non_player_bonus",
-          "upgrade_improved_stamina",
-          "upgrade_intensifying_clip",
           "upgrade_magic_reach",
+          "upgrade_intensifying_clip",
+          "upgrade_improved_spirit",
+          "upgrade_improved_stamina",
           "upgrade_magic_tempo",
-          "upgrade_magic_shield",
-          "upgrade_rapid_recharge",
           "upgrade_magic_slow",
+          "upgrade_rapid_recharge",
+          "upgrade_soaring_spirit",
           "upgrade_escalating_exposure",
-          "upgrade_cooldown_reduction",
           "upgrade_tech_range",
-          "upgrade_superior_stamina",
-          "upgrade_transcendent_cooldown",
+          "upgrade_cooldown_reduction",
           "upgrade_boundless_spirit",
+          "upgrade_transcendent_cooldown",
           "upgrade_ultimate_burst"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
@@ -2247,10 +2239,10 @@
               "items": [
                 "upgrade_extra_charge",
                 "upgrade_non_player_bonus",
-                "upgrade_improved_stamina",
-                "upgrade_intensifying_clip",
                 "upgrade_magic_reach",
-                "upgrade_mystic_regeneration"
+                "upgrade_intensifying_clip",
+                "upgrade_improved_spirit",
+                "upgrade_improved_stamina"
               ],
               "timing": "0–9 min"
             },
@@ -2259,10 +2251,10 @@
               "items": [
                 "upgrade_magic_vulnerability",
                 "upgrade_magic_tempo",
-                "upgrade_magic_reach",
-                "upgrade_magic_shield",
+                "upgrade_magic_slow",
                 "upgrade_rapid_recharge",
-                "upgrade_magic_slow"
+                "upgrade_magic_reach",
+                "upgrade_soaring_spirit"
               ],
               "timing": "9–20 min"
             },
@@ -2270,11 +2262,11 @@
               "name": "Late Game",
               "items": [
                 "upgrade_escalating_exposure",
-                "upgrade_cooldown_reduction",
                 "upgrade_tech_range",
+                "upgrade_cooldown_reduction",
                 "upgrade_rapid_recharge",
-                "upgrade_superior_stamina",
-                "upgrade_magic_vulnerability"
+                "upgrade_boundless_spirit",
+                "upgrade_imbued_duration_extender"
               ],
               "timing": "20–30 min"
             },
@@ -2283,10 +2275,10 @@
               "items": [
                 "upgrade_transcendent_cooldown",
                 "upgrade_boundless_spirit",
-                "upgrade_spirit_burn",
                 "upgrade_ultimate_burst",
+                "upgrade_spirit_burn",
                 "upgrade_escalating_exposure",
-                "upgrade_tech_range"
+                "upgrade_cooldown_reduction"
               ],
               "timing": "30 min +"
             }
@@ -2374,11 +2366,11 @@
         "common": [
           "upgrade_endurance",
           "upgrade_extra_charge",
-          "upgrade_healing_booster",
+          "upgrade_health_stealing_magic",
           "upgrade_tech_damage_pulse",
           "upgrade_cardio_calibrator",
-          "upgrade_health_stealing_magic",
           "upgrade_magic_vulnerability",
+          "upgrade_healing_booster",
           "upgrade_escalating_exposure",
           "upgrade_infuser",
           "upgrade_juggernaut"
@@ -2405,10 +2397,10 @@
               "name": "Early Game",
               "items": [
                 "upgrade_improved_spirit",
-                "upgrade_endurance",
                 "upgrade_soaring_spirit",
+                "upgrade_endurance",
                 "upgrade_extra_charge",
-                "upgrade_healing_booster",
+                "upgrade_health_stealing_magic",
                 "upgrade_tech_damage_pulse"
               ],
               "timing": "0–9 min"
@@ -2417,8 +2409,8 @@
               "name": "Mid Game",
               "items": [
                 "upgrade_cardio_calibrator",
-                "upgrade_health_stealing_magic",
                 "upgrade_magic_vulnerability",
+                "upgrade_health_stealing_magic",
                 "upgrade_healing_booster",
                 "upgrade_magic_reach",
                 "upgrade_tech_damage_pulse"
@@ -2430,18 +2422,18 @@
               "items": [
                 "upgrade_escalating_exposure",
                 "upgrade_tech_range",
-                "upgrade_infuser",
                 "upgrade_cooldown_reduction",
+                "upgrade_infuser",
                 "upgrade_magic_tempo",
-                "upgrade_magic_vulnerability"
+                "upgrade_transcendent_cooldown"
               ],
               "timing": "20–30 min"
             },
             {
               "name": "Luxury",
               "items": [
-                "upgrade_boundless_spirit",
                 "upgrade_transcendent_cooldown",
+                "upgrade_boundless_spirit",
                 "upgrade_ability_refresher",
                 "upgrade_juggernaut",
                 "upgrade_tech_range",
@@ -2511,10 +2503,9 @@
       "comparison": {
         "common": [
           "upgrade_magic_burst",
-          "upgrade_mystic_regeneration",
           "upgrade_endurance",
-          "upgrade_resonant_healing",
-          "upgrade_tech_purge",
+          "upgrade_mystic_regeneration",
+          "upgrade_healbane",
           "upgrade_damage_recycler"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
@@ -2539,23 +2530,23 @@
               "name": "Early Game",
               "items": [
                 "upgrade_magic_burst",
-                "upgrade_mystic_regeneration",
                 "upgrade_magic_reach",
-                "upgrade_improved_spirit",
                 "upgrade_endurance",
-                "upgrade_sprint_booster"
+                "upgrade_improved_spirit",
+                "upgrade_non_player_bonus",
+                "upgrade_mystic_regeneration"
               ],
               "timing": "0–9 min"
             },
             {
               "name": "Mid Game",
               "items": [
-                "upgrade_resonant_healing",
-                "upgrade_magic_shock",
-                "upgrade_cardio_calibrator",
-                "upgrade_magic_tempo",
                 "upgrade_health_stealing_magic",
-                "upgrade_magic_vulnerability"
+                "upgrade_magic_shock",
+                "upgrade_magic_tempo",
+                "upgrade_magic_vulnerability",
+                "upgrade_healbane",
+                "upgrade_magic_shield"
               ],
               "timing": "9–20 min"
             },
@@ -2563,11 +2554,11 @@
               "name": "Late Game",
               "items": [
                 "upgrade_tech_range",
+                "upgrade_mystic_reverb",
                 "upgrade_cooldown_reduction",
-                "upgrade_tech_purge",
                 "upgrade_escalating_exposure",
-                "upgrade_damage_recycler",
-                "upgrade_magic_vulnerability"
+                "upgrade_spirit_burn",
+                "upgrade_magic_shock"
               ],
               "timing": "20–30 min"
             },
@@ -2575,9 +2566,9 @@
               "name": "Luxury",
               "items": [
                 "upgrade_spirit_burn",
-                "upgrade_transcendent_cooldown",
                 "upgrade_escalating_exposure",
                 "upgrade_boundless_spirit",
+                "upgrade_transcendent_cooldown",
                 "upgrade_tech_range",
                 "upgrade_damage_recycler"
               ],
@@ -2666,14 +2657,14 @@
           "upgrade_endurance",
           "upgrade_magic_reach",
           "upgrade_magic_vulnerability",
+          "upgrade_health_stealing_magic",
           "upgrade_healbane",
           "upgrade_arcane_extension",
-          "upgrade_health_stealing_magic",
           "upgrade_soaring_spirit",
           "upgrade_escalating_exposure",
           "upgrade_imbued_duration_extender",
-          "upgrade_cooldown_reduction",
           "upgrade_tech_range",
+          "upgrade_cooldown_reduction",
           "upgrade_boundless_spirit",
           "upgrade_transcendent_cooldown"
         ],
@@ -2711,9 +2702,9 @@
               "name": "Mid Game",
               "items": [
                 "upgrade_magic_vulnerability",
+                "upgrade_health_stealing_magic",
                 "upgrade_healbane",
                 "upgrade_arcane_extension",
-                "upgrade_health_stealing_magic",
                 "upgrade_non_player_bonus_sacrifice",
                 "upgrade_soaring_spirit"
               ],
@@ -2724,8 +2715,8 @@
               "items": [
                 "upgrade_escalating_exposure",
                 "upgrade_imbued_duration_extender",
-                "upgrade_cooldown_reduction",
                 "upgrade_tech_range",
+                "upgrade_cooldown_reduction",
                 "upgrade_boundless_spirit",
                 "upgrade_toxic_bullets"
               ],
@@ -2738,8 +2729,8 @@
                 "upgrade_transcendent_cooldown",
                 "upgrade_spirit_burn",
                 "upgrade_infuser",
-                "upgrade_escalating_exposure",
-                "upgrade_unstoppable"
+                "upgrade_unstoppable",
+                "upgrade_escalating_exposure"
               ],
               "timing": "30 min +"
             }
@@ -2834,12 +2825,11 @@
           "upgrade_vampire",
           "upgrade_burst_fire",
           "upgrade_bullet_resist_shredder",
-          "upgrade_cardio_calibrator",
+          "upgrade_chain_lightning",
           "upgrade_ricochet",
           "upgrade_capacitor",
-          "upgrade_surging_power",
-          "upgrade_chain_lightning",
           "upgrade_proc_silence",
+          "upgrade_surging_power",
           "upgrade_critshot"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
@@ -2880,19 +2870,19 @@
                 "upgrade_burst_fire",
                 "upgrade_chonky",
                 "upgrade_bullet_resist_shredder",
-                "upgrade_cardio_calibrator"
+                "upgrade_chain_lightning"
               ],
               "timing": "9–20 min"
             },
             {
               "name": "Late Game",
               "items": [
-                "upgrade_ricochet",
                 "upgrade_burst_fire",
+                "upgrade_ricochet",
                 "upgrade_capacitor",
-                "upgrade_surging_power",
                 "upgrade_chain_lightning",
-                "upgrade_proc_silence"
+                "upgrade_proc_silence",
+                "upgrade_surging_power"
               ],
               "timing": "20–30 min"
             },
@@ -2900,11 +2890,11 @@
               "name": "Luxury",
               "items": [
                 "upgrade_proc_silence",
-                "upgrade_surging_power",
-                "upgrade_critshot",
                 "upgrade_ricochet",
+                "upgrade_critshot",
+                "upgrade_surging_power",
                 "upgrade_siphon_bullets",
-                "upgrade_capacitor"
+                "upgrade_aprounds"
               ],
               "timing": "30 min +"
             }
@@ -2991,10 +2981,11 @@
           "upgrade_extra_charge",
           "upgrade_improved_spirit",
           "upgrade_soaring_spirit",
-          "upgrade_quick_silver",
+          "upgrade_rapid_rounds",
           "upgrade_rapid_recharge",
           "upgrade_long_range",
           "upgrade_sharpshooter",
+          "upgrade_quick_silver",
           "upgrade_cardio_calibrator",
           "upgrade_burst_fire",
           "upgrade_titan_round",
@@ -3029,7 +3020,7 @@
                 "upgrade_pristine_emblem",
                 "upgrade_improved_spirit",
                 "upgrade_soaring_spirit",
-                "upgrade_quick_silver"
+                "upgrade_rapid_rounds"
               ],
               "timing": "0–9 min"
             },
@@ -3040,8 +3031,8 @@
                 "upgrade_long_range",
                 "upgrade_blitz_bullets",
                 "upgrade_sharpshooter",
-                "upgrade_cardio_calibrator",
-                "upgrade_quick_silver"
+                "upgrade_quick_silver",
+                "upgrade_cardio_calibrator"
               ],
               "timing": "9–20 min"
             },
@@ -3051,9 +3042,9 @@
                 "upgrade_burst_fire",
                 "upgrade_sharpshooter",
                 "upgrade_titan_round",
-                "upgrade_vampire",
                 "upgrade_counterspell",
-                "upgrade_ethereal_bullets"
+                "upgrade_vampire",
+                "upgrade_surging_power"
               ],
               "timing": "20–30 min"
             },
@@ -3061,9 +3052,9 @@
               "name": "Luxury",
               "items": [
                 "upgrade_ethereal_bullets",
-                "upgrade_tech_overflow",
                 "upgrade_surging_power",
                 "upgrade_enchanted_holsters",
+                "upgrade_tech_overflow",
                 "upgrade_boundless_spirit",
                 "upgrade_banshee_slugs"
               ],
@@ -3151,18 +3142,18 @@
       "wiki": "https://deadlock.wiki/Infernus",
       "comparison": {
         "common": [
-          "upgrade_soaring_spirit",
           "upgrade_improved_spirit",
-          "upgrade_clip_size",
+          "upgrade_soaring_spirit",
           "upgrade_rapid_rounds",
+          "upgrade_clip_size",
           "upgrade_titan_round",
           "upgrade_health_stealing_magic",
           "upgrade_arcane_extension",
           "upgrade_toxic_bullets",
           "upgrade_imbued_duration_extender",
           "upgrade_tech_overflow",
-          "upgrade_ricochet",
           "upgrade_boundless_spirit",
+          "upgrade_ricochet",
           "upgrade_damage_recycler"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
@@ -3186,10 +3177,10 @@
             {
               "name": "Early Game",
               "items": [
-                "upgrade_soaring_spirit",
                 "upgrade_improved_spirit",
-                "upgrade_clip_size",
+                "upgrade_soaring_spirit",
                 "upgrade_rapid_rounds",
+                "upgrade_clip_size",
                 "upgrade_blitz_bullets",
                 "upgrade_titan_round"
               ],
@@ -3203,7 +3194,7 @@
                 "upgrade_magic_vulnerability",
                 "upgrade_toxic_bullets",
                 "upgrade_titan_round",
-                "upgrade_healbane"
+                "upgrade_imbued_duration_extender"
               ],
               "timing": "9–20 min"
             },
@@ -3212,10 +3203,10 @@
               "items": [
                 "upgrade_escalating_exposure",
                 "upgrade_imbued_duration_extender",
-                "upgrade_toxic_bullets",
                 "upgrade_tech_overflow",
-                "upgrade_ricochet",
-                "upgrade_boundless_spirit"
+                "upgrade_toxic_bullets",
+                "upgrade_boundless_spirit",
+                "upgrade_spellslinger_headshots"
               ],
               "timing": "20–30 min"
             },
@@ -3227,7 +3218,7 @@
                 "upgrade_escalating_exposure",
                 "upgrade_ricochet",
                 "upgrade_damage_recycler",
-                "upgrade_spellslinger_headshots"
+                "upgrade_spirit_burn"
               ],
               "timing": "30 min +"
             }
@@ -3314,21 +3305,21 @@
       "wiki": "https://deadlock.wiki/Kelvin",
       "comparison": {
         "common": [
-          "upgrade_extra_charge",
           "upgrade_improved_spirit",
+          "upgrade_extra_charge",
           "upgrade_endurance",
           "upgrade_magic_reach",
-          "upgrade_soaring_spirit",
           "upgrade_healbane",
+          "upgrade_soaring_spirit",
           "upgrade_rapid_recharge",
-          "upgrade_magic_tempo",
           "upgrade_escalating_exposure",
           "upgrade_boundless_spirit",
           "upgrade_cooldown_reduction",
           "upgrade_tech_range",
           "upgrade_imbued_duration_extender",
-          "upgrade_transcendent_cooldown",
-          "upgrade_spirit_burn"
+          "upgrade_magic_tempo",
+          "upgrade_spirit_burn",
+          "upgrade_transcendent_cooldown"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
       },
@@ -3351,10 +3342,10 @@
             {
               "name": "Early Game",
               "items": [
-                "upgrade_extra_charge",
                 "upgrade_improved_spirit",
-                "upgrade_endurance",
+                "upgrade_extra_charge",
                 "upgrade_sprint_booster",
+                "upgrade_endurance",
                 "upgrade_trophy_collector",
                 "upgrade_magic_reach"
               ],
@@ -3363,12 +3354,12 @@
             {
               "name": "Mid Game",
               "items": [
-                "upgrade_soaring_spirit",
                 "upgrade_healbane",
                 "upgrade_magic_vulnerability",
+                "upgrade_soaring_spirit",
                 "upgrade_rapid_recharge",
                 "upgrade_magic_reach",
-                "upgrade_magic_tempo"
+                "upgrade_tech_damage_pulse"
               ],
               "timing": "9–20 min"
             },
@@ -3380,7 +3371,7 @@
                 "upgrade_cooldown_reduction",
                 "upgrade_tech_range",
                 "upgrade_imbued_duration_extender",
-                "upgrade_rapid_recharge"
+                "upgrade_magic_tempo"
               ],
               "timing": "20–30 min"
             },
@@ -3388,11 +3379,11 @@
               "name": "Luxury",
               "items": [
                 "upgrade_boundless_spirit",
-                "upgrade_transcendent_cooldown",
                 "upgrade_spirit_burn",
+                "upgrade_transcendent_cooldown",
                 "upgrade_escalating_exposure",
-                "upgrade_imbued_duration_extender",
-                "upgrade_tech_range"
+                "upgrade_tech_range",
+                "upgrade_imbued_duration_extender"
               ],
               "timing": "30 min +"
             }
@@ -3487,9 +3478,10 @@
           "upgrade_tech_damage_pulse",
           "upgrade_healbane",
           "upgrade_magic_tempo",
+          "upgrade_warp_stone",
           "upgrade_cooldown_reduction",
           "upgrade_imbued_duration_extender",
-          "upgrade_arcane_extension",
+          "upgrade_tech_purge",
           "upgrade_transcendent_cooldown",
           "upgrade_escalating_exposure",
           "upgrade_arctic_blast",
@@ -3530,10 +3522,10 @@
               "items": [
                 "upgrade_tech_damage_pulse",
                 "upgrade_healbane",
-                "upgrade_cold_front",
                 "upgrade_magic_tempo",
-                "upgrade_improved_spirit",
-                "upgrade_soaring_spirit"
+                "upgrade_cold_front",
+                "upgrade_trophy_collector",
+                "upgrade_warp_stone"
               ],
               "timing": "9–20 min"
             },
@@ -3541,10 +3533,10 @@
               "name": "Late Game",
               "items": [
                 "upgrade_cooldown_reduction",
-                "upgrade_magic_shock",
                 "upgrade_imbued_duration_extender",
+                "upgrade_magic_shock",
                 "upgrade_magic_tempo",
-                "upgrade_arcane_extension",
+                "upgrade_tech_purge",
                 "upgrade_transcendent_cooldown"
               ],
               "timing": "20–30 min"
@@ -3555,9 +3547,9 @@
                 "upgrade_transcendent_cooldown",
                 "upgrade_escalating_exposure",
                 "upgrade_arctic_blast",
-                "upgrade_discord",
                 "upgrade_boundless_spirit",
-                "upgrade_absorbing_armor"
+                "upgrade_discord",
+                "upgrade_magic_shock"
               ],
               "timing": "30 min +"
             }
@@ -3696,8 +3688,8 @@
                 "upgrade_magic_shock",
                 "upgrade_improved_stamina",
                 "upgrade_superior_stamina",
-                "upgrade_soaring_spirit",
                 "upgrade_magic_reach",
+                "upgrade_soaring_spirit",
                 "upgrade_crackshot"
               ],
               "timing": "9–20 min"
@@ -3814,16 +3806,16 @@
           "upgrade_rapid_recharge",
           "upgrade_magic_reach",
           "upgrade_magic_shield",
-          "upgrade_tech_range",
           "upgrade_boundless_spirit",
-          "upgrade_cooldown_reduction",
+          "upgrade_tech_range",
           "upgrade_imbued_duration_extender",
+          "upgrade_cooldown_reduction",
           "upgrade_magic_shock",
-          "upgrade_magic_tempo",
-          "upgrade_transcendent_cooldown",
+          "upgrade_arcane_extension",
           "upgrade_spirit_burn",
-          "upgrade_escalating_exposure",
-          "upgrade_mystic_reverb"
+          "upgrade_transcendent_cooldown",
+          "upgrade_mystic_reverb",
+          "upgrade_escalating_exposure"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
       },
@@ -3849,9 +3841,9 @@
                 "upgrade_extra_charge",
                 "upgrade_improved_spirit",
                 "upgrade_soaring_spirit",
+                "upgrade_rapid_recharge",
                 "upgrade_high_velocity_mag",
-                "upgrade_pristine_emblem",
-                "upgrade_magic_burst"
+                "upgrade_magic_reach"
               ],
               "timing": "0–9 min"
             },
@@ -3861,33 +3853,33 @@
                 "upgrade_rapid_recharge",
                 "upgrade_magic_reach",
                 "upgrade_magic_shield",
+                "upgrade_boundless_spirit",
                 "upgrade_soaring_spirit",
-                "upgrade_tech_range",
-                "upgrade_trophy_collector"
+                "upgrade_tech_range"
               ],
               "timing": "9–20 min"
             },
             {
               "name": "Late Game",
               "items": [
-                "upgrade_boundless_spirit",
                 "upgrade_tech_range",
-                "upgrade_cooldown_reduction",
+                "upgrade_boundless_spirit",
                 "upgrade_imbued_duration_extender",
+                "upgrade_cooldown_reduction",
                 "upgrade_magic_shock",
-                "upgrade_magic_tempo"
+                "upgrade_arcane_extension"
               ],
               "timing": "20–30 min"
             },
             {
               "name": "Luxury",
               "items": [
-                "upgrade_transcendent_cooldown",
                 "upgrade_spirit_burn",
-                "upgrade_imbued_duration_extender",
+                "upgrade_transcendent_cooldown",
+                "upgrade_mystic_reverb",
                 "upgrade_cooldown_reduction",
                 "upgrade_escalating_exposure",
-                "upgrade_mystic_reverb"
+                "upgrade_imbued_duration_extender"
               ],
               "timing": "30 min +"
             }
@@ -3975,15 +3967,15 @@
           "upgrade_toxic_bullets",
           "upgrade_ricochet",
           "upgrade_cooldown_reduction",
-          "upgrade_boundless_spirit",
-          "upgrade_inhibitor"
+          "upgrade_inhibitor",
+          "upgrade_boundless_spirit"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
       },
       "profiles": [
         {
           "id": "observed",
-          "name": "Observed purchases · Gunner",
+          "name": "Observed purchases · Hybrid",
           "description": "Common purchases by game phase, not one player's complete build. Choose a coherent path and adapt defensive items to the match. No ability sequence is inferred from item popularity.",
           "sources": [
             {
@@ -4001,10 +3993,10 @@
               "items": [
                 "upgrade_mystic_regeneration",
                 "upgrade_non_player_bonus",
+                "upgrade_suppressor",
                 "upgrade_improved_spirit",
                 "upgrade_healbane",
-                "upgrade_headshot_booster",
-                "upgrade_suppressor"
+                "upgrade_magic_tempo"
               ],
               "timing": "0–9 min"
             },
@@ -4012,11 +4004,11 @@
               "name": "Mid Game",
               "items": [
                 "upgrade_magic_vulnerability",
+                "upgrade_titan_round",
                 "upgrade_toxic_bullets",
                 "upgrade_magic_tempo",
-                "upgrade_titan_round",
                 "upgrade_healbane",
-                "upgrade_rechargingbullets"
+                "upgrade_clip_size"
               ],
               "timing": "9–20 min"
             },
@@ -4025,20 +4017,20 @@
               "items": [
                 "upgrade_ricochet",
                 "upgrade_escalating_exposure",
-                "upgrade_toxic_bullets",
                 "upgrade_cooldown_reduction",
-                "upgrade_magic_vulnerability",
-                "upgrade_titan_round"
+                "upgrade_toxic_bullets",
+                "upgrade_titan_round",
+                "upgrade_magic_vulnerability"
               ],
               "timing": "20–30 min"
             },
             {
               "name": "Luxury",
               "items": [
-                "upgrade_escalating_exposure",
                 "upgrade_transcendent_cooldown",
-                "upgrade_boundless_spirit",
+                "upgrade_escalating_exposure",
                 "upgrade_inhibitor",
+                "upgrade_boundless_spirit",
                 "upgrade_tech_overflow",
                 "upgrade_cooldown_reduction"
               ],
@@ -4176,7 +4168,7 @@
                 "upgrade_cold_front",
                 "upgrade_bullet_armor_reduction_aura",
                 "upgrade_cardio_calibrator",
-                "upgrade_trophy_collector",
+                "upgrade_sprint_booster",
                 "upgrade_boxing_glove"
               ],
               "timing": "9–20 min"
@@ -4196,11 +4188,11 @@
             {
               "name": "Luxury",
               "items": [
-                "upgrade_boundless_spirit",
                 "upgrade_transcendent_cooldown",
+                "upgrade_boundless_spirit",
                 "upgrade_escalating_exposure",
-                "upgrade_spirit_burn",
                 "upgrade_cooldown_reduction",
+                "upgrade_spirit_burn",
                 "upgrade_discord"
               ],
               "timing": "30 min +"
@@ -4293,7 +4285,6 @@
           "upgrade_chain_lightning",
           "upgrade_health_stealing_magic",
           "upgrade_boundless_spirit",
-          "upgrade_ricochet",
           "upgrade_damage_recycler"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
@@ -4319,8 +4310,8 @@
               "items": [
                 "upgrade_medic_bullets",
                 "upgrade_improved_spirit",
-                "upgrade_improved_stamina",
                 "upgrade_grit",
+                "upgrade_improved_stamina",
                 "upgrade_crackshot",
                 "upgrade_soaring_spirit"
               ],
@@ -4334,7 +4325,7 @@
                 "upgrade_improved_stamina",
                 "upgrade_toxic_bullets",
                 "upgrade_chain_lightning",
-                "upgrade_tech_damage_pulse"
+                "upgrade_health_stealing_magic"
               ],
               "timing": "9–20 min"
             },
@@ -4342,10 +4333,10 @@
               "name": "Late Game",
               "items": [
                 "upgrade_toxic_bullets",
+                "upgrade_escalating_exposure",
+                "upgrade_health_stealing_magic",
                 "upgrade_magic_vulnerability",
                 "upgrade_superior_stamina",
-                "upgrade_health_stealing_magic",
-                "upgrade_escalating_exposure",
                 "upgrade_boundless_spirit"
               ],
               "timing": "20–30 min"
@@ -4354,10 +4345,10 @@
               "name": "Luxury",
               "items": [
                 "upgrade_boundless_spirit",
+                "upgrade_tech_overflow",
                 "upgrade_escalating_exposure",
                 "upgrade_siphon_bullets",
-                "upgrade_tech_overflow",
-                "upgrade_ricochet",
+                "upgrade_capacitor",
                 "upgrade_damage_recycler"
               ],
               "timing": "30 min +"
@@ -4428,15 +4419,14 @@
         "common": [
           "upgrade_clip_size",
           "upgrade_titan_round",
-          "upgrade_endurance",
-          "upgrade_improved_spirit",
-          "upgrade_kinetic_sash",
           "upgrade_improved_stamina",
+          "upgrade_improved_spirit",
+          "upgrade_magic_reach",
+          "upgrade_endurance",
           "upgrade_healing_booster",
           "upgrade_arcane_surge",
           "upgrade_soaring_spirit",
           "upgrade_arcane_extension",
-          "upgrade_magic_reach",
           "upgrade_imbued_duration_extender",
           "upgrade_healbuff",
           "upgrade_cooldown_reduction",
@@ -4468,10 +4458,10 @@
               "items": [
                 "upgrade_clip_size",
                 "upgrade_titan_round",
-                "upgrade_endurance",
+                "upgrade_improved_stamina",
                 "upgrade_improved_spirit",
-                "upgrade_kinetic_sash",
-                "upgrade_improved_stamina"
+                "upgrade_magic_reach",
+                "upgrade_endurance"
               ],
               "timing": "0–9 min"
             },
@@ -4481,9 +4471,9 @@
                 "upgrade_healing_booster",
                 "upgrade_arcane_surge",
                 "upgrade_soaring_spirit",
-                "upgrade_blitz_bullets",
+                "upgrade_quick_silver",
                 "upgrade_arcane_extension",
-                "upgrade_magic_reach"
+                "upgrade_titan_round"
               ],
               "timing": "9–20 min"
             },
@@ -4493,9 +4483,9 @@
                 "upgrade_imbued_duration_extender",
                 "upgrade_healbuff",
                 "upgrade_cooldown_reduction",
+                "upgrade_arcane_extension",
                 "upgrade_ricochet",
-                "upgrade_tech_range",
-                "upgrade_arcane_extension"
+                "upgrade_tech_range"
               ],
               "timing": "20–30 min"
             },
@@ -4602,10 +4592,11 @@
           "upgrade_rapid_recharge",
           "upgrade_magic_shield",
           "upgrade_magic_tempo",
+          "upgrade_improved_stamina",
           "upgrade_rechargingbullets",
           "upgrade_boundless_spirit",
-          "upgrade_superior_stamina",
           "upgrade_cooldown_reduction",
+          "upgrade_superior_stamina",
           "upgrade_spirit_burn",
           "upgrade_mystic_reverb",
           "upgrade_transcendent_cooldown"
@@ -4633,10 +4624,10 @@
               "items": [
                 "upgrade_magic_burst",
                 "upgrade_extra_charge",
-                "upgrade_high_velocity_mag",
                 "upgrade_improved_spirit",
-                "upgrade_pristine_emblem",
-                "upgrade_soaring_spirit"
+                "upgrade_soaring_spirit",
+                "upgrade_high_velocity_mag",
+                "upgrade_pristine_emblem"
               ],
               "timing": "0–9 min"
             },
@@ -4645,9 +4636,9 @@
               "items": [
                 "upgrade_magic_shock",
                 "upgrade_rapid_recharge",
-                "upgrade_soaring_spirit",
                 "upgrade_magic_shield",
                 "upgrade_magic_tempo",
+                "upgrade_improved_stamina",
                 "upgrade_rechargingbullets"
               ],
               "timing": "9–20 min"
@@ -4656,10 +4647,10 @@
               "name": "Late Game",
               "items": [
                 "upgrade_boundless_spirit",
-                "upgrade_superior_stamina",
                 "upgrade_cooldown_reduction",
                 "upgrade_rapid_recharge",
                 "upgrade_magic_shock",
+                "upgrade_superior_stamina",
                 "upgrade_spirit_burn"
               ],
               "timing": "20–30 min"
@@ -4672,7 +4663,7 @@
                 "upgrade_transcendent_cooldown",
                 "upgrade_boundless_spirit",
                 "upgrade_cooldown_reduction",
-                "upgrade_tech_overflow"
+                "upgrade_auto_cleanse"
               ],
               "timing": "30 min +"
             }
@@ -4740,16 +4731,15 @@
       "wiki": "https://deadlock.wiki/Venator",
       "comparison": {
         "common": [
-          "upgrade_clip_size",
-          "upgrade_rapid_rounds",
           "upgrade_regenerating_bullet_shield",
+          "upgrade_clip_size",
           "upgrade_chonky",
           "upgrade_vampire",
           "upgrade_blitz_bullets",
-          "upgrade_titan_round",
           "upgrade_surging_power",
+          "upgrade_hollow_point_rounds",
           "upgrade_berserker",
-          "upgrade_hollow_point_rounds"
+          "upgrade_close_quarter_combat"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
       },
@@ -4775,9 +4765,9 @@
                 "upgrade_medic_bullets",
                 "upgrade_close_range",
                 "upgrade_non_player_bonus",
+                "upgrade_regenerating_bullet_shield",
                 "upgrade_clip_size",
-                "upgrade_health",
-                "upgrade_rapid_rounds"
+                "upgrade_health"
               ],
               "timing": "0–9 min"
             },
@@ -4785,23 +4775,23 @@
               "name": "Mid Game",
               "items": [
                 "upgrade_cardio_calibrator",
-                "upgrade_regenerating_bullet_shield",
                 "upgrade_chonky",
                 "upgrade_vampire",
                 "upgrade_blitz_bullets",
-                "upgrade_titan_round"
+                "upgrade_regenerating_bullet_shield",
+                "upgrade_fleetfoot_boots"
               ],
               "timing": "9–20 min"
             },
             {
               "name": "Late Game",
               "items": [
-                "upgrade_surging_power",
                 "upgrade_tech_purge",
-                "upgrade_berserker",
+                "upgrade_surging_power",
+                "upgrade_rapid_recharge",
                 "upgrade_hollow_point_rounds",
-                "upgrade_proc_silence",
-                "upgrade_rapid_recharge"
+                "upgrade_berserker",
+                "upgrade_close_quarter_combat"
               ],
               "timing": "20–30 min"
             },
@@ -4811,9 +4801,9 @@
                 "upgrade_surging_power",
                 "upgrade_proc_silence",
                 "upgrade_siphon_bullets",
-                "upgrade_ricochet",
+                "upgrade_juggernaut",
                 "upgrade_banshee_slugs",
-                "upgrade_juggernaut"
+                "upgrade_ricochet"
               ],
               "timing": "30 min +"
             }
@@ -4898,10 +4888,12 @@
           "upgrade_lifestrike_gauntlets",
           "upgrade_close_range",
           "upgrade_acolytes_glove",
+          "upgrade_endurance",
           "upgrade_boxing_glove",
           "upgrade_rapid_recharge",
           "upgrade_tech_purge",
-          "upgrade_close_quarter_combat"
+          "upgrade_close_quarter_combat",
+          "upgrade_extra_charge"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
       },
@@ -4928,8 +4920,8 @@
                 "upgrade_close_range",
                 "upgrade_non_player_bonus",
                 "upgrade_weapon_backstabber",
-                "upgrade_grit",
-                "upgrade_acolytes_glove"
+                "upgrade_acolytes_glove",
+                "upgrade_endurance"
               ],
               "timing": "0–9 min"
             },
@@ -4938,9 +4930,9 @@
               "items": [
                 "upgrade_boxing_glove",
                 "upgrade_spirit_snatch",
-                "upgrade_acolytes_glove",
                 "upgrade_melee_charge",
-                "upgrade_bullet_resist_shredder",
+                "upgrade_regenerating_bullet_shield",
+                "upgrade_acolytes_glove",
                 "upgrade_non_player_bonus_sacrifice"
               ],
               "timing": "9–20 min"
@@ -4948,12 +4940,12 @@
             {
               "name": "Late Game",
               "items": [
-                "upgrade_rapid_recharge",
                 "upgrade_crushing_fists",
-                "upgrade_spirit_snatch",
+                "upgrade_rapid_recharge",
                 "upgrade_tech_purge",
+                "upgrade_spirit_snatch",
                 "upgrade_close_quarter_combat",
-                "upgrade_berserker"
+                "upgrade_extra_charge"
               ],
               "timing": "20–30 min"
             },
@@ -4963,9 +4955,9 @@
                 "upgrade_crushing_fists",
                 "upgrade_colossus",
                 "upgrade_juggernaut",
-                "upgrade_tech_purge",
                 "upgrade_berserker",
-                "upgrade_rapid_recharge"
+                "upgrade_tech_range",
+                "upgrade_spellbreaker"
               ],
               "timing": "30 min +"
             }
@@ -5070,8 +5062,8 @@
                 "upgrade_health",
                 "upgrade_pristine_emblem",
                 "upgrade_non_player_bonus",
-                "upgrade_clip_size",
-                "upgrade_sprint_booster"
+                "upgrade_sprint_booster",
+                "upgrade_clip_size"
               ],
               "timing": "0–9 min"
             },
@@ -5081,8 +5073,8 @@
                 "upgrade_chonky",
                 "upgrade_cardio_calibrator",
                 "upgrade_bulletshredimbue",
-                "upgrade_non_player_bonus_sacrifice",
                 "upgrade_fleetfoot_boots",
+                "upgrade_non_player_bonus_sacrifice",
                 "upgrade_blitz_bullets"
               ],
               "timing": "9–20 min"
@@ -5093,9 +5085,9 @@
                 "upgrade_berserker",
                 "upgrade_bulletshredimbue",
                 "upgrade_tech_purge",
-                "upgrade_siphon_bullets",
                 "upgrade_cooldown_reduction",
-                "upgrade_juggernaut"
+                "upgrade_juggernaut",
+                "upgrade_siphon_bullets"
               ],
               "timing": "20–30 min"
             },
@@ -5106,8 +5098,8 @@
                 "upgrade_siphon_bullets",
                 "upgrade_transcendent_cooldown",
                 "upgrade_absorbing_armor",
-                "upgrade_tech_purge",
-                "upgrade_cooldown_reduction"
+                "upgrade_enchanted_holsters",
+                "upgrade_tech_purge"
               ],
               "timing": "30 min +"
             }
@@ -5194,9 +5186,9 @@
           "upgrade_medic_bullets",
           "upgrade_close_range",
           "upgrade_healbane",
+          "upgrade_health_stealing_magic",
           "upgrade_tech_damage_pulse",
           "upgrade_tech_purge",
-          "upgrade_magic_tempo",
           "upgrade_transcendent_cooldown"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
@@ -5222,9 +5214,9 @@
               "items": [
                 "upgrade_medic_bullets",
                 "upgrade_extra_charge",
-                "upgrade_mystic_regeneration",
                 "upgrade_close_range",
-                "upgrade_acolytes_glove",
+                "upgrade_mystic_regeneration",
+                "upgrade_regenerating_bullet_shield",
                 "upgrade_endurance"
               ],
               "timing": "0–9 min"
@@ -5233,23 +5225,23 @@
               "name": "Mid Game",
               "items": [
                 "upgrade_healbane",
-                "upgrade_resonant_healing",
+                "upgrade_rupture",
+                "upgrade_health_stealing_magic",
                 "upgrade_magic_vulnerability",
-                "upgrade_magic_shield",
-                "upgrade_rapid_recharge",
-                "upgrade_bullet_armor_reduction_aura"
+                "upgrade_bullet_armor_reduction_aura",
+                "upgrade_tech_damage_pulse"
               ],
               "timing": "9–20 min"
             },
             {
               "name": "Late Game",
               "items": [
-                "upgrade_cooldown_reduction",
-                "upgrade_escalating_exposure",
-                "upgrade_tech_damage_pulse",
                 "upgrade_tech_purge",
-                "upgrade_reduce_debuff_duration",
-                "upgrade_magic_tempo"
+                "upgrade_cooldown_reduction",
+                "upgrade_tech_damage_pulse",
+                "upgrade_escalating_exposure",
+                "upgrade_berserker",
+                "upgrade_reduce_debuff_duration"
               ],
               "timing": "20–30 min"
             },
@@ -5259,9 +5251,9 @@
                 "upgrade_transcendent_cooldown",
                 "upgrade_escalating_exposure",
                 "upgrade_deflecting_armor",
-                "upgrade_cooldown_reduction",
                 "upgrade_absorbing_armor",
-                "upgrade_mystic_reverb"
+                "upgrade_mystic_reverb",
+                "upgrade_critshot"
               ],
               "timing": "30 min +"
             }
@@ -5347,8 +5339,8 @@
           "upgrade_magic_burst",
           "upgrade_cold_front",
           "upgrade_improved_spirit",
-          "upgrade_magic_tempo",
           "upgrade_magic_shock",
+          "upgrade_magic_tempo",
           "upgrade_magic_reach",
           "upgrade_cooldown_reduction",
           "upgrade_imbued_duration_extender",
@@ -5381,9 +5373,9 @@
               "items": [
                 "upgrade_magic_burst",
                 "upgrade_non_player_bonus",
+                "upgrade_medic_bullets",
                 "upgrade_endurance",
                 "upgrade_cold_front",
-                "upgrade_medic_bullets",
                 "upgrade_improved_spirit"
               ],
               "timing": "0–9 min"
@@ -5391,8 +5383,8 @@
             {
               "name": "Mid Game",
               "items": [
-                "upgrade_magic_tempo",
                 "upgrade_magic_shock",
+                "upgrade_magic_tempo",
                 "upgrade_non_player_bonus_sacrifice",
                 "upgrade_blitz_bullets",
                 "upgrade_magic_reach",
@@ -5507,16 +5499,14 @@
         "common": [
           "upgrade_clip_size",
           "upgrade_titan_round",
-          "upgrade_extra_charge",
           "upgrade_chain_lightning",
+          "upgrade_extra_charge",
           "upgrade_magic_reach",
           "upgrade_healbane",
           "upgrade_tech_range",
-          "upgrade_rapid_recharge",
-          "upgrade_cooldown_reduction",
-          "upgrade_transcendent_cooldown",
           "upgrade_ultimate_burst",
-          "upgrade_escalating_exposure"
+          "upgrade_escalating_exposure",
+          "upgrade_transcendent_cooldown"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
       },
@@ -5541,10 +5531,10 @@
               "items": [
                 "upgrade_clip_size",
                 "upgrade_titan_round",
-                "upgrade_extra_charge",
                 "upgrade_chain_lightning",
-                "upgrade_magic_reach",
-                "upgrade_non_player_bonus"
+                "upgrade_non_player_bonus",
+                "upgrade_extra_charge",
+                "upgrade_magic_reach"
               ],
               "timing": "0–9 min"
             },
@@ -5552,9 +5542,9 @@
               "name": "Mid Game",
               "items": [
                 "upgrade_chain_lightning",
-                "upgrade_healing_booster",
                 "upgrade_capacitor",
                 "upgrade_active_reload",
+                "upgrade_healing_booster",
                 "upgrade_healbane",
                 "upgrade_magic_reach"
               ],
@@ -5564,11 +5554,11 @@
               "name": "Late Game",
               "items": [
                 "upgrade_tech_range",
-                "upgrade_rapid_recharge",
                 "upgrade_healbuff",
                 "upgrade_capacitor",
-                "upgrade_imbued_duration_extender",
-                "upgrade_cooldown_reduction"
+                "upgrade_healing_booster",
+                "upgrade_soaring_spirit",
+                "upgrade_tech_purge"
               ],
               "timing": "20–30 min"
             },
@@ -5576,10 +5566,10 @@
               "name": "Luxury",
               "items": [
                 "upgrade_healbuff",
-                "upgrade_transcendent_cooldown",
-                "upgrade_ultimate_burst",
                 "upgrade_boundless_spirit",
+                "upgrade_ultimate_burst",
                 "upgrade_escalating_exposure",
+                "upgrade_transcendent_cooldown",
                 "upgrade_tech_range"
               ],
               "timing": "30 min +"
@@ -5666,6 +5656,7 @@
           "upgrade_endurance",
           "upgrade_magic_reach",
           "upgrade_tech_damage_pulse",
+          "upgrade_healbane",
           "upgrade_tech_range",
           "upgrade_health_stealing_magic",
           "upgrade_escalating_exposure",
@@ -5696,10 +5687,10 @@
               "items": [
                 "upgrade_high_velocity_mag",
                 "upgrade_endurance",
-                "upgrade_mystic_regeneration",
                 "upgrade_magic_reach",
+                "upgrade_magic_burst",
                 "upgrade_pristine_emblem",
-                "upgrade_magic_burst"
+                "upgrade_grit"
               ],
               "timing": "0–9 min"
             },
@@ -5707,11 +5698,11 @@
               "name": "Mid Game",
               "items": [
                 "upgrade_tech_damage_pulse",
-                "upgrade_resonant_healing",
-                "upgrade_healing_booster",
-                "upgrade_restorative_locket",
-                "upgrade_suppressor",
-                "upgrade_tech_range"
+                "upgrade_healbane",
+                "upgrade_tech_range",
+                "upgrade_health_stealing_magic",
+                "upgrade_pristine_emblem",
+                "upgrade_spirit_bubble"
               ],
               "timing": "9–20 min"
             },
@@ -5720,9 +5711,9 @@
               "items": [
                 "upgrade_tech_range",
                 "upgrade_absorbing_armor",
-                "upgrade_tech_damage_pulse",
-                "upgrade_health_stealing_magic",
                 "upgrade_escalating_exposure",
+                "upgrade_magic_vulnerability",
+                "upgrade_health_stealing_magic",
                 "upgrade_cooldown_reduction"
               ],
               "timing": "20–30 min"
@@ -5731,11 +5722,11 @@
               "name": "Luxury",
               "items": [
                 "upgrade_escalating_exposure",
-                "upgrade_tech_overflow",
                 "upgrade_boundless_spirit",
+                "upgrade_tech_overflow",
                 "upgrade_transcendent_cooldown",
-                "upgrade_absorbing_armor",
-                "upgrade_cooldown_reduction"
+                "upgrade_enchanted_holsters",
+                "upgrade_absorbing_armor"
               ],
               "timing": "30 min +"
             }
@@ -5825,8 +5816,7 @@
           "upgrade_superior_stamina",
           "upgrade_tech_defense_shredders",
           "upgrade_boundless_spirit",
-          "upgrade_spirit_burn",
-          "upgrade_magic_tempo"
+          "upgrade_spirit_burn"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
       },
@@ -5861,12 +5851,12 @@
             {
               "name": "Mid Game",
               "items": [
-                "upgrade_magic_shock",
                 "upgrade_superior_stamina",
+                "upgrade_magic_shock",
                 "upgrade_improved_stamina",
-                "upgrade_soaring_spirit",
+                "upgrade_tech_defense_shredders",
                 "upgrade_reduce_debuff_duration",
-                "upgrade_tech_defense_shredders"
+                "upgrade_soaring_spirit"
               ],
               "timing": "9–20 min"
             },
@@ -5874,11 +5864,11 @@
               "name": "Late Game",
               "items": [
                 "upgrade_boundless_spirit",
-                "upgrade_cooldown_reduction",
                 "upgrade_spirit_burn",
+                "upgrade_cooldown_reduction",
                 "upgrade_tech_range",
-                "upgrade_magic_shock",
-                "upgrade_magic_tempo"
+                "upgrade_spellslinger_headshots",
+                "upgrade_magic_shock"
               ],
               "timing": "20–30 min"
             },
@@ -5889,7 +5879,7 @@
                 "upgrade_spirit_burn",
                 "upgrade_tech_range",
                 "upgrade_ethereal_bullets",
-                "upgrade_tech_overflow",
+                "upgrade_cooldown_reduction",
                 "upgrade_boundless_spirit"
               ],
               "timing": "30 min +"
@@ -5956,17 +5946,17 @@
       "comparison": {
         "common": [
           "upgrade_close_range",
-          "upgrade_rapid_rounds",
           "upgrade_improved_spirit",
-          "upgrade_endurance",
+          "upgrade_rapid_rounds",
           "upgrade_soaring_spirit",
-          "upgrade_burst_fire",
+          "upgrade_endurance",
           "upgrade_quick_silver",
-          "upgrade_vampire",
+          "upgrade_burst_fire",
           "upgrade_chain_lightning",
+          "upgrade_vampire",
           "upgrade_ethereal_bullets",
-          "upgrade_close_quarter_combat",
-          "upgrade_capacitor"
+          "upgrade_capacitor",
+          "upgrade_close_quarter_combat"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
       },
@@ -5990,11 +5980,11 @@
               "name": "Early Game",
               "items": [
                 "upgrade_close_range",
-                "upgrade_rapid_rounds",
                 "upgrade_improved_spirit",
-                "upgrade_grit",
+                "upgrade_rapid_rounds",
+                "upgrade_soaring_spirit",
                 "upgrade_endurance",
-                "upgrade_soaring_spirit"
+                "upgrade_quick_silver"
               ],
               "timing": "0–9 min"
             },
@@ -6002,11 +5992,11 @@
               "name": "Mid Game",
               "items": [
                 "upgrade_burst_fire",
+                "upgrade_chain_lightning",
                 "upgrade_quick_silver",
                 "upgrade_split_shot",
-                "upgrade_vampire",
-                "upgrade_chain_lightning",
-                "upgrade_improved_stamina"
+                "upgrade_rapid_rounds",
+                "upgrade_vampire"
               ],
               "timing": "9–20 min"
             },
@@ -6014,10 +6004,10 @@
               "name": "Late Game",
               "items": [
                 "upgrade_ethereal_bullets",
-                "upgrade_superior_stamina",
                 "upgrade_burst_fire",
+                "upgrade_superior_stamina",
+                "upgrade_capacitor",
                 "upgrade_close_quarter_combat",
-                "upgrade_vampire",
                 "upgrade_ricochet"
               ],
               "timing": "20–30 min"
@@ -6027,10 +6017,10 @@
               "items": [
                 "upgrade_proc_silence",
                 "upgrade_ricochet",
-                "upgrade_surging_power",
                 "upgrade_ethereal_bullets",
-                "upgrade_tech_overflow",
-                "upgrade_capacitor"
+                "upgrade_surging_power",
+                "upgrade_capacitor",
+                "upgrade_unstoppable"
               ],
               "timing": "30 min +"
             }
@@ -6119,12 +6109,13 @@
           "upgrade_lifestrike_gauntlets",
           "upgrade_acolytes_glove",
           "upgrade_extra_charge",
-          "upgrade_spirit_snatch",
           "upgrade_magic_shock",
+          "upgrade_spirit_snatch",
           "upgrade_tech_range",
           "upgrade_cooldown_reduction",
           "upgrade_rapid_recharge",
-          "upgrade_transcendent_cooldown"
+          "upgrade_transcendent_cooldown",
+          "upgrade_crushing_fists"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
       },
@@ -6150,8 +6141,8 @@
                 "upgrade_magic_burst",
                 "upgrade_high_velocity_mag",
                 "upgrade_lifestrike_gauntlets",
-                "upgrade_magic_reach",
                 "upgrade_acolytes_glove",
+                "upgrade_magic_reach",
                 "upgrade_extra_charge"
               ],
               "timing": "0–9 min"
@@ -6160,11 +6151,11 @@
               "name": "Mid Game",
               "items": [
                 "upgrade_magic_reach",
-                "upgrade_spirit_snatch",
-                "upgrade_acolytes_glove",
                 "upgrade_magic_shock",
+                "upgrade_spirit_snatch",
                 "upgrade_magic_tempo",
-                "upgrade_express_shot"
+                "upgrade_acolytes_glove",
+                "upgrade_soaring_spirit"
               ],
               "timing": "9–20 min"
             },
@@ -6185,10 +6176,10 @@
               "items": [
                 "upgrade_transcendent_cooldown",
                 "upgrade_boundless_spirit",
-                "upgrade_cooldown_reduction",
                 "upgrade_tech_range",
+                "upgrade_cooldown_reduction",
                 "upgrade_spirit_burn",
-                "upgrade_mystic_reverb"
+                "upgrade_crushing_fists"
               ],
               "timing": "30 min +"
             }
@@ -6275,9 +6266,8 @@
           "upgrade_titan_round",
           "upgrade_non_player_bonus",
           "upgrade_quick_silver",
-          "upgrade_fleetfoot_boots",
           "upgrade_cardio_calibrator",
-          "upgrade_chonky",
+          "upgrade_fleetfoot_boots",
           "upgrade_ethereal_bullets",
           "upgrade_tech_purge",
           "upgrade_juggernaut"
@@ -6306,9 +6296,9 @@
                 "upgrade_high_velocity_mag",
                 "upgrade_pristine_emblem",
                 "upgrade_clip_size",
-                "upgrade_rapid_rounds",
                 "upgrade_titan_round",
-                "upgrade_non_player_bonus"
+                "upgrade_non_player_bonus",
+                "upgrade_rapid_rounds"
               ],
               "timing": "0–9 min"
             },
@@ -6316,11 +6306,11 @@
               "name": "Mid Game",
               "items": [
                 "upgrade_quick_silver",
-                "upgrade_fleetfoot_boots",
                 "upgrade_cardio_calibrator",
+                "upgrade_fleetfoot_boots",
                 "upgrade_titan_round",
-                "upgrade_blitz_bullets",
-                "upgrade_chonky"
+                "upgrade_sprint_booster",
+                "upgrade_blitz_bullets"
               ],
               "timing": "9–20 min"
             },
@@ -6331,20 +6321,20 @@
                 "upgrade_tech_overflow",
                 "upgrade_health_stealing_magic",
                 "upgrade_tech_purge",
-                "upgrade_weighted_shots",
-                "upgrade_fleetfoot_boots"
+                "upgrade_toxic_bullets",
+                "upgrade_boundless_spirit"
               ],
               "timing": "20–30 min"
             },
             {
               "name": "Luxury",
               "items": [
+                "upgrade_juggernaut",
                 "upgrade_tech_overflow",
                 "upgrade_boundless_spirit",
-                "upgrade_juggernaut",
                 "upgrade_siphon_bullets",
-                "upgrade_tech_purge",
-                "upgrade_absorbing_armor"
+                "upgrade_proc_silence",
+                "upgrade_tech_purge"
               ],
               "timing": "30 min +"
             }
@@ -6430,8 +6420,9 @@
         "common": [
           "upgrade_lifestrike_gauntlets",
           "upgrade_close_range",
-          "upgrade_boxing_glove",
+          "upgrade_improved_stamina",
           "upgrade_close_quarter_combat",
+          "upgrade_boxing_glove",
           "upgrade_berserker",
           "upgrade_fervor"
         ],
@@ -6460,7 +6451,7 @@
                 "upgrade_medic_bullets",
                 "upgrade_close_range",
                 "upgrade_weapon_backstabber",
-                "upgrade_endurance",
+                "upgrade_improved_stamina",
                 "upgrade_grit"
               ],
               "timing": "0–9 min"
@@ -6468,12 +6459,12 @@
             {
               "name": "Mid Game",
               "items": [
-                "upgrade_boxing_glove",
+                "upgrade_close_quarter_combat",
                 "upgrade_bullet_armor_reduction_aura",
+                "upgrade_boxing_glove",
                 "upgrade_slowing_bullets",
                 "upgrade_weighted_shots",
-                "upgrade_close_quarter_combat",
-                "upgrade_containment"
+                "upgrade_healbane"
               ],
               "timing": "9–20 min"
             },
@@ -6481,8 +6472,8 @@
               "name": "Late Game",
               "items": [
                 "upgrade_berserker",
-                "upgrade_close_quarter_combat",
                 "upgrade_tech_purge",
+                "upgrade_close_quarter_combat",
                 "upgrade_bullet_armor_reduction_aura",
                 "upgrade_weighted_shots",
                 "upgrade_imbued_duration_extender"
@@ -6494,10 +6485,10 @@
               "items": [
                 "upgrade_fervor",
                 "upgrade_unstoppable",
-                "upgrade_berserker",
                 "upgrade_proc_silence",
-                "upgrade_tech_purge",
-                "upgrade_spellbreaker"
+                "upgrade_spellbreaker",
+                "upgrade_berserker",
+                "upgrade_tech_purge"
               ],
               "timing": "30 min +"
             }
@@ -6582,14 +6573,13 @@
           "upgrade_rapid_rounds",
           "upgrade_improved_spirit",
           "upgrade_endurance",
-          "upgrade_blitz_bullets",
           "upgrade_chain_lightning",
           "upgrade_magic_storm",
-          "upgrade_ricochet",
+          "upgrade_blitz_bullets",
           "upgrade_ethereal_bullets",
           "upgrade_health_stealing_magic",
+          "upgrade_ricochet",
           "upgrade_capacitor",
-          "upgrade_soaring_spirit",
           "upgrade_toxic_bullets",
           "upgrade_boundless_spirit",
           "upgrade_damage_recycler"
@@ -6620,7 +6610,7 @@
                 "upgrade_rapid_rounds",
                 "upgrade_improved_spirit",
                 "upgrade_endurance",
-                "upgrade_blitz_bullets"
+                "upgrade_health"
               ],
               "timing": "0–9 min"
             },
@@ -6631,7 +6621,7 @@
                 "upgrade_magic_storm",
                 "upgrade_blitz_bullets",
                 "upgrade_improved_spirit",
-                "upgrade_rechargingbullets",
+                "upgrade_rapid_rounds",
                 "upgrade_reduce_debuff_duration"
               ],
               "timing": "9–20 min"
@@ -6639,12 +6629,12 @@
             {
               "name": "Late Game",
               "items": [
-                "upgrade_ricochet",
                 "upgrade_ethereal_bullets",
                 "upgrade_health_stealing_magic",
+                "upgrade_ricochet",
                 "upgrade_capacitor",
-                "upgrade_soaring_spirit",
-                "upgrade_toxic_bullets"
+                "upgrade_toxic_bullets",
+                "upgrade_boundless_spirit"
               ],
               "timing": "20–30 min"
             },
@@ -6652,11 +6642,11 @@
               "name": "Luxury",
               "items": [
                 "upgrade_tech_overflow",
-                "upgrade_boundless_spirit",
                 "upgrade_ethereal_bullets",
+                "upgrade_boundless_spirit",
+                "upgrade_ricochet",
                 "upgrade_damage_recycler",
-                "upgrade_capacitor",
-                "upgrade_ricochet"
+                "upgrade_cheat_death"
               ],
               "timing": "30 min +"
             }
@@ -6745,17 +6735,19 @@
         "common": [
           "upgrade_medic_bullets",
           "upgrade_improved_spirit",
-          "upgrade_healing_booster",
-          "upgrade_soaring_spirit",
+          "upgrade_magic_burst",
           "upgrade_healbane",
-          "upgrade_magic_shock",
-          "upgrade_cooldown_reduction",
+          "upgrade_soaring_spirit",
+          "upgrade_health_stealing_magic",
+          "upgrade_healing_booster",
+          "upgrade_crackshot",
           "upgrade_boundless_spirit",
+          "upgrade_magic_shock",
           "upgrade_tech_damage_pulse",
-          "upgrade_transcendent_cooldown",
+          "upgrade_cooldown_reduction",
           "upgrade_mystic_reverb",
           "upgrade_spirit_burn",
-          "upgrade_ability_refresher"
+          "upgrade_transcendent_cooldown"
         ],
         "note": "Shared items appear in both the game default and observed purchase phases. Differences can reflect playstyle, matchups or changes since the default was authored. Popular purchases are not causal evidence of strength."
       },
@@ -6778,12 +6770,12 @@
             {
               "name": "Early Game",
               "items": [
+                "upgrade_acolytes_glove",
                 "upgrade_lifestrike_gauntlets",
                 "upgrade_medic_bullets",
-                "upgrade_acolytes_glove",
                 "upgrade_weapon_backstabber",
                 "upgrade_improved_spirit",
-                "upgrade_mystic_regeneration"
+                "upgrade_magic_burst"
               ],
               "timing": "0–9 min"
             },
@@ -6791,22 +6783,22 @@
               "name": "Mid Game",
               "items": [
                 "upgrade_spirit_snatch",
-                "upgrade_resonant_healing",
-                "upgrade_boxing_glove",
-                "upgrade_healing_booster",
+                "upgrade_healbane",
                 "upgrade_soaring_spirit",
-                "upgrade_healbane"
+                "upgrade_health_stealing_magic",
+                "upgrade_healing_booster",
+                "upgrade_crackshot"
               ],
               "timing": "9–20 min"
             },
             {
               "name": "Late Game",
               "items": [
-                "upgrade_magic_shock",
-                "upgrade_cooldown_reduction",
                 "upgrade_boundless_spirit",
+                "upgrade_magic_shock",
                 "upgrade_tech_damage_pulse",
-                "upgrade_bullet_armor_reduction_aura",
+                "upgrade_cooldown_reduction",
+                "upgrade_mystic_reverb",
                 "upgrade_spirit_snatch"
               ],
               "timing": "20–30 min"
@@ -6814,12 +6806,12 @@
             {
               "name": "Luxury",
               "items": [
-                "upgrade_transcendent_cooldown",
-                "upgrade_boundless_spirit",
                 "upgrade_mystic_reverb",
                 "upgrade_spirit_burn",
-                "upgrade_cooldown_reduction",
-                "upgrade_ability_refresher"
+                "upgrade_transcendent_cooldown",
+                "upgrade_boundless_spirit",
+                "upgrade_magic_shock",
+                "upgrade_damage_recycler"
               ],
               "timing": "30 min +"
             }

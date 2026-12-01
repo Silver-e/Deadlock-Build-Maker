@@ -110,7 +110,7 @@ test("hero health, boon spirit, investments and flat spirit share the correct ba
   near(characterStats(d).spirit, 10 * 1.1 + 10 + 7);
   near(
     characterStats(d).stats.find((s) => s.label === "Max Health").total,
-    830 + 39 * 10,
+    785 + 41 * 10,
   );
   near(prop(d, "1", "Damage"), 40 + 0.6 * 28);
   const boundless = draft({
@@ -222,8 +222,8 @@ test("imbue restrictions and persisted targets match passive and ultimate rules"
 
 test("Paradox uses full-burst weapon scaling; melee conversions replace the old scaling", () => {
   const p = draft({ heroId: "hero_chrono" });
-  near(prop(p, "3", "MaxBonusBulletDamage"), 6.8 * 5 * 2.25);
-  near(prop(p, "3", "MinBonusBulletDamage"), 6.8 * 5 * 1.1);
+  near(prop(p, "3", "MaxBonusBulletDamage"), 7.07 * 5 * 2.1);
+  near(prop(p, "3", "MinBonusBulletDamage"), 7.07 * 5 * 1.1);
   const v = draft({ heroId: "hero_viscous", abilityRanks: { 3: 3 } });
   near(prop(v, "3", "DamageHeavyMelee"), 40 + 0.6 * 116);
   near(prop(v, "3", "Damage"), 0);

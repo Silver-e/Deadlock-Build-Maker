@@ -1,5 +1,5 @@
 // Source: https://raw.githubusercontent.com/SteamDatabase/Protobufs/master/deadlock/citadel_gcmessages_common.proto
-// Snapshot: 2026-11-05T07:03:33.466Z
+// Snapshot: 2026-12-01T09:18:16.207Z
 syntax = "proto2";
 message CMsgHeroBuild {
 
