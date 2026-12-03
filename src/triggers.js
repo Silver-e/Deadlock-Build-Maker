@@ -25,7 +25,7 @@ const rules = [
   ],
   ["Headshots", /headshot/i],
   [
-    "Bullets",
+    "Weapon damage",
     /your bullets|bullets hit|bullet will|next bullet|dealing (significant )?weapon damage|shooting heroes|continuously fire|while shooting|next attack/i,
   ],
   ["Melee", /melee attack|melee damage|melee hit|heavy melee attack/i],

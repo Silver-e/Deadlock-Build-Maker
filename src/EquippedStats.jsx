@@ -18,6 +18,14 @@ export default function EquippedStats({
 }) {
   const { rows, effects, equipped } = equippedStats(ids);
   const debuffs = enemyDebuffs(ids);
+  // Debuffs applied by exactly the same item effects share one entry.
+  const debuffGroups = [];
+  for (const d of debuffs) {
+    const key = d.sources.map((s) => s.id + "|" + s.condition).join(";");
+    const group = debuffGroups.find((g) => g.key === key);
+    if (group) group.rows.push(d);
+    else debuffGroups.push({ key, rows: [d], sources: d.sources });
+  }
   const hero = heroById[draft?.heroId];
   const triggerOf = (item, description) => {
     const effect = item.effectGroups?.find(
@@ -130,26 +138,32 @@ export default function EquippedStats({
             strongest source.
           </p>
           <div className="debuff-list">
-            {debuffs.map((d) => (
-              <div className="debuff-row" key={d.label} data-debuff={d.label}>
-                <div className="debuff-head">
-                  <span className="stat-label">
-                    <StatIcon stat={d.label} />
-                    {d.label}
-                  </span>
-                  <strong>
-                    {d.status ? "Status" : statNumber(d.total, d.unit)}
-                    {d.stacks && <small> combined</small>}
-                  </strong>
-                </div>
+            {debuffGroups.map((g) => (
+              <div
+                className="debuff-row"
+                key={g.key}
+                data-debuff={g.rows.map((d) => d.label).join(", ")}
+              >
+                {g.rows.map((d) => (
+                  <div className="debuff-head" key={d.label}>
+                    <span className="stat-label">
+                      <StatIcon stat={d.label} />
+                      {d.label}
+                    </span>
+                    <strong>
+                      {d.status ? "Status" : statNumber(d.total, d.unit)}
+                      {d.stacks && <small> combined</small>}
+                    </strong>
+                  </div>
+                ))}
                 <div className="debuff-sources">
-                  {d.sources.map((s, i) => (
+                  {g.sources.map((s, i) => (
                     <div className="debuff-source" key={i}>
                       <button
                         className="stat-source"
                         onClick={(e) => onInspect(s.id, e)}
-                        aria-label={`Inspect ${s.name}: ${s.raw}. ${s.condition}`}
-                        title={`${s.name}: ${s.raw}${s.duration ? ` for ${s.duration}` : ""} — ${s.condition}`}
+                        aria-label={`Inspect ${s.name}: ${g.rows.map((d) => d.sources[i].raw).join(", ")}. ${s.condition}`}
+                        title={`${s.name}: ${g.rows.map((d) => d.sources[i].raw).join(", ")}${s.duration ? ` for ${s.duration}` : ""} — ${s.condition}`}
                       >
                         <img
                           src={assetUrl(
@@ -157,7 +171,9 @@ export default function EquippedStats({
                           )}
                           alt=""
                         />
-                        <span>{s.raw}</span>
+                        <span>
+                          {g.rows.map((d) => d.sources[i].raw).join(" · ")}
+                        </span>
                         <small>
                           {s.classification}
                           {s.duration ? ` · ${s.duration}` : ""}

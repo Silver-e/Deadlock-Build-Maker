@@ -2947,6 +2947,9 @@ footer {
   padding-bottom: 12px;
   border-bottom: 1px solid #4c5640;
 }
+.debuff-head + .debuff-head {
+  margin-top: -4px;
+}
 .debuff-head {
   display: flex;
   justify-content: space-between;
