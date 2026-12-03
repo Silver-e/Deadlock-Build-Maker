@@ -1,7 +1,7 @@
 import { assetUrl } from "./assets.js";
 import React from "react";
 import { types } from "./model";
-import { equippedStats, statNumber } from "./stats";
+import { enemyDebuffs, equippedStats, statNumber } from "./stats";
 import StatIcon from "./StatIcon";
 
 export default function EquippedStats({
@@ -10,6 +10,7 @@ export default function EquippedStats({
   hasCharacter = false,
 }) {
   const { rows, effects, equipped } = equippedStats(ids);
+  const debuffs = enemyDebuffs(ids);
   const sourceButton = (s, key) => (
     <button
       key={key}
@@ -106,6 +107,55 @@ export default function EquippedStats({
         Conditional chips show the item’s listed amount; per-stack and
         spirit-scaled effects retain their qualifiers.
       </div>
+      {debuffs.length > 0 && (
+        <section className="enemy-debuffs" aria-label="Enemy debuffs">
+          <h2>Enemy debuffs</h2>
+          <p>
+            Effects your loadout can apply to enemies. Resist shred from
+            different items stacks multiplicatively; other debuffs show the
+            strongest source.
+          </p>
+          <div className="debuff-list">
+            {debuffs.map((d) => (
+              <div className="debuff-row" key={d.label} data-debuff={d.label}>
+                <div className="debuff-head">
+                  <span className="stat-label">
+                    <StatIcon stat={d.label} />
+                    {d.label}
+                  </span>
+                  <strong>
+                    {d.status ? "Status" : statNumber(d.total, d.unit)}
+                    {d.stacks && <small> combined</small>}
+                  </strong>
+                </div>
+                <div className="conditional-chips">
+                  {d.sources.map((s, i) => (
+                    <button
+                      key={i}
+                      className="stat-source"
+                      onClick={(e) => onInspect(s.id, e)}
+                      aria-label={`Inspect ${s.name}: ${s.raw}. ${s.condition}`}
+                      title={`${s.name}: ${s.raw}${s.duration ? ` for ${s.duration}` : ""} — ${s.condition}`}
+                    >
+                      <img
+                        src={assetUrl(
+                          equipped.find((i) => i.id === s.id)?.icon,
+                        )}
+                        alt=""
+                      />
+                      <span>{s.raw}</span>
+                      <small>
+                        {s.classification}
+                        {s.duration ? ` · ${s.duration}` : ""}
+                      </small>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
       {effects.length > 0 && (
         <section
           className="equipped-effects"

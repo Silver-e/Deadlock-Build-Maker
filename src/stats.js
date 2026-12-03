@@ -241,3 +241,67 @@ export function statNumber(value, unit = "", signed = true) {
   const rounded = Math.round((value + Number.EPSILON) * 100) / 100;
   return `${signed && rounded > 0 ? "+" : ""}${Object.is(rounded, -0) ? 0 : rounded.toLocaleString("en-US", { maximumFractionDigits: 2 })}${unit}`;
 }
+
+// Effects that land on enemies: negative stat lines and hard status effects.
+const statusPattern =
+  /\b(Stun|Silenced?|Disarm|Freeze|Immobilize|Bleed|Max HP Steal)\b/i;
+const enemyEffectPattern = /enem|target|victim|their|appl(y|ies)|slow/i;
+const selfPenalty = new Set(["Reload Time", "Active Movespeed Penalty"]);
+const durationPattern = /^(\d+(?:\.\d+)?)s .*(Duration|Debuff)/i;
+export function enemyDebuffs(ids) {
+  const equipped = [...new Set(ids)].map((id) => byId[id]).filter(Boolean);
+  const rows = new Map();
+  for (const item of equipped)
+    for (const effect of item.effectGroups || []) {
+      if (!enemyEffectPattern.test(effect.description)) continue;
+      const duration = effect.stats
+        .find((s) => durationPattern.test(s))
+        ?.match(/^[\d.]+s/)[0];
+      const classification = classifyEffect(item, effect);
+      for (const raw of effect.stats) {
+        const s = parseStat(raw);
+        let label,
+          value,
+          unit,
+          status = false;
+        if (s && s.value < 0 && !selfPenalty.has(s.label)) {
+          label = s.label.replace(/ on Headshot$/, "");
+          value = s.value;
+          unit = /%/.test(raw) ? "%" : s.unit;
+        } else if (statusPattern.test(raw) && !/Immunity|Delay/i.test(raw)) {
+          const name = raw.match(statusPattern)[1];
+          label = /^silence/i.test(name)
+            ? "Silence"
+            : name[0].toUpperCase() + name.slice(1);
+          status = true;
+        } else continue;
+        if (!rows.has(label))
+          rows.set(label, { label, unit, status, sources: [] });
+        rows.get(label).sources.push({
+          id: item.id,
+          name: item.name,
+          raw,
+          value,
+          duration,
+          classification,
+          condition: effect.description,
+        });
+      }
+    }
+  for (const row of rows.values()) {
+    const values = row.sources.map((s) => s.value).filter(Number.isFinite);
+    // Resist shred stacks diminishingly; other debuffs show the strongest source.
+    row.total = !values.length
+      ? null
+      : /Resist$/.test(row.label) && row.unit === "%"
+        ? -combine(
+            values.map((v) => -v),
+            "diminish",
+          )
+        : Math.min(...values);
+    row.stacks = /Resist$/.test(row.label) && values.length > 1;
+  }
+  return [...rows.values()].sort(
+    (a, b) => a.status - b.status || a.label.localeCompare(b.label),
+  );
+}

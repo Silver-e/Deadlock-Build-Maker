@@ -149,3 +149,25 @@ test("stat search includes permanent, conditional, active and prose bonuses", ()
   assert.ok(itemMatchesStat({}, "  "));
   assert.ok(itemStatLabels(items).includes("Weapon Damage"));
 });
+test("enemy debuffs collect shred, slows and status effects but not self penalties", async () => {
+  const { enemyDebuffs } = await import("../src/stats.js");
+  const debuffs = enemyDebuffs(
+    ids(
+      "Mystic Vulnerability",
+      "Spirit Sap",
+      "Slowing Bullets",
+      "Silence Wave",
+      "Metal Skin",
+      "Spellslinger",
+      "Cheat Death",
+    ),
+  );
+  const get = (l) => debuffs.find((d) => d.label === l);
+  near(get("Spirit Resist").total, -(100 * (1 - 0.92 * 0.91)));
+  assert.equal(get("Move Speed").total, -24);
+  assert.ok(get("Silence").status);
+  assert.equal(get("Spirit Power").sources[0].duration, "12s");
+  assert.ok(!get("Reload Time"));
+  assert.ok(!get("Incoming Healing"));
+  assert.ok(!get("Dash Distance").sources.some((s) => s.name === "Metal Skin"));
+});

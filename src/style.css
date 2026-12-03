@@ -2084,14 +2084,16 @@ footer {
   margin-bottom: 24px;
 }
 .stats-title h2,
-.equipped-effects h2 {
+.equipped-effects h2,
+.enemy-debuffs h2 {
   font-family: Occult, serif;
   font-size: 24px;
   font-weight: 600;
   margin-bottom: 8px;
 }
 .stats-title p,
-.equipped-effects > p {
+.equipped-effects > p,
+.enemy-debuffs > p {
   font-size: 14px;
   line-height: 1.6;
   color: #c2cbb5;
@@ -2930,4 +2932,32 @@ footer {
 .item-sheet-footer .detail-actions {
   grid-template-columns: 1fr 1fr;
   background: none;
+}
+.enemy-debuffs {
+  margin-top: 40px;
+}
+.debuff-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px 40px;
+  margin-top: 20px;
+}
+.debuff-row {
+  min-width: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #4c5640;
+}
+.debuff-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.debuff-head strong {
+  color: #e86a5a;
+}
+.debuff-head small {
+  color: #a5ad97;
+  font-weight: normal;
 }
