@@ -44,7 +44,7 @@ const takenLabels = /taken|on you/;
 export function effectTrigger(item, effect) {
   const text = effect.description;
   if (effect.kind === "Active")
-    return { triggers: ["Cast"], taken: false, threshold: null };
+    return { triggers: ["Casting the active"], taken: false, threshold: null };
   let triggers = rules.filter(([, re]) => re.test(text)).map(([l]) => l);
   if (triggers.includes("Spirit damage taken"))
     triggers = triggers.filter((t) => t !== "Spirit damage");

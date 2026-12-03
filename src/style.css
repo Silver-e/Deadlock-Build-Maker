@@ -2996,3 +2996,11 @@ footer {
 .threshold-abilities small {
   color: #a5ad97;
 }
+.debuff-sources {
+  display: grid;
+  gap: 10px;
+}
+.debuff-source .effect-trigger {
+  margin-top: 4px;
+  padding-left: 4px;
+}

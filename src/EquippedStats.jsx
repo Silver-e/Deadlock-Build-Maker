@@ -142,29 +142,33 @@ export default function EquippedStats({
                     {d.stacks && <small> combined</small>}
                   </strong>
                 </div>
-                <div className="conditional-chips">
+                <div className="debuff-sources">
                   {d.sources.map((s, i) => (
-                    <button
-                      key={i}
-                      className="stat-source"
-                      onClick={(e) => onInspect(s.id, e)}
-                      aria-label={`Inspect ${s.name}: ${s.raw}. ${s.condition}`}
-                      title={`${s.name}: ${s.raw}${s.duration ? ` for ${s.duration}` : ""} — ${s.condition}`}
-                    >
-                      <img
-                        src={assetUrl(
-                          equipped.find((i) => i.id === s.id)?.icon,
-                        )}
-                        alt=""
+                    <div className="debuff-source" key={i}>
+                      <button
+                        className="stat-source"
+                        onClick={(e) => onInspect(s.id, e)}
+                        aria-label={`Inspect ${s.name}: ${s.raw}. ${s.condition}`}
+                        title={`${s.name}: ${s.raw}${s.duration ? ` for ${s.duration}` : ""} — ${s.condition}`}
+                      >
+                        <img
+                          src={assetUrl(
+                            equipped.find((i) => i.id === s.id)?.icon,
+                          )}
+                          alt=""
+                        />
+                        <span>{s.raw}</span>
+                        <small>
+                          {s.classification}
+                          {s.duration ? ` · ${s.duration}` : ""}
+                        </small>
+                      </button>
+                      <EffectTrigger
+                        trigger={triggerOf(byId[s.id], s.condition)}
+                        draft={draft}
+                        hero={hero}
                       />
-                      <span>{s.raw}</span>
-                      <small>
-                        {triggerOf(byId[s.id], s.condition)?.triggers.join(
-                          " / ",
-                        ) || s.classification}
-                        {s.duration ? ` · ${s.duration}` : ""}
-                      </small>
-                    </button>
+                    </div>
                   ))}
                 </div>
               </div>

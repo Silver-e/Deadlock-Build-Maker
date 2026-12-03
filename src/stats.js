@@ -254,9 +254,13 @@ export function enemyDebuffs(ids) {
   for (const item of equipped)
     for (const effect of item.effectGroups || []) {
       if (!enemyEffectPattern.test(effect.description)) continue;
-      const duration = effect.stats
-        .find((s) => durationPattern.test(s))
-        ?.match(/^[\d.]+s/)[0];
+      const durations = effect.stats.filter(
+        (s) =>
+          durationPattern.test(s) && !/Immunity|\bBuff|Barrier|Regen/i.test(s),
+      );
+      const duration = (
+        durations.find((s) => /Debuff|Slow/i.test(s)) || durations[0]
+      )?.match(/^[\d.]+s/)[0];
       const classification = classifyEffect(item, effect);
       for (const raw of effect.stats) {
         const s = parseStat(raw);
