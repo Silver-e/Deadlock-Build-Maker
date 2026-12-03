@@ -171,3 +171,34 @@ test("enemy debuffs collect shred, slows and status effects but not self penalti
   assert.ok(!get("Incoming Healing"));
   assert.ok(!get("Dash Distance").sources.some((s) => s.name === "Metal Skin"));
 });
+test("item triggers and damage thresholds are read from effect wording", async () => {
+  const { effectTrigger, thresholdAbilities } =
+    await import("../src/triggers.js");
+  const { heroes } = await import("../src/heroes.js");
+  const trig = (name, n = 0) => {
+    const item = items.find((i) => i.name === name);
+    return effectTrigger(item, item.effectGroups[n]);
+  };
+  assert.deepEqual(trig("Mystic Vulnerability").triggers, ["Spirit damage"]);
+  assert.deepEqual(trig("Weakening Headshot").triggers, ["Headshots"]);
+  assert.ok(!trig("Stalker").taken);
+  const shield = trig("Spirit Shielding");
+  assert.ok(shield.taken);
+  assert.deepEqual(shield.threshold.amount, 225);
+  const tank = items.find((i) => i.name === "Tankbuster");
+  const t = effectTrigger(tank, tank.effectGroups.at(-1)).threshold;
+  assert.equal(t.amount, 165);
+  assert.ok(t.fromAbilities);
+  const abrams = heroes.find((h) => h.name === "Abrams");
+  const draft = {
+    heroId: abrams.id,
+    abilityRanks: {},
+    boons: 0,
+    equipped: [tank.id, items.find((i) => i.name === "Spirit Burn").id],
+    imbues: {},
+  };
+  const names = thresholdAbilities(draft, t).map((a) => a.name);
+  assert.ok(names.includes("Seismic Impact"));
+  assert.ok(!names.includes("Siphon Life"));
+  assert.deepEqual(thresholdAbilities(draft, shield.threshold), []);
+});

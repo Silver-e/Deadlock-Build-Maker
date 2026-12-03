@@ -1138,6 +1138,7 @@ function App() {
         {view === "loadout" && (
           <EquippedStats
             ids={draft.equipped}
+            draft={draft}
             hasCharacter={!!heroById[draft.heroId]}
             onInspect={(id, e) => inspect(byId[id], e)}
           />

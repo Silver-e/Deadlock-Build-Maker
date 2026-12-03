@@ -2961,3 +2961,38 @@ footer {
   color: #a5ad97;
   font-weight: normal;
 }
+.effect-trigger {
+  margin-top: 8px;
+}
+.effect-trigger p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #c8d0bd;
+}
+.effect-trigger b {
+  color: #e0d7be;
+  font-weight: 600;
+  margin-right: 4px;
+}
+.threshold-abilities {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.threshold-abilities span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #30392a;
+  border-radius: 3px;
+  padding: 2px 8px 2px 2px;
+}
+.threshold-abilities img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+.threshold-abilities small {
+  color: #a5ad97;
+}

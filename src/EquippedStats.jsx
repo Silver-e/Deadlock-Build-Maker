@@ -1,16 +1,30 @@
 import { assetUrl } from "./assets.js";
 import React from "react";
-import { types } from "./model";
+import { byId, types } from "./model";
 import { enemyDebuffs, equippedStats, statNumber } from "./stats";
 import StatIcon from "./StatIcon";
+import { heroById } from "./heroes";
+import {
+  describeThreshold,
+  effectTrigger,
+  thresholdAbilities,
+} from "./triggers";
 
 export default function EquippedStats({
   ids,
+  draft,
   onInspect,
   hasCharacter = false,
 }) {
   const { rows, effects, equipped } = equippedStats(ids);
   const debuffs = enemyDebuffs(ids);
+  const hero = heroById[draft?.heroId];
+  const triggerOf = (item, description) => {
+    const effect = item.effectGroups?.find(
+      (e) => e.description === description,
+    );
+    return effect ? effectTrigger(item, effect) : null;
+  };
   const sourceButton = (s, key) => (
     <button
       key={key}
@@ -145,7 +159,9 @@ export default function EquippedStats({
                       />
                       <span>{s.raw}</span>
                       <small>
-                        {s.classification}
+                        {triggerOf(byId[s.id], s.condition)?.triggers.join(
+                          " / ",
+                        ) || s.classification}
                         {s.duration ? ` · ${s.duration}` : ""}
                       </small>
                     </button>
@@ -188,6 +204,15 @@ export default function EquippedStats({
                           {effect.classification}
                         </span>
                         <p>{effect.description}</p>
+                        <EffectTrigger
+                          trigger={
+                            effect.kind === "Scoped"
+                              ? null
+                              : effectTrigger(item, effect)
+                          }
+                          draft={draft}
+                          hero={hero}
+                        />
                         {effect.stats.length > 0 && (
                           <ul>
                             {effect.stats.map((s, j) => (
@@ -206,5 +231,41 @@ export default function EquippedStats({
         </section>
       )}
     </section>
+  );
+}
+
+function EffectTrigger({ trigger, draft, hero }) {
+  if (!trigger || (!trigger.triggers.length && !trigger.threshold)) return null;
+  const t = trigger.threshold;
+  const procs = t && hero ? thresholdAbilities(draft, t) : [];
+  return (
+    <div className="effect-trigger">
+      {trigger.triggers.length > 0 && (
+        <p>
+          <b>{trigger.taken ? "Triggered when" : "Triggered by"}</b>{" "}
+          {trigger.triggers.join(" · ")}
+        </p>
+      )}
+      {t && (
+        <p>
+          <b>Threshold</b> {describeThreshold(t)}
+        </p>
+      )}
+      {t && !t.taken && t.kind !== "weapon" && (
+        <p className="threshold-abilities">
+          <b>{hero ? `${hero.name}’s abilities that proc it` : "Abilities"}</b>{" "}
+          {!hero
+            ? "Choose a character to see which abilities reach it."
+            : procs.length
+              ? procs.map((a) => (
+                  <span key={a.slot}>
+                    <img src={assetUrl(a.icon)} alt="" />
+                    {a.name} <small>{Math.round(a.damage)}</small>
+                  </span>
+                ))
+              : "None at current ranks and spirit power."}
+        </p>
+      )}
+    </div>
   );
 }
