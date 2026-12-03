@@ -71,13 +71,11 @@ await page.locator(".page-tabs .loadout-tab").click();
 await page
   .getByRole("region", { name: "Character stats", exact: true })
   .waitFor();
-await page
-  .locator(".character-ability")
-  .filter({ hasText: "Afterburn" })
-  .locator("summary")
-  .click();
 assert.match(
-  await page.locator(".character-ability[open]").innerText(),
+  await page
+    .getByRole("region", { name: "Character stats", exact: true })
+    .getByRole("article", { name: "Afterburn", exact: true })
+    .innerText(),
   /7.32s/,
 );
 assert.match(

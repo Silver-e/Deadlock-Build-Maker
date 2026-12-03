@@ -129,6 +129,19 @@
   font-size: 12px;
   color: var(--ability-dim);
 }
+.ability-rank-badge {
+  margin-left: auto;
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: var(--ability-chip);
+  color: var(--ability-soft);
+  font-size: 12px;
+  font-weight: 700;
+}
+.loadout-ability-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  gap: 16px;
+}
 .ability-tooltip-toolbar select {
   font-size: 13px;
   min-height: 32px;

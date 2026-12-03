@@ -5,6 +5,7 @@ import { types } from "./model";
 import { statNumber } from "./stats";
 import StatIcon from "./StatIcon";
 import CombatControls from "./CombatControls";
+import { AbilityCard } from "./AbilityDetails";
 import { combatStats } from "./combat";
 
 const sourceLabels = (label) =>
@@ -171,52 +172,11 @@ export default function CharacterStats({
             ? "Includes the selected combat effects and assigned imbues."
             : "Conditional buffs, stacks, targets and temporary item effects are not assumed active."}
         </p>
-        {abilities.map((a) => (
-          <details className="character-ability" key={a.id}>
-            <summary>
-              <img src={assetUrl(a.icon)} alt="" />
-              <span>
-                {a.name}
-                <small>
-                  {a.passive
-                    ? "Passive"
-                    : a.slot === "4"
-                      ? "Ultimate"
-                      : `Ability ${a.slot}`}
-                </small>
-              </span>
-              <strong>{a.rank ? `Tier ${a.rank}` : "Base"}</strong>
-            </summary>
-            <div className="character-ability-body">
-              {a.descriptions.map((s, i) => (
-                <p key={i}>{s}</p>
-              ))}
-              <dl>
-                {a.properties.map((p) => (
-                  <div key={p.Key}>
-                    <dt>
-                      <StatIcon stat={p.Name} property={p} />
-                      {p.label}
-                    </dt>
-                    <dd>{statNumber(p.total, p.unit, false)}</dd>
-                  </div>
-                ))}
-              </dl>
-              {a.rank > 0 && (
-                <ul className="ability-upgrade-notes">
-                  {a.upgradeDescriptions.slice(0, a.rank).map(
-                    (desc, i) =>
-                      desc && (
-                        <li key={i}>
-                          Tier {i + 1}: {desc}
-                        </li>
-                      ),
-                  )}
-                </ul>
-              )}
-            </div>
-          </details>
-        ))}
+        <div className="ability-detail-list loadout-ability-list">
+          {abilities.map((a) => (
+            <AbilityCard key={a.id} ability={a} />
+          ))}
+        </div>
       </div>
       <p className="stat-note">
         {scenario ? (

@@ -160,7 +160,7 @@ function CastChip({ prop }) {
   );
 }
 
-function AbilityCard({ ability, onRank }) {
+export function AbilityCard({ ability, onRank }) {
   const shown = ability.properties.filter(visible);
   const cooldown = shown.filter((p) => p.Key === "AbilityCooldown");
   const cast = shown.filter(
@@ -201,19 +201,25 @@ function AbilityCard({ ability, onRank }) {
             ))}
           </dl>
         )}
-        <label>
-          <span>Preview rank</span>
-          <select
-            aria-label={`${ability.name} upgrade`}
-            value={ability.rank}
-            onChange={(e) => onRank(Number(e.target.value))}
-          >
-            <option value={0}>Base</option>
-            <option value={1}>Tier 1</option>
-            <option value={2}>Tier 2</option>
-            <option value={3}>Tier 3</option>
-          </select>
-        </label>
+        {onRank ? (
+          <label>
+            <span>Preview rank</span>
+            <select
+              aria-label={`${ability.name} upgrade`}
+              value={ability.rank}
+              onChange={(e) => onRank(Number(e.target.value))}
+            >
+              <option value={0}>Base</option>
+              <option value={1}>Tier 1</option>
+              <option value={2}>Tier 2</option>
+              <option value={3}>Tier 3</option>
+            </select>
+          </label>
+        ) : (
+          <span className="ability-rank-badge">
+            {ability.rank ? `Tier ${ability.rank}` : "Base"}
+          </span>
+        )}
       </div>
       <div className="ability-tooltip-description">
         {ability.descriptions.map((text, i) => (
