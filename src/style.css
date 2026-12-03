@@ -3007,3 +3007,21 @@ footer {
   margin-top: 4px;
   padding-left: 4px;
 }
+.debuff-tier {
+  font-style: normal;
+  font-size: 11px;
+  color: #e0b85a;
+  border: 1px solid #6b5a30;
+  border-radius: 2px;
+  padding: 0 4px;
+  margin-left: 6px;
+}
+.debuff-source.locked .stat-source {
+  opacity: 0.55;
+}
+.locked-note {
+  color: #a5ad97;
+}
+.ability-source {
+  cursor: default;
+}

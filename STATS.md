@@ -77,3 +77,5 @@ The structured `effectGroups` in `data/items.json` preserve each tooltip passive
 ## Enemy debuffs
 
 The Loadout & stats page totals debuffs the equipped items can apply to enemies, assuming every source is applied at once. Percentage reductions from different items multiply their remaining percentages: [movement slow](https://deadlock.wiki/Movement_Slow), [fire rate slow](https://deadlock.wiki/Fire_Rate) (capped at −50%), [incoming healing](https://deadlock.wiki/Healing) and [resist reduction](https://deadlock.wiki/Damage_Resistance). The wiki documents no rule for other percentage debuffs such as dash distance; they are assumed to multiply and marked "est.". Flat debuffs such as Spirit Power add.
+
+Debuffs from the selected hero's abilities (slows, fire rate slows, resist and healing reduction, stuns, silences, sleeps and immobilizes) are listed with the items. Values use the selected ability rank; T1–T3 tags show the upgrade that unlocks or changes a value or duration. Debuffs not unlocked at the current rank are listed but not counted in totals.

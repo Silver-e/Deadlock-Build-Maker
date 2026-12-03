@@ -219,3 +219,24 @@ test("percentage enemy debuffs from different items multiply", async () => {
   );
   assert.equal(d.find((r) => r.label === "Fire Rate").total, -50);
 });
+test("ability debuffs report the tier that unlocks or changes them", async () => {
+  const { abilityDebuffs } = await import("../src/abilityDebuffs.js");
+  const { heroes } = await import("../src/heroes.js");
+  const id = heroes.find((h) => h.name === "Abrams").id;
+  const charge = (rank) =>
+    abilityDebuffs({ heroId: id, abilityRanks: { 2: rank } }).filter(
+      (s) => s.name === "Shoulder Charge",
+    );
+  const slow = charge(0).find((s) => s.label === "Move Speed");
+  assert.ok(slow.locked);
+  assert.deepEqual(slow.tiers, ["from T1"]);
+  assert.equal(charge(1).find((s) => s.label === "Move Speed").value, -32);
+  assert.deepEqual(charge(0).find((s) => s.label === "Stun").tiers, [
+    "T2: 1.1s",
+  ]);
+  const { enemyDebuffs } = await import("../src/stats.js");
+  assert.equal(
+    enemyDebuffs([], charge(0)).find((r) => r.label === "Move Speed").total,
+    null,
+  );
+});

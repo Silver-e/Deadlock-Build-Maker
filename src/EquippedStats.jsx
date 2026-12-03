@@ -4,6 +4,7 @@ import { byId, types } from "./model";
 import { enemyDebuffs, equippedStats, statNumber } from "./stats";
 import StatIcon from "./StatIcon";
 import { heroById } from "./heroes";
+import { abilityDebuffs } from "./abilityDebuffs";
 import {
   describeThreshold,
   effectTrigger,
@@ -17,7 +18,7 @@ export default function EquippedStats({
   hasCharacter = false,
 }) {
   const { rows, effects, equipped } = equippedStats(ids);
-  const debuffs = enemyDebuffs(ids);
+  const debuffs = enemyDebuffs(ids, abilityDebuffs(draft));
   // Debuffs applied by exactly the same item effects share one entry.
   const debuffGroups = [];
   for (const d of debuffs) {
@@ -133,10 +134,12 @@ export default function EquippedStats({
         <section className="enemy-debuffs" aria-label="Enemy debuffs">
           <h2>Enemy debuffs</h2>
           <p>
-            Effects your loadout can apply to enemies. Totals assume every
-            source is applied at once. Percentage debuffs from different items
-            multiply (two 24% slows make 42.24%, not 48%); flat ones add. Fire
-            rate slows are capped at −50%.
+            Effects your items and your hero’s abilities can apply to enemies.
+            Ability values use your current ability ranks; T1–T3 tags show what
+            each upgrade unlocks or changes. Totals assume every source is
+            applied at once. Percentage debuffs from different sources multiply
+            (two 24% slows make 42.24%, not 48%); flat ones add. Fire rate slows
+            are capped at −50%.
           </p>
           <div className="debuff-list">
             {debuffGroups.map((g) => (
@@ -152,7 +155,11 @@ export default function EquippedStats({
                       {d.label}
                     </span>
                     <strong>
-                      {d.status ? "Status" : statNumber(d.total, d.unit)}
+                      {d.status
+                        ? "Status"
+                        : d.total == null
+                          ? "Not unlocked"
+                          : statNumber(d.total, d.unit)}
                       {d.stacks && (
                         <small
                           title={
@@ -168,35 +175,88 @@ export default function EquippedStats({
                   </div>
                 ))}
                 <div className="debuff-sources">
-                  {g.sources.map((s, i) => (
-                    <div className="debuff-source" key={i}>
-                      <button
-                        className="stat-source"
-                        onClick={(e) => onInspect(s.id, e)}
-                        aria-label={`Inspect ${s.name}: ${g.rows.map((d) => d.sources[i].raw).join(", ")}. ${s.condition}`}
-                        title={`${s.name}: ${g.rows.map((d) => d.sources[i].raw).join(", ")}${s.duration ? ` for ${s.duration}` : ""} — ${s.condition}`}
-                      >
+                  {g.sources.map((s, i) => {
+                    const parts = g.rows.map((d) => d.sources[i]);
+                    const text = parts.map((p) => p.raw).join(", ");
+                    const content = (
+                      <>
                         <img
                           src={assetUrl(
-                            equipped.find((i) => i.id === s.id)?.icon,
+                            s.ability?.icon ||
+                              equipped.find((i) => i.id === s.id)?.icon,
                           )}
                           alt=""
                         />
                         <span>
-                          {g.rows.map((d) => d.sources[i].raw).join(" · ")}
+                          {parts.map((p, j) => (
+                            <React.Fragment key={j}>
+                              {j > 0 && " · "}
+                              {p.raw}
+                              {p.tiers?.map((t) => (
+                                <em className="debuff-tier" key={t}>
+                                  {t}
+                                </em>
+                              ))}
+                            </React.Fragment>
+                          ))}
                         </span>
                         <small>
                           {s.classification}
                           {s.duration ? ` · ${s.duration}` : ""}
+                          {s.durationTiers?.length
+                            ? ` (${s.durationTiers.join(", ")})`
+                            : ""}
                         </small>
-                      </button>
-                      <EffectTrigger
-                        trigger={triggerOf(byId[s.id], s.condition)}
-                        draft={draft}
-                        hero={hero}
-                      />
-                    </div>
-                  ))}
+                      </>
+                    );
+                    return (
+                      <div
+                        className={`debuff-source${s.locked ? " locked" : ""}`}
+                        key={i}
+                      >
+                        {s.ability ? (
+                          <span
+                            className="stat-source ability-source"
+                            title={`${s.name}: ${text} — ${s.condition}`}
+                          >
+                            {content}
+                          </span>
+                        ) : (
+                          <button
+                            className="stat-source"
+                            onClick={(e) => onInspect(s.id, e)}
+                            aria-label={`Inspect ${s.name}: ${text}. ${s.condition}`}
+                            title={`${s.name}: ${text}${s.duration ? ` for ${s.duration}` : ""} — ${s.condition}`}
+                          >
+                            {content}
+                          </button>
+                        )}
+                        {s.ability ? (
+                          <div className="effect-trigger">
+                            <p>
+                              <b>Triggered by</b>
+                              {s.ability.passive
+                                ? `${s.name} (passive ability)`
+                                : `Casting ${s.name}`}
+                              {s.locked && (
+                                <span className="locked-note">
+                                  {" "}
+                                  · not unlocked at your current ability rank,
+                                  so not counted in the total
+                                </span>
+                              )}
+                            </p>
+                          </div>
+                        ) : (
+                          <EffectTrigger
+                            trigger={triggerOf(byId[s.id], s.condition)}
+                            draft={draft}
+                            hero={hero}
+                          />
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             ))}

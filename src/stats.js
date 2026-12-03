@@ -257,7 +257,7 @@ const debuffStacking = {
   "Bullet Resist": {},
   "Spirit Resist": {},
 };
-export function enemyDebuffs(ids) {
+export function enemyDebuffs(ids, abilitySources = []) {
   const equipped = [...new Set(ids)].map((id) => byId[id]).filter(Boolean);
   const rows = new Map();
   for (const item of equipped)
@@ -301,8 +301,22 @@ export function enemyDebuffs(ids) {
         });
       }
     }
+  for (const source of abilitySources) {
+    if (!rows.has(source.label))
+      rows.set(source.label, {
+        label: source.label,
+        unit: source.unit,
+        status: source.status,
+        sources: [],
+      });
+    rows.get(source.label).sources.push(source);
+  }
   for (const row of rows.values()) {
-    const values = row.sources.map((s) => s.value).filter(Number.isFinite);
+    // Ability debuffs not unlocked at the selected rank stay listed but uncounted.
+    const values = row.sources
+      .filter((s) => !s.locked)
+      .map((s) => s.value)
+      .filter(Number.isFinite);
     const rule = debuffStacking[row.label];
     row.mode = row.unit === "%" ? "diminish" : "sum";
     // Percentage debuffs without a documented rule are assumed to multiply too.
