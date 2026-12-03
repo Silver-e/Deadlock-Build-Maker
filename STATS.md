@@ -73,3 +73,7 @@ Ability tiers apply each earlier tier's deltas and scaling changes. Properties u
 Hover comparisons start from equipped items, never every draft item. A proposed upgrade consumes owned components, so both stat bonuses and investment are recalculated without double counting. An already-equipped item compares removal against the current loadout. Components already covered by an equipped upgrade are identified instead of added. Slot/active-limit overflows are labeled hypothetical. Values are before enemy resistance, debuff resistance, target health, damage amplification and live combat events. This is a drafting calculator, not a combat simulator.
 
 The structured `effectGroups` in `data/items.json` preserve each tooltip passive/active's description and its own parameters. `scripts/sync-items.mjs` rebuilds these groups from the wiki's default tooltip. Enhanced and Street Brawl variants are excluded as before.
+
+## Enemy debuffs
+
+The Loadout & stats page totals debuffs the equipped items can apply to enemies, assuming every source is applied at once. Percentage reductions from different items multiply their remaining percentages: [movement slow](https://deadlock.wiki/Movement_Slow), [fire rate slow](https://deadlock.wiki/Fire_Rate) (capped at −50%), [incoming healing](https://deadlock.wiki/Healing) and [resist reduction](https://deadlock.wiki/Damage_Resistance). The wiki documents no rule for other percentage debuffs such as dash distance; they are assumed to multiply and marked "est.". Flat debuffs such as Spirit Power add.

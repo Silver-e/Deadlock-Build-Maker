@@ -202,3 +202,20 @@ test("item triggers and damage thresholds are read from effect wording", async (
   assert.ok(!names.includes("Siphon Life"));
   assert.deepEqual(thresholdAbilities(draft, shield.threshold), []);
 });
+test("percentage enemy debuffs from different items multiply", async () => {
+  const { enemyDebuffs } = await import("../src/stats.js");
+  const d = enemyDebuffs(
+    ids(
+      "Slowing Bullets",
+      "Mystic Slow",
+      "Rusted Barrel",
+      "Suppressor",
+      "Juggernaut",
+    ),
+  );
+  near(
+    d.find((r) => r.label === "Move Speed").total,
+    -(100 * (1 - 0.76 * 0.76)),
+  );
+  assert.equal(d.find((r) => r.label === "Fire Rate").total, -50);
+});

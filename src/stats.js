@@ -248,6 +248,15 @@ const statusPattern =
 const enemyEffectPattern = /enem|target|victim|their|appl(y|ies)|slow/i;
 const selfPenalty = new Set(["Reload Time", "Active Movespeed Penalty"]);
 const durationPattern = /^(\d+(?:\.\d+)?)s .*(Duration|Debuff)/i;
+// https://deadlock.wiki/Movement_Slow, /Fire_Rate, /Healing, /Damage_Resistance:
+// reductions from different sources multiply their remaining percentages.
+const debuffStacking = {
+  "Move Speed": {},
+  "Fire Rate": { cap: -50 },
+  "Incoming Healing": {},
+  "Bullet Resist": {},
+  "Spirit Resist": {},
+};
 export function enemyDebuffs(ids) {
   const equipped = [...new Set(ids)].map((id) => byId[id]).filter(Boolean);
   const rows = new Map();
@@ -294,16 +303,18 @@ export function enemyDebuffs(ids) {
     }
   for (const row of rows.values()) {
     const values = row.sources.map((s) => s.value).filter(Number.isFinite);
-    // Resist shred stacks diminishingly; other debuffs show the strongest source.
-    row.total = !values.length
-      ? null
-      : /Resist$/.test(row.label) && row.unit === "%"
-        ? -combine(
-            values.map((v) => -v),
-            "diminish",
-          )
-        : Math.min(...values);
-    row.stacks = /Resist$/.test(row.label) && values.length > 1;
+    const rule = debuffStacking[row.label];
+    row.mode = row.unit === "%" ? "diminish" : "sum";
+    // Percentage debuffs without a documented rule are assumed to multiply too.
+    row.verified = row.unit !== "%" || !!rule;
+    row.total = values.length
+      ? -combine(
+          values.map((v) => -v),
+          row.mode,
+        )
+      : null;
+    if (rule?.cap != null) row.total = Math.max(row.total, rule.cap);
+    row.stacks = values.length > 1;
   }
   return [...rows.values()].sort(
     (a, b) => a.status - b.status || a.label.localeCompare(b.label),

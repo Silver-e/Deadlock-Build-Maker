@@ -133,9 +133,10 @@ export default function EquippedStats({
         <section className="enemy-debuffs" aria-label="Enemy debuffs">
           <h2>Enemy debuffs</h2>
           <p>
-            Effects your loadout can apply to enemies. Resist shred from
-            different items stacks multiplicatively; other debuffs show the
-            strongest source.
+            Effects your loadout can apply to enemies. Totals assume every
+            source is applied at once. Percentage debuffs from different items
+            multiply (two 24% slows make 42.24%, not 48%); flat ones add. Fire
+            rate slows are capped at −50%.
           </p>
           <div className="debuff-list">
             {debuffGroups.map((g) => (
@@ -152,7 +153,17 @@ export default function EquippedStats({
                     </span>
                     <strong>
                       {d.status ? "Status" : statNumber(d.total, d.unit)}
-                      {d.stacks && <small> combined</small>}
+                      {d.stacks && (
+                        <small
+                          title={
+                            d.verified
+                              ? undefined
+                              : "The wiki gives no stacking rule for this debuff; assumed multiplicative."
+                          }
+                        >
+                          {d.verified ? " combined" : " est."}
+                        </small>
+                      )}
                     </strong>
                   </div>
                 ))}
